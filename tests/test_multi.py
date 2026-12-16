@@ -101,6 +101,187 @@ def test_gff2_rejected_before_processing(inputs):
     assert not root.exists()
 
 
+@pytest.fixture
+def pooled_frame():
+    rng = random.Random(99)
+    return pd.DataFrame([
+        {'species_id': species, 'assembly_id': '001', 'chrom': f'{species}/001/001',
+         'source_chrom': '001', 'strand': '+', 'position': 9, 'label': label,
+         'sequence': ''.join(rng.choices('ACGT', k=16))}
+        for species in ('alpha', 'beta', 'gamma', 'delta')
+        for label in multi.trainer.LABEL_ORDER for _ in range(2)])
+
+
+def test_species_splits_remove_overlaps_in_priority_order(pooled_frame):
+    groups = {'train': ['alpha', 'beta'], 'validation': ['gamma'], 'test': ['delta']}
+    shared_test = pooled_frame[pooled_frame.species_id.eq('delta')].iloc[0].to_dict()
+    shared_val = pooled_frame[pooled_frame.species_id.eq('gamma')].iloc[1].to_dict()
+    extras = [dict(shared_test, species_id='alpha', chrom='alpha/001/001'),
+              dict(shared_test, species_id='gamma', chrom='gamma/001/001'),
+              dict(shared_val, species_id='beta', chrom='beta/001/001')]
+    frame = pd.concat([pooled_frame, pd.DataFrame(extras)], ignore_index=True)
+    splits, removals = multi.split_by_species(frame, groups)
+    assert removals == {'train': {'alpha': 1, 'beta': 1}, 'validation': {'gamma': 1}, 'test': {'delta': 0}}
+    assert {key: len(part) for key, part in splits.items()} == {'train': 12, 'validation': 6, 'test': 6}
+    for left, right in (('train', 'validation'), ('train', 'test'), ('validation', 'test')):
+        assert not set(splits[left].sequence) & set(splits[right].sequence)
+        assert not set(splits[left].species_id) & set(splits[right].species_id)
+        assert not set(splits[left].chrom) & set(splits[right].chrom)
+
+
+@pytest.mark.parametrize('groups,available,message', [
+    ({'train': ['alpha'], 'validation': ['beta'], 'test': ['gamma']}, ['alpha', 'beta'], 'three species'),
+    ({'train': [], 'validation': ['beta'], 'test': ['gamma']}, ['alpha', 'beta', 'gamma'], 'nonempty'),
+    ({'train': ['alpha'], 'validation': ['alpha'], 'test': ['gamma']}, ['alpha', 'beta', 'gamma'], 'disjoint'),
+    ({'train': ['alpha'], 'validation': ['beta'], 'test': ['unknown']}, ['alpha', 'beta', 'gamma'], 'missing'),
+    ({'train': ['alpha', 'alpha'], 'validation': ['beta'], 'test': ['gamma']},
+     ['alpha', 'beta', 'gamma'], 'unique'),
+])
+def test_invalid_species_splits_fail_early(inputs, monkeypatch, groups, available, message):
+    table, root = inputs
+    records = [record for record in multi.read_table(table) if record['species_id'] in available]
+    args = multi.parse_args(['pooled', '--table', str(table), '--prepared-dir', str(root),
+                             '--pool-id', 'tiny', '--model-version', 'v001',
+                             '--train-species', *(groups['train'] or ['placeholder']),
+                             '--validation-species', *groups['validation'], '--test-species', *groups['test']])
+    args.train_species = groups['train']
+    monkeypatch.setattr(multi, 'load_prepared', lambda *a: pytest.fail('must fail before reading datasets'))
+    with pytest.raises(ValueError, match=message):
+        multi.train_pooled(args, records)
+
+
+def test_conflicting_sequences_fail_before_overlap_removal(pooled_frame):
+    groups = {'train': ['alpha', 'beta'], 'validation': ['gamma'], 'test': ['delta']}
+    pooled_frame.loc[0, 'sequence'] = pooled_frame.iloc[-1].sequence
+    assert pooled_frame.loc[0, 'label'] != pooled_frame.iloc[-1].label
+    with pytest.raises(ValueError, match='conflicting labels'):
+        multi.split_by_species(pooled_frame, groups)
+
+
+@pytest.mark.parametrize('empty_species', [False, True])
+def test_overlap_removal_cannot_empty_species_or_classes(pooled_frame, empty_species):
+    groups = {'train': ['alpha', 'beta'], 'validation': ['gamma'], 'test': ['delta']}
+    source = pooled_frame.loc[pooled_frame.species_id.eq('delta')]
+    selected = pooled_frame.species_id.eq('alpha' if empty_species else 'gamma')
+    if not empty_species:
+        selected &= pooled_frame.label.eq('donor')
+        source = source.loc[source.label.eq('donor')]
+    pooled_frame.loc[selected, 'sequence'] = source.sequence.to_numpy()
+    with pytest.raises(ValueError, match='emptied a species|missing labels'):
+        multi.split_by_species(pooled_frame, groups)
+
+
+def test_species_balancing_uses_training_only(pooled_frame):
+    groups = {'train': ['alpha', 'beta'], 'validation': ['gamma'], 'test': ['delta']}
+    splits, _ = multi.split_by_species(pooled_frame, groups)
+    large = splits['train'].loc[splits['train'].species_id.eq('alpha')]
+    train = pd.concat([splits['train'], large, large], ignore_index=True)
+    validation, test = splits['validation'].copy(), splits['test'].copy()
+    balanced, method = multi.balance_training(train)
+    assert method['before'] == {'alpha': 18, 'beta': 6}
+    assert method['after'] == {'alpha': 6, 'beta': 6}
+    assert balanced.groupby('species_id').size().to_dict() == method['after']
+    pd.testing.assert_frame_equal(balanced, multi.balance_training(train)[0])
+    pd.testing.assert_frame_equal(validation, splits['validation'])
+    pd.testing.assert_frame_equal(test, splits['test'])
+
+
+def pooled_cli(table, root, output, version='mammals_v001'):
+    return ['pooled', '--table', str(table), '--prepared-dir', str(root), '--output-dir', str(output),
+            '--pool-id', 'mammals', '--model-version', version, '--device', 'cpu', '--epochs', '1',
+            '--train-species', 'alpha', 'beta', '--validation-species', 'gamma', '--test-species', 'delta']
+
+
+def test_pooled_trains_one_model_and_exports_provenance(prepared, tmp_path, monkeypatch):
+    table, root = prepared
+    records = multi.read_table(table)
+    by_species = {record['species_id']: set(multi.load_prepared(root, record)[0].sequence)
+                  for record in records}
+    original_train = multi.trainer.train_cnn
+    calls = []
+
+    def train(length, train_loader, val_loader, *args):
+        calls.append(True)
+        assert set(train_loader.dataset.sequences) <= by_species['alpha'] | by_species['beta']
+        assert set(val_loader.dataset.sequences) == by_species['gamma']
+        assert not set(train_loader.dataset.sequences) & by_species['delta']
+        return original_train(length, train_loader, val_loader, *args)
+
+    monkeypatch.setattr(multi.trainer, 'train_cnn', train)
+    output = tmp_path / 'artifacts'
+    bundle = multi.main(pooled_cli(table, root, output))
+    assert len(calls) == 1
+    assert bundle == output / 'pooled/mammals/mammals_v001'
+    assert len(list(output.rglob('model.ts'))) == 1
+    model, info = multi.trainer.load_bundle(bundle, multi.trainer.select_device('cpu'))
+    assert info['schema_version'] == 1
+    assert info['model_type'] == 'pooled'
+    assert info['output']['calibrated'] is False
+    sources = info['dataset']['sources']
+    assert {source['species_id'] for source in sources} == set(by_species)
+    for source in sources:
+        assert source['sha256'] == multi.trainer.file_sha256(Path(source['path']))
+        assert source['assembly_id'] == '001'
+    pooled = info['pooled_training']
+    assert pooled['species_splits'] == {'train': ['alpha', 'beta'], 'validation': ['gamma'], 'test': ['delta']}
+    assert pooled['balancing']['after'] == {'alpha': 22, 'beta': 22}
+    assert pooled['training_seed'] == 42
+    assert pooled['per_species_test_metrics'][0]['species_id'] == 'delta'
+    assert pooled['per_species_test_metrics'][0]['rows'] == 22
+    assert len(pooled['per_species_test_metrics'][0]['per_class']) == 3
+    assert info['test_metrics']['macro_f1'] >= 0
+    assert set(info['training']['train_chromosomes']) == {
+        f'{species}/001/{chrom}' for species in ('alpha', 'beta') for chrom in ('001', '002', '003')}
+    assert info['training']['validation_chromosomes'] == ['gamma/001/001', 'gamma/001/002', 'gamma/001/003']
+    assert (bundle / 'test_metrics.json').is_file()
+    scores = multi.trainer.score_sequences(model, [next(iter(by_species['delta']))], 16, 4,
+                                           multi.trainer.select_device('cpu'))
+    assert scores.shape == (1, 3)
+    original = (bundle / 'metadata.json').read_bytes()
+    with pytest.raises(FileExistsError, match='already exists'):
+        multi.main(pooled_cli(table, root, output))
+    assert (bundle / 'metadata.json').read_bytes() == original
+    assert len(calls) == 1
+    (output / 'pooled/mammals/blocked_run').mkdir()
+    with pytest.raises(FileExistsError, match='already exists'):
+        multi.main(pooled_cli(table, root, output, 'blocked'))
+
+
+@pytest.mark.parametrize('change,message', [('length', 'same sequence length'), ('conflict', 'conflicting labels')])
+def test_pooled_data_errors_do_not_create_run_directories(prepared, tmp_path, change, message):
+    table, root = prepared
+    path = root / 'beta/001/windows.csv'
+    frame = pd.read_csv(path, dtype={'chrom': str, 'assembly_id': str})
+    if change == 'length':
+        frame['sequence'] = frame.sequence.str.slice(1, -1)
+    else:
+        alpha = pd.read_csv(root / 'alpha/001/windows.csv')
+        frame.loc[frame.label.eq('none').idxmax(), 'sequence'] = alpha.loc[alpha.label.eq('donor'), 'sequence'].iloc[0]
+    frame.to_csv(path, index=False)
+    manifest_path = path.with_name('manifest.json')
+    manifest = json.loads(manifest_path.read_text())
+    manifest['dataset_sha256'] = multi.trainer.file_sha256(path)
+    manifest_path.write_text(json.dumps(manifest))
+    output = tmp_path / 'artifacts'
+    with pytest.raises(ValueError, match=message):
+        multi.main(pooled_cli(table, root, output))
+    assert not output.exists()
+
+
+def test_pooled_reports_each_test_species(prepared, tmp_path):
+    table, root = prepared
+    cli = ['pooled', '--table', str(table), '--prepared-dir', str(root),
+           '--output-dir', str(tmp_path / 'artifacts'), '--pool-id', 'tiny', '--model-version', 'v001',
+           '--device', 'cpu', '--epochs', '1', '--train-species', 'alpha',
+           '--validation-species', 'beta', '--test-species', 'gamma', 'delta']
+    bundle = multi.main(cli)
+    _, info = multi.trainer.load_bundle(bundle, multi.trainer.select_device('cpu'))
+    metrics = info['pooled_training']['per_species_test_metrics']
+    assert {row['species_id'] for row in metrics} == {'gamma', 'delta'}
+    assert sum(row['rows'] for row in metrics) == info['training']['rows']['test'] == 44
+    assert all(row['assembly_id'] == '001' and len(row['per_class']) == 3 for row in metrics)
+
+
 def test_table_and_selection_validation(inputs):
     table, _ = inputs
     records = multi.read_table(table)

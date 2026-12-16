@@ -607,7 +607,7 @@ def train_cnn(length, train_loader, val_loader, args, device, run_dir, logger):
 
 
 def export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
-                  holdouts, summary, per_class, check_inputs):
+                  holdouts, summary, per_class, check_inputs, *, pooled_provenance=None):
     """
     Exports a new schema-1 CPU bundle and verifies in-memory/disk predictions.
 
@@ -635,6 +635,9 @@ def export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
         per-class test metrics
     check_inputs : torch.Tensor
         small CPU validation batch used to verify export parity
+    pooled_provenance : dict or None
+        optional species-level split, source, balancing, and evaluation provenance;
+        extends schema 1 without changing the inference contract
 
     RAISES
     ------
@@ -688,6 +691,17 @@ def export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
                        'Sampled negatives do not reflect genome-wide splice-site prevalence.',
                        'Sliding-window website predictions require separate scanning validation.'],
     }
+    if pooled_provenance is not None:
+        metadata['model_type'] = 'pooled'
+        metadata['dataset'] = {'type': 'pooled_prepared_windows',
+                               'sources': pooled_provenance['sources'],
+                               'class_counts': metadata['dataset']['class_counts']}
+        metadata['pooled_training'] = {key: value for key, value in pooled_provenance.items()
+                                       if key != 'sources'}
+        metadata['limitations'] = [
+            'Held-out species window evaluation is not biological cross-species validation.',
+            *metadata['limitations'][1:],
+        ]
     write_json(bundle_dir / 'metadata.json', metadata)
 
 

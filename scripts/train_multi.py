@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import pandas as pd
+
 if __package__:
     from . import build_dataset, build_model, train_cnn as trainer
 else:
@@ -128,6 +130,146 @@ def load_prepared(root, record):
                            'sha256': digest, 'preparation': manifest}
 
 
+def validate_species_groups(groups, available):
+    if len(available) < 3:
+        raise ValueError('Pooled training needs at least three species.')
+    assigned = []
+    for name in ('train', 'validation', 'test'):
+        species = groups[name]
+        if not species or len(species) != len(set(species)):
+            raise ValueError(f'{name} species must be nonempty and unique.')
+        assigned.extend(species)
+    if len(assigned) != len(set(assigned)):
+        raise ValueError('Training, validation, and test species groups must be disjoint.')
+    if set(assigned) - set(available):
+        raise ValueError('Split species are missing from the input table.')
+
+
+def split_by_species(frame, groups):
+    """Remove exact overlap, retaining test over validation over training."""
+    validate_species_groups(groups, frame.species_id.unique())
+    if set(frame.species_id) != set(sum(groups.values(), [])):
+        raise ValueError('Every pooled species must have an explicit split assignment.')
+    trainer.validate_dataset(frame)  # Detect conflicting labels across species before filtering.
+    splits = {name: frame.loc[frame.species_id.isin(species)].copy()
+              for name, species in groups.items()}
+    before = {name: partition.groupby('species_id').size().to_dict()
+              for name, partition in splits.items()}
+    splits['validation'] = splits['validation'].loc[
+        ~splits['validation'].sequence.isin(splits['test'].sequence)].copy()
+    splits['train'] = splits['train'].loc[
+        ~splits['train'].sequence.isin(splits['test'].sequence)
+        & ~splits['train'].sequence.isin(splits['validation'].sequence)].copy()
+    removals = {}
+    for name, partition in splits.items():
+        if set(partition.species_id) != set(groups[name]):
+            raise ValueError(f'{name}: overlap removal emptied a species dataset.')
+        if set(partition.label) != set(trainer.LABEL_ORDER):
+            raise ValueError(f'{name}: empty or missing labels after overlap removal.')
+        after = partition.groupby('species_id').size().to_dict()
+        removals[name] = {species: int(count - after.get(species, 0))
+                          for species, count in before[name].items()}
+    print('Exact-sequence overlap removals:', json.dumps(removals, sort_keys=True))
+    return {name: partition.reset_index(drop=True) for name, partition in splits.items()}, removals
+
+
+def balance_training(frame):
+    """Keep the same number of rows per training species, without replacement."""
+    counts = frame.groupby('species_id').size()
+    count = int(counts.min())
+    balanced = pd.concat([group.sample(n=count, random_state=trainer.RANDOM_SEED)
+                          for _, group in frame.groupby('species_id', sort=True)], ignore_index=True)
+    if set(balanced.label) != set(trainer.LABEL_ORDER):
+        raise ValueError('Species balancing removed a training class; more training examples are required.')
+    return balanced, {'method': 'equal_count_subsample_without_replacement',
+                      'seed': trainer.RANDOM_SEED, 'rows_per_species': count,
+                      'before': {species: int(value) for species, value in counts.items()},
+                      'after': {species: count for species in counts.index}}
+
+
+def training_args(args, genome_id, species_name, assembly_id):
+    cli = ['--train', '--features', str(args.table), '--genome-id', genome_id,
+           '--species-name', species_name, '--assembly-id', assembly_id,
+           '--model-version', args.model_version, '--output-dir', str(args.output_dir)]
+    for name in ('epochs', 'patience', 'batch_size', 'learning_rate', 'device', 'cpu_threads', 'log_every'):
+        cli.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])
+    return trainer.parse_args(cli)
+
+
+def train_pooled(args, records):
+    groups = {'train': args.train_species, 'validation': args.validation_species,
+              'test': args.test_species}
+    validate_species_groups(groups, [record['species_id'] for record in records])
+    records = select_records(records, sum(groups.values(), []))
+    training = training_args(args, 'pooled', f'Pooled species group: {args.pool_id}', args.pool_id)
+    bundle_dir, run_dir = trainer.training_paths(training)
+    for path in (bundle_dir, run_dir):
+        if path.exists():
+            raise FileExistsError(f'Output already exists: {path}. Choose a new model version.')
+    device = trainer.select_device(training.device)
+    frames, sources, lengths = [], [], set()
+    for record in records:
+        frame, length, source = load_prepared(args.prepared_dir, record)
+        # Preserve the original ID as well as an unambiguous species/assembly namespace.
+        frame['source_chrom'] = frame.chrom
+        frame['chrom'] = record['species_id'] + '/' + record['assembly_id'] + '/' + frame.chrom
+        frames.append(frame)
+        sources.append(source)
+        lengths.add(length)
+    if len(lengths) != 1:
+        raise ValueError('Pooled datasets must have the same sequence length; prepare with the same --window.')
+    length = lengths.pop()
+    frame = pd.concat(frames, ignore_index=True)
+    splits, removals = split_by_species(frame, groups)
+    splits['train'], balancing = balance_training(splits['train'])
+    provenance = {'sources': sources, 'species_splits': groups, 'overlap_removals': removals,
+                  'balancing': balancing, 'training_seed': trainer.RANDOM_SEED,
+                  'table': {'path': str(args.table.resolve()), 'sha256': trainer.file_sha256(args.table)}}
+    run_dir.mkdir(parents=True, exist_ok=False)
+    logger = trainer.setup_logger(run_dir)
+    trainer.seed_training(training.cpu_threads)
+    loaders = trainer.make_loaders(splits, length, training.batch_size)
+    inputs, _ = next(iter(loaders['validation']))
+    config = {key: str(value) if isinstance(value, Path) else value for key, value in vars(training).items()}
+    trainer.write_json(run_dir / 'run_config.json', {**config, 'device': str(device), **provenance})
+    # Only the training and validation loaders enter checkpoint selection.
+    model, history, best_val_f1 = trainer.train_cnn(
+        length, loaders['train'], loaders['validation'], training, device, run_dir, logger)
+    truth, scores = trainer.collect_probabilities(model, loaders['test'], device)
+    aggregate, per_class = trainer.classification_metrics(truth, scores)
+    summary = {'model': f'pooled/{args.pool_id}/{args.model_version}',
+               'accuracy': aggregate['accuracy'], 'macro_f1': aggregate['macro_f1_all']}
+    species_metrics = []
+    for species in groups['test']:
+        selected = splits['test'].species_id.eq(species).to_numpy()
+        metrics, classes = trainer.classification_metrics(truth[selected], scores[selected])
+        species_metrics.append({'species_id': species,
+                                'assembly_id': splits['test'].loc[selected, 'assembly_id'].iloc[0],
+                                'rows': int(selected.sum()), **metrics,
+                                'per_class': classes.astype(object).where(pd.notna(classes), None).to_dict('records')})
+    provenance['per_species_test_metrics'] = species_metrics
+    trainer.write_json(run_dir / 'test_metrics.json', {'aggregate': summary, 'per_species': species_metrics})
+    trainer.plot_confusion(truth, scores, summary['model'], run_dir / 'test_confusion_matrix.png')
+    holdouts = {name: sorted(splits[name].chrom.unique().tolist()) for name in ('validation', 'test')}
+    trainer.export_bundle(model, history, best_val_f1, training, bundle_dir, frame, splits,
+                          holdouts, summary, per_class, inputs[:8], pooled_provenance=provenance)
+    trainer.write_json(bundle_dir / 'test_metrics.json', {'aggregate': summary, 'per_species': species_metrics})
+    print(f'Exported one pooled model: {bundle_dir}')
+    return bundle_dir
+
+
+def add_training_options(parser):
+    parser.add_argument('--output-dir', type=Path, default=Path('artifacts'))
+    parser.add_argument('--model-version', required=True)
+    parser.add_argument('--epochs', type=int, default=20)
+    parser.add_argument('--patience', type=int, default=4)
+    parser.add_argument('--batch-size', type=int, default=64)
+    parser.add_argument('--learning-rate', type=float, default=0.001)
+    parser.add_argument('--device', choices=['auto', 'cpu', 'cuda', 'mps'], default='auto')
+    parser.add_argument('--cpu-threads', type=int, default=1)
+    parser.add_argument('--log-every', type=int, default=100)
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest='mode', required=True)
@@ -137,7 +279,13 @@ def parse_args(argv=None):
     preparation.add_argument('--hard-negative-fraction', type=float, default=0.5)
     preparation.add_argument('--transcript-feature', default='mRNA')
     preparation.add_argument('--species', nargs='+', help='Species IDs to prepare; default: all table rows.')
-    for mode in (preparation,):
+    pooled = modes.add_parser('pooled', help='Train ONE model with explicit species holdouts.')
+    pooled.add_argument('--pool-id', required=True, help='Group identity, e.g. mammals.')
+    pooled.add_argument('--train-species', nargs='+', required=True)
+    pooled.add_argument('--validation-species', nargs='+', required=True)
+    pooled.add_argument('--test-species', nargs='+', required=True)
+    add_training_options(pooled)
+    for mode in (preparation, pooled):
         mode.add_argument('--table', type=Path, required=True)
         mode.add_argument('--prepared-dir', type=Path, required=True)
     return parser.parse_args(argv)
@@ -145,8 +293,10 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    records = select_records(read_table(args.table), args.species)
-    return prepare(args, records)
+    records = read_table(args.table)
+    if args.mode == 'prepare':
+        return prepare(args, select_records(records, args.species))
+    return train_pooled(args, records)
 
 
 if __name__ == '__main__':
