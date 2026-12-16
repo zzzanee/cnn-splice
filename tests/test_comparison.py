@@ -1,5 +1,5 @@
 """Matched anchors, crop orientation, overlap union, and validation-only choice."""
-import importlib.util
+import json
 from pathlib import Path
 import random
 import sys
@@ -57,6 +57,34 @@ def test_annotation_verification(tmp_path):
     frame.loc[0, 'position'] = 101
     with pytest.raises(ValueError, match='anchor differs'):
         comparison.verify_annotation(frame, path)
+
+
+def test_frozen_final_test_exports_normal_bundle(tmp_path):
+    rng = random.Random(9)
+    features = tmp_path / 'features.csv'
+    pd.DataFrame([{'chrom': chrom, 'strand': '+', 'position': 100, 'label': label,
+                   'sequence': ''.join(rng.choices('ACGT', k=40))}
+                  for chrom in ['train', 'val', 'test'] for label in comparison.trainer.LABEL_ORDER]).to_csv(features, index=False)
+    holdouts = {'test': ['test'], 'validation': ['val']}
+    comparison.trainer.write_json(tmp_path / 'splits.json', holdouts)
+    args = comparison.trainer.parse_args(['--train', '--validation-only', '--features', str(features),
+        '--output-dir', str(tmp_path / 'models'), '--split-file', str(tmp_path / 'splits.json'),
+        '--epochs', '1', '--device', 'cpu', '--architecture', 'bigru'])
+    comparison.trainer.run_training(args)
+    bundle, directory = comparison.trainer.training_paths(args)
+    metrics = json.loads((directory / 'validation_metrics.json').read_text())
+    row = {'run_dir': str(directory), 'name': 'fixture',
+           'validation_macro_f1': metrics['best_validation_macro_f1']}
+    with pytest.raises(RuntimeError, match='Freeze selection'):
+        comparison.final_test(tmp_path, row, {'split_assignments': holdouts}, 'cpu')
+    comparison.trainer.write_json(tmp_path / 'frozen_selection.json', {'test_runs': [row]})
+    result = comparison.final_test(tmp_path, row, {'split_assignments': holdouts}, 'cpu')
+    assert len(result['per_class']) == 3
+    assert all('average_precision' in item for item in result['per_class'])
+    model, info = comparison.trainer.load_bundle(bundle, comparison.trainer.select_device('cpu'))
+    assert info['model_construction']['name'] == 'bigru'
+    assert (bundle / 'experiment_provenance.json').is_file()
+    assert (directory / 'test_confusion_matrix.csv').is_file()
 
 
 def test_selection_ignores_test_metrics():
