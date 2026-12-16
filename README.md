@@ -254,6 +254,42 @@ folder, but does not score test examples or export a normal bundle. Optional
 with `test` and `validation` lists; the usual split checks still apply. Without
 this flag, existing automatic chromosome assignments are unchanged.
 
+### Bounded local c_elegans comparison
+
+```bash
+# Always choose a new output directory; no downloads or other species.
+mkdir -p results
+nohup python -u scripts/compare_architectures.py \
+  --output-dir results/architecture_comparison_v001 --device mps \
+  > results/architecture_comparison_v001.launch.log 2>&1 < /dev/null &
+```
+
+This specific comparison requires the local `data/c_elegans/{features.csv,
+genome.fna,annotation.gff3}` and prior
+`artifacts/c_elegans/WBcel235/cnn_poc_v001/metadata.json`. It verifies all old
+windows against FASTA and positive introns against GFF3, preserves the old
+holdouts, and extracts real contexts at radii 20/40/80/160. The same eligible
+anchors are retained at every radius after the union of conflicting-label and
+cross-split exact-sequence removals. Original negative categories are not
+resampled; the unknown historical sampling seed remains unknown.
+
+Before preparation/training, `manifest.json` records inputs/code hashes, plan,
+budget (four hours / eight GiB), and status. Twelve three-epoch screens use
+fixed proportional 24k/12k training/validation subsets. The best screen and
+radius-40 CNN baseline advance to full-cohort training with seeds 42/73/101,
+up to 12 epochs and patience 3. Learning rate 0.001 and batch size 128 are fixed
+for every candidate. Test data never enters checkpoint/configuration selection.
+`frozen_selection.json` precedes test scoring and export of the selected seed
+for each finalist. This is not an exhaustive tuning comparison.
+
+Inspect `manifest.json`, `active_trial.json`, and persistent `*.log` files to
+check progress; a launched job is not a completed experiment. The runner stops
+on errors or budget exhaustion, retains partial artifacts, and never resumes
+or overwrites a previous invocation. `experiments.csv`, `seed_summary.csv`, and
+`report.md` separate screening, repeated-seed validation, and final tests.
+Final bundles load through the normal `--evaluate-bundle` path. The old test
+chromosome has already influenced development and is not an independent test.
+
 ## Input format and coordinates
 
 Training CSVs require these columns:

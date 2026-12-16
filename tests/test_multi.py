@@ -192,7 +192,8 @@ def pooled_cli(table, root, output, version='mammals_v001'):
             '--train-species', 'alpha', 'beta', '--validation-species', 'gamma', '--test-species', 'delta']
 
 
-def test_pooled_trains_one_model_and_exports_provenance(prepared, tmp_path, monkeypatch):
+@pytest.mark.parametrize('architecture', ['cnn', 'residual', 'bigru'])
+def test_pooled_trains_one_model_and_exports_provenance(prepared, tmp_path, monkeypatch, architecture):
     table, root = prepared
     records = multi.read_table(table)
     by_species = {record['species_id']: set(multi.load_prepared(root, record)[0].sequence)
@@ -209,13 +210,14 @@ def test_pooled_trains_one_model_and_exports_provenance(prepared, tmp_path, monk
 
     monkeypatch.setattr(multi.trainer, 'train_cnn', train)
     output = tmp_path / 'artifacts'
-    bundle = multi.main(pooled_cli(table, root, output))
+    bundle = multi.main(pooled_cli(table, root, output) + ['--architecture', architecture])
     assert len(calls) == 1
     assert bundle == output / 'pooled/mammals/mammals_v001'
     assert len(list(output.rglob('model.ts'))) == 1
     model, info = multi.trainer.load_bundle(bundle, multi.trainer.select_device('cpu'))
     assert info['schema_version'] == 1
     assert info['model_type'] == 'pooled'
+    assert info['model_construction']['name'] == architecture
     assert info['output']['calibrated'] is False
     sources = info['dataset']['sources']
     assert {source['species_id'] for source in sources} == set(by_species)
@@ -282,7 +284,8 @@ def test_pooled_reports_each_test_species(prepared, tmp_path):
     assert all(row['assembly_id'] == '001' and len(row['per_class']) == 3 for row in metrics)
 
 
-def test_both_modes_reuse_datasets_without_modifying_inputs(prepared, tmp_path, monkeypatch):
+@pytest.mark.parametrize('architecture', ['cnn', 'residual', 'bigru'])
+def test_both_modes_reuse_datasets_without_modifying_inputs(prepared, tmp_path, monkeypatch, architecture):
     table, root = prepared
     records = multi.read_table(table)
     hashes = {record['species_id']: multi.prepared_source(root, record)[1]['sha256'] for record in records}
@@ -297,12 +300,14 @@ def test_both_modes_reuse_datasets_without_modifying_inputs(prepared, tmp_path, 
     output = tmp_path / 'artifacts'
     bundles = multi.main(['per-species', '--table', str(table), '--prepared-dir', str(root),
                           '--output-dir', str(output), '--model-version', 'cnn_v001',
-                          '--species', 'alpha', 'beta', '--device', 'cpu', '--epochs', '1'])
+                          '--species', 'alpha', 'beta', '--device', 'cpu', '--epochs', '1',
+                          '--architecture', architecture])
     assert calls == ['alpha', 'beta']
     assert len(bundles) == 2
     for species, bundle in zip(calls, bundles):
         model, info = multi.trainer.load_bundle(bundle, multi.trainer.select_device('cpu'))
         assert info['genome_id'] == species
+        assert info['model_construction']['name'] == architecture
         assert info['assembly_id'] == '001'
         assert 'pooled_training' not in info
         frame, _ = multi.trainer.load_training_table(root / species / '001/windows.csv')

@@ -45,7 +45,12 @@ class StandaloneTests(unittest.TestCase):
             self.skipTest('requires an available MPS device')
         self.check_train_export_reload_and_evaluate('mps')
 
-    def check_train_export_reload_and_evaluate(self, device):
+    def test_new_architectures_standalone(self):
+        for architecture in ('residual', 'bigru'):
+            with self.subTest(architecture=architecture):
+                self.check_train_export_reload_and_evaluate('cpu', architecture)
+
+    def check_train_export_reload_and_evaluate(self, device, architecture='cnn'):
         """Runs the same standalone workflow on the requested device."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -74,11 +79,14 @@ class StandaloneTests(unittest.TestCase):
             self.assertFalse((root / "inspection").exists())
             run("--train", "--features", features, "--output-dir", root / "artifacts",
                 "--genome-id", "fixture", "--assembly-id", "test", "--model-version", "tiny",
-                "--species-name", "Synthetic", "--epochs", "1", "--device", device)
+                "--species-name", "Synthetic", "--epochs", "1", "--device", device,
+                "--architecture", architecture, "--training-seed", "73")
             bundle = root / "artifacts" / "fixture" / "test" / "tiny"
             import torch
             info = json.loads((bundle / "metadata.json").read_text())
             self.assertEqual(info["schema_version"], 1)
+            self.assertEqual(info['model_construction']['name'], architecture)
+            self.assertEqual(info['training']['seed'], 73)
             artifact = bundle / info["artifact"]
             self.assertEqual(hashlib.sha256(artifact.read_bytes()).hexdigest(),
                              info["artifact_sha256"])
