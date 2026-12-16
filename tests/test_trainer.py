@@ -96,6 +96,19 @@ def test_device_argument_validation():
         trainer.select_device('unknown')
 
 
+def test_training_table_keeps_numeric_identifiers_as_text(tmp_path, table):
+    table['chrom'] = ['001', '002', '003'] * 3
+    table['species_id'] = '007'
+    table['assembly_id'] = '001'
+    path = tmp_path / 'windows.csv'
+    table.to_csv(path, index=False)
+    restored, length = trainer.load_training_table(path)
+    assert restored.chrom.tolist() == table.chrom.tolist()
+    assert restored.species_id.eq('007').all()
+    assert restored.assembly_id.eq('001').all()
+    assert length == 16
+
+
 def test_encoding_layout():
     """Checks channel order, positions, dtype, and contiguous batch layout."""
     encoded = trainer.encode_sequences(['ACGT', 'TGCA'], 4)

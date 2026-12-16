@@ -213,8 +213,9 @@ def load_training_table(path):
     if not path.is_file():
         raise FileNotFoundError(f'Features file not found (set --features): {path}')
     columns = {'sequence', 'label', 'chrom', 'strand', 'position',
-               'negative_type', 'intron_start', 'intron_end'}
-    frame = pd.read_csv(path, usecols=lambda column: column in columns)
+               'negative_type', 'intron_start', 'intron_end', 'species_id', 'assembly_id'}
+    frame = pd.read_csv(path, usecols=lambda column: column in columns,
+                        dtype={'chrom': str, 'species_id': str, 'assembly_id': str})
     return frame, validate_dataset(frame)
 
 

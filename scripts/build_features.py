@@ -300,7 +300,9 @@ def main():
     if not args.input.is_file():
         raise FileNotFoundError(f"Input dataset not found: {args.input}")
 
-    dataframe = pd.read_csv(args.input)
+    if args.output.exists():
+        raise FileExistsError(f"Output already exists: {args.output}. Choose a new output path.")
+    dataframe = pd.read_csv(args.input, dtype={'chrom': str, 'species_id': str, 'assembly_id': str})
     sequence_length = validate_dataset(dataframe)
 
     duplicate_count = int(
@@ -317,7 +319,7 @@ def main():
     )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    features.to_csv(args.output, index=False)
+    features.to_csv(args.output, index=False, mode="x")
 
     feature_count = len(features.columns) - len(dataframe.columns)
     print(f"saved {len(features)} rows to {args.output}")

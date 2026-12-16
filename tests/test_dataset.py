@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock
 
 HAVE_DATA = all(importlib.util.find_spec(name) for name in ("Bio", "gffutils", "pandas", "numpy"))
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
@@ -30,6 +31,99 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 class DatasetTests(unittest.TestCase):
     """Checks dataset and feature generation with synthetic inputs."""
 
+    def test_ambiguous_positive_windows_are_skipped_and_saved_counts_balance(self):
+        """Filters N-containing windows on both strands without moving anchors."""
+        from scripts import build_dataset
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rng = random.Random(42)
+            sequence = list("".join(rng.choices("ACGT", k=2000)))
+            sequence[200] = "N"  # Plus donor at 201.
+            sequence[700] = "N"  # Minus acceptor at 701.
+            (root / "genome.fa").write_text(">chr1\n" + "".join(sequence) + "\n")
+            lines = ["##gff-version 3"]
+            for ident, strand, start in (("plus", "+", 101), ("minus", "-", 601)):
+                lines.extend([
+                    f"chr1\ttest\tmRNA\t{start}\t{start + 299}\t.\t{strand}\t.\tID={ident}",
+                    f"chr1\ttest\texon\t{start}\t{start + 99}\t.\t{strand}\t.\tParent={ident}",
+                    f"chr1\ttest\texon\t{start + 200}\t{start + 299}\t.\t{strand}\t.\tParent={ident}",
+                ])
+            (root / "annotation.gff3").write_text("\n".join(lines) + "\n")
+            output = root / "dataset.csv"
+            command = [sys.executable, str(SCRIPTS / "build_dataset.py"),
+                       "--genome", str(root / "genome.fa"),
+                       "--annotation", str(root / "annotation.gff3"),
+                       "--output", str(output), "--window", "8", "--rebuild-db"]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=60)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("skipped 2 positive windows with ambiguous bases", result.stdout)
+            with output.open() as handle:
+                rows = list(csv.DictReader(handle))
+            positives = [row for row in rows if row["label"] != "none"]
+            self.assertEqual(
+                {(row["label"], row["strand"], int(row["position"])) for row in positives},
+                {("acceptor", "+", 300), ("donor", "-", 800)},
+            )
+            self.assertEqual(sum(row["label"] == "none" for row in rows), len(positives))
+            genome = build_dataset.load_genome(root / "genome.fa")
+            for row in rows:
+                self.assertEqual(len(row["sequence"]), 16)
+                self.assertLessEqual(set(row["sequence"]), set("ACGT"))
+                self.assertEqual(row["sequence"], build_dataset.get_window(
+                    genome[row["chrom"]], int(row["position"]), row["strand"], 8))
+            original = output.read_bytes()
+            repeated = subprocess.run(command, capture_output=True, text=True, timeout=60)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertIn("Dataset already exists", repeated.stderr)
+            self.assertEqual(output.read_bytes(), original)
+            command[command.index(str(output))] = str(root / "repeated.csv")
+            repeated = subprocess.run(command, capture_output=True, text=True, timeout=60)
+            self.assertEqual(repeated.returncode, 0, repeated.stdout + repeated.stderr)
+            self.assertEqual((root / "repeated.csv").read_bytes(), original)
+
+    def test_ambiguous_negative_candidates_are_replaced(self):
+        """Retries N-containing background and motif candidates in the same quotas."""
+        from Bio.Seq import Seq
+        from Bio.SeqRecord import SeqRecord
+        from scripts import build_dataset
+
+        sequence = list("A" * 260)
+        anchors = [21, 61, 101, 141, 181, 221]
+        windows = ["NACCTTGA", "CACCTTGA", "NCGTGTAA", "ACGTGTAA",
+                   "NTCAGTCC", "GTCAGTCC"]
+        for anchor, window in zip(anchors, windows):
+            sequence[anchor - 1 - 4:anchor - 1 + 4] = window
+        genome = {"chr1": SeqRecord(Seq("".join(sequence)), id="chr1")}
+        rng = Mock()
+        rng.choices.return_value = ["chr1"]
+        rng.choice.return_value = "+"
+        rng.randint.side_effect = anchors
+        rows = build_dataset.generate_negative_examples(
+            genome, set(), set(), count=3, window=4, rng=rng,
+            hard_negative_fraction=2 / 3)
+        self.assertEqual(rng.randint.call_count, 6)
+        self.assertEqual([row["position"] for row in rows], [61, 141, 221])
+        self.assertEqual([row["sequence"] for row in rows], windows[1::2])
+        self.assertEqual([row["negative_type"] for row in rows],
+                         ["background", "hard_donor_gt", "hard_acceptor_ag"])
+        self.assertEqual(rows[1]["sequence"][4:6], "GT")
+        self.assertEqual(rows[2]["sequence"][3:5], "AG")
+        for row in rows:
+            self.assertLessEqual(set(row["sequence"]), set("ACGT"))
+
+    def test_ambiguous_negatives_retain_attempt_limit_failure(self):
+        """An entirely ambiguous genome cannot silently produce fewer negatives."""
+        from Bio.Seq import Seq
+        from Bio.SeqRecord import SeqRecord
+        from scripts import build_dataset
+
+        genome = {"chr1": SeqRecord(Seq("N" * 100), id="chr1")}
+        with self.assertRaisesRegex(RuntimeError, "Only generated 0 of the requested 1.*1000 attempts"):
+            build_dataset.generate_negative_examples(
+                genome, set(), set(), count=1, window=4,
+                rng=random.Random(42), hard_negative_fraction=0)
+
     def test_build_both_strands_and_prepare_features(self):
         """Checks strand/coordinate conventions, reproducibility, and provenance retention."""
         from Bio.Seq import Seq
@@ -37,7 +131,7 @@ class DatasetTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             rng = random.Random(42)
-            genomes = {f"chr{i}": "".join(rng.choices("ACGT", k=2000)) for i in range(3)}
+            genomes = {f"{i:03}": "".join(rng.choices("ACGT", k=2000)) for i in range(3)}
             (root / "genome.fa").write_text("".join(f">{chrom}\n{seq}\n" for chrom, seq in genomes.items()))
             lines = ["##gff-version 3"]
             for chrom in genomes:
@@ -76,8 +170,8 @@ class DatasetTests(unittest.TestCase):
 
             original = dataset.read_bytes()
             run("build_dataset.py", "--genome", root / "genome.fa", "--annotation", root / "annotation.gff3",
-                "--output", dataset, "--window", "8", "--seed", "42", "--rebuild-db")
-            self.assertEqual(dataset.read_bytes(), original)
+                "--output", root / "repeated.csv", "--window", "8", "--seed", "42", "--rebuild-db")
+            self.assertEqual((root / "repeated.csv").read_bytes(), original)
             features = root / "features.csv"
             run("build_features.py", "--input", dataset, "--output", features)
             with features.open() as handle:

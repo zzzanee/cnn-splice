@@ -31,7 +31,7 @@ import pandas as pd
 from Bio import SeqIO
 
 
-def parse_args():
+def parse_args(argv=None):
     """
     Parses command-line arguments for splice-site dataset generation.
 
@@ -118,7 +118,7 @@ def parse_args():
         action="store_true",
         help="Rebuild the annotation database even if it already exists.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.database is None:
         args.database = args.output.parent / "annotation.gffdb"
     return args
@@ -150,6 +150,8 @@ def validate_args(args):
         raise FileNotFoundError(
             f"Annotation file was not found: {args.annotation}"
         )
+    if args.output.exists():
+        raise FileExistsError(f"Dataset already exists: {args.output}. Choose a new output path.")
     if args.window <= 0:
         raise ValueError("--window must be greater than zero")
     if args.seed < 0:
@@ -440,6 +442,7 @@ def extract_positive_examples(
     n_excluded = 0
     n_missing_chrom = 0
     n_edge_clipped = 0
+    n_ambiguous = 0
     n_duplicates = 0
 
     print("walking transcripts for introns...")
@@ -497,6 +500,9 @@ def extract_positive_examples(
             if len(sequence) != 2 * window:
                 n_edge_clipped += 1
                 continue
+            if not set(sequence) <= set("ACGT"):
+                n_ambiguous += 1
+                continue
 
             rows.append(
                 {
@@ -519,6 +525,7 @@ def extract_positive_examples(
     print(f"  skipped {n_excluded} introns from excluded chromosomes")
     print(f"  skipped {n_missing_chrom} introns with missing chromosomes")
     print(f"  skipped {n_edge_clipped} windows near chromosome edges")
+    print(f"  skipped {n_ambiguous} positive windows with ambiguous bases")
     print(f"  skipped {n_duplicates} duplicate splice sites")
 
     return rows, used_positions
@@ -660,6 +667,8 @@ def generate_negative_examples(
 
             if len(sequence) != 2 * window:
                 continue
+            if not set(sequence) <= set("ACGT"):
+                continue
             if sequence in selected_sequences:
                 continue
 
@@ -730,7 +739,7 @@ def save_dataset(rows, output_path):
         raise ValueError("Refusing to save an empty dataset")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    dataframe.to_csv(output_path, index=False)
+    dataframe.to_csv(output_path, index=False, mode="x")
 
     print(f"saved {len(dataframe)} rows to {output_path}")
     print("label counts:")
