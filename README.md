@@ -222,6 +222,38 @@ Scores are softmax outputs, **not calibrated biological probabilities**. Evaluat
 
 Use independent held-out windows for performance estimates. Passing the training CSV to saved-model evaluation does not recreate the held-out test split—it scores the supplied rows, including training examples. This command classifies prepared windows; it does not scan a genome or discover splice sites in arbitrary sequences.
 
+## Architecture selection
+
+All training entry points accept `--architecture cnn|residual|bigru` and
+`--training-seed 42`. The default `cnn` is unchanged. `residual` uses six
+32-channel dilated residual blocks and anchor/mean readout; `bigru` uses a
+32-unit bidirectional GRU and anchor/final-state readout. Fixed versioned
+construction presets are recorded in checkpoints, run configs, and bundles.
+Encoding, label order, training, validation selection, and export stay shared.
+The standalone trainer still needs only `scripts/train_cnn.py` and dependencies.
+Old schema-1 TorchScript bundles remain loadable without architecture settings.
+
+Select radius during dataset preparation (`--window W` means exactly `2W`
+bases), not by padding a smaller table. For example:
+
+```bash
+python scripts/build_model.py --genome data/c_elegans/genome.fna \
+  --annotation data/c_elegans/annotation.gff3 --genome-id c_elegans \
+  --species-name "Caenorhabditis elegans" --assembly-id WBcel235 \
+  --model-version residual_w80_v001 --window 80 --architecture residual --device mps
+```
+
+`train_multi.py per-species` and `pooled` accept the same architecture and seed
+options. Prepare each desired radius into a separate immutable preparation root.
+Pooled training retains its explicit species holdouts and balancing rules.
+
+For validation-only experiments, use `train_cnn.py --train --validation-only`.
+It saves `validation_model.ts`, checkpoints, and validation metrics in the run
+folder, but does not score test examples or export a normal bundle. Optional
+`--split-file splits.json` freezes chromosome assignments using a JSON object
+with `test` and `validation` lists; the usual split checks still apply. Without
+this flag, existing automatic chromosome assignments are unchanged.
+
 ## Input format and coordinates
 
 Training CSVs require these columns:

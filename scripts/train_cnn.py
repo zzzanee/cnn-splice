@@ -68,6 +68,11 @@ def parse_args(argv=None):
     mode.add_argument('--train', action='store_true', help='Train and export; otherwise inspect the CSV.')
     mode.add_argument('--evaluate-bundle', type=Path,
                       help='Skip training; score datasets with this trusted saved bundle.')
+    parser.add_argument('--architecture', choices=['cnn', 'residual', 'bigru'], default='cnn')
+    parser.add_argument('--training-seed', type=int, default=42)
+    parser.add_argument('--split-file', type=Path, help='JSON with frozen test/validation chromosome lists.')
+    parser.add_argument('--validation-only', action='store_true',
+                        help='Train/select on validation; save selected model without test scoring or bundle export.')
     parser.add_argument('--batch-size', type=int, default=64)
     parser.add_argument('--epochs', type=int, default=20)
     parser.add_argument('--patience', type=int, default=4)
@@ -89,6 +94,10 @@ def parse_args(argv=None):
             parser.error(f'--{name.replace("_", "-")} must be positive.')
     if not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error('--learning-rate must be finite and positive.')
+    if args.training_seed < 0:
+        parser.error('--training-seed must be nonnegative.')
+    if args.validation_only and (not args.train or args.evaluate_bundle is not None):
+        parser.error('--validation-only requires --train.')
     return args
 
 
@@ -108,14 +117,14 @@ def select_device(request):
     return torch.device(request)
 
 
-def seed_training(cpu_threads):
+def seed_training(cpu_threads, seed=RANDOM_SEED):
     """Sets the safe CPU thread count and seeds before training tensor operations."""
     torch.set_num_threads(cpu_threads)  # Default 1: higher counts previously caused a native crash.
-    random.seed(RANDOM_SEED)
-    np.random.seed(RANDOM_SEED)
-    torch.manual_seed(RANDOM_SEED)
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
     if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(RANDOM_SEED)
+        torch.cuda.manual_seed_all(seed)
 
 
 def file_sha256(path):
@@ -413,6 +422,67 @@ def make_cnn(length):
     )
 
 
+class ResidualBlock(nn.Module):
+    def __init__(self, dilation):
+        super().__init__()
+        self.layers = nn.Sequential(
+            nn.Conv1d(32, 32, 3, padding=dilation, dilation=dilation), nn.ReLU(),
+            nn.Conv1d(32, 32, 3, padding=dilation, dilation=dilation))
+
+    def forward(self, x):
+        return torch.relu(x + self.layers(x))
+
+
+class ResidualCNN(nn.Module):
+    def __init__(self, length):
+        super().__init__()
+        self.features = nn.Sequential(nn.Conv1d(4, 32, 7, padding=3), nn.ReLU(),
+                                      *[ResidualBlock(d) for d in (1, 2, 4, 8, 16, 32)])
+        self.head = nn.Sequential(nn.Linear(64, 64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64, 3))
+        self.anchor = length // 2
+
+    def forward(self, x):
+        x = self.features(x)
+        return self.head(torch.cat((x[:, :, self.anchor], x.mean(dim=2)), dim=1))
+
+
+class BiGRU(nn.Module):
+    def __init__(self, length):
+        super().__init__()
+        self.gru = nn.GRU(4, 32, batch_first=True, bidirectional=True)
+        self.head = nn.Sequential(nn.Linear(128, 64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64, 3))
+        self.anchor = length // 2
+
+    def forward(self, x):
+        sequence, hidden = self.gru(x.transpose(1, 2))
+        return self.head(torch.cat((sequence[:, self.anchor, :], hidden.transpose(0, 1).flatten(1)), dim=1))
+
+
+def model_spec(architecture, length):
+    """Versioned fixed presets: no hidden construction defaults in exported provenance."""
+    if architecture not in ('cnn', 'residual', 'bigru'):
+        raise ValueError(f'Unknown architecture: {architecture}')
+    if type(length) is not int or length < 2 or length % 2:
+        raise ValueError('Sequence length must be a positive even integer >= 2.')
+    settings = {
+        'cnn': {'channels': [16, 32], 'kernels': [7, 5], 'hidden': 64, 'readout': 'flatten'},
+        'residual': {'channels': 32, 'stem_kernel': 7, 'block_kernel': 3,
+                     'dilations': [1, 2, 4, 8, 16, 32], 'convolutions_per_block': 2,
+                     'hidden': 64, 'readout': 'anchor_and_mean'},
+        'bigru': {'hidden_size': 32, 'layers': 1, 'bidirectional': True,
+                  'hidden': 64, 'readout': 'anchor_and_final_states'},
+    }
+    return {'name': architecture, 'preset_version': 1, 'sequence_length': length,
+            'settings': {**settings[architecture], 'dropout': 0.2, 'classes': 3}}
+
+
+def make_model(architecture, length):
+    model_spec(architecture, length)
+    if architecture == 'cnn':
+        return make_cnn(length)
+    return ResidualCNN(length) if architecture == 'residual' else BiGRU(length)
+
+
 def collect_probabilities(model, loader, device):
     """Collects target IDs and uncalibrated softmax scores with dropout/gradients disabled."""
     model.eval()
@@ -559,9 +629,10 @@ def train_cnn(length, train_loader, val_loader, args, device, run_dir, logger):
     RuntimeError
         if no valid checkpoint is produced
     """
-    torch.manual_seed(RANDOM_SEED)
-    train_loader.generator.manual_seed(RANDOM_SEED)
-    model = make_cnn(length).to(device)
+    seed = getattr(args, 'training_seed', RANDOM_SEED)
+    torch.manual_seed(seed)
+    train_loader.generator.manual_seed(seed)
+    model = make_model(getattr(args, 'architecture', 'cnn'), length).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
     criterion = nn.CrossEntropyLoss()
     best_score, best_state, stale_epochs = -1.0, None, 0
@@ -585,7 +656,9 @@ def train_cnn(length, train_loader, val_loader, args, device, run_dir, logger):
             stale_epochs = 0
             save_checkpoint({'model_state_dict': best_state, 'epoch': epoch,
                              'validation_macro_f1': score, 'sequence_length': length,
-                             'label_order': LABEL_ORDER}, run_dir / 'best_weights.pt')
+                             'label_order': LABEL_ORDER,
+                             'model_construction': model_spec(getattr(args, 'architecture', 'cnn'), length),
+                             'training_seed': seed}, run_dir / 'best_weights.pt')
         else:
             stale_epochs += 1
         history_path = run_dir / 'training_history.csv.tmp'
@@ -594,8 +667,9 @@ def train_cnn(length, train_loader, val_loader, args, device, run_dir, logger):
         save_checkpoint({'epoch': epoch, 'model_state_dict': model.state_dict(),
                          'optimizer_state_dict': optimizer.state_dict(),
                          'best_validation_macro_f1': best_score, 'history': history,
-                         'sequence_length': length, 'label_order': LABEL_ORDER},
-                        run_dir / 'latest_checkpoint.pt')
+                         'sequence_length': length, 'label_order': LABEL_ORDER,
+                         'model_construction': model_spec(getattr(args, 'architecture', 'cnn'), length),
+                         'training_seed': seed}, run_dir / 'latest_checkpoint.pt')
         if stale_epochs >= args.patience:
             logger.info('Early stopping after %s epochs without improvement', args.patience)
             break
@@ -658,7 +732,9 @@ def export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
     with torch.inference_mode():
         torch.testing.assert_close(restored(check_inputs), cpu_model(check_inputs))
     torch.save({'model_state_dict': cpu_model.state_dict(), 'sequence_length': length,
-                'label_order': LABEL_ORDER, 'channels': list(BASES)}, bundle_dir / 'weights.pt')
+                'label_order': LABEL_ORDER, 'channels': list(BASES),
+                'model_construction': model_spec(getattr(args, 'architecture', 'cnn'), length)},
+               bundle_dir / 'weights.pt')
     history.to_csv(bundle_dir / 'training_history.csv', index=False)
     per_class.to_csv(bundle_dir / 'test_per_class.csv', index=False)
     feature_path = args.features
@@ -672,6 +748,8 @@ def export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
         'format': 'torchscript', 'torch_version': str(torch.__version__),
         'weights': 'weights.pt', 'weights_sha256': file_sha256(bundle_dir / 'weights.pt'),
         'architecture': str(cpu_model),
+        'model_construction': model_spec(getattr(args, 'architecture', 'cnn'), length),
+        'parameter_count': sum(p.numel() for p in cpu_model.parameters()),
         'input': {'layout': 'NCL', 'dtype': 'float32', 'channels': list(BASES),
                   'sequence_length': length, 'window': length // 2, 'alphabet': 'ACGT',
                   'orientation': 'transcript', 'ambiguous_bases': 'reject', 'padding': 'none'},
@@ -680,7 +758,7 @@ def export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
         'coordinates': '1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base',
         'dataset': {'path': str(dataset_path), 'sha256': file_sha256(feature_path),
                     'class_counts': {str(k): int(v) for k, v in frame['label'].value_counts().items()}},
-        'training': {'seed': RANDOM_SEED, 'max_epochs': args.epochs, 'patience': args.patience,
+        'training': {'seed': getattr(args, 'training_seed', RANDOM_SEED), 'max_epochs': args.epochs, 'patience': args.patience,
                      'batch_size': args.batch_size, 'learning_rate': args.learning_rate,
                      'torch_cpu_threads': args.cpu_threads, 'best_validation_macro_f1': best_val_f1,
                      'train_chromosomes': sorted(splits['train']['chrom'].unique().tolist()),
@@ -1105,7 +1183,7 @@ def run_training(args):
             raise FileExistsError('Choose a new model version: bundle or run directory already exists.')
         run_dir.mkdir(parents=True, exist_ok=False)
     logger = setup_logger(run_dir if args.train else None)
-    seed_training(args.cpu_threads)
+    seed_training(args.cpu_threads, args.training_seed)
     device = select_device(args.device)
     logger.info('Selected genome: %s %s | version: %s', args.species_name, args.assembly_id, args.model_version)
     logger.info('Reading %s', args.features)
@@ -1113,7 +1191,8 @@ def run_training(args):
     frame, length = load_training_table(args.features)
     inspect_dataset(frame, length, run_dir if args.train else None)
     folds = build_chromosome_folds(frame)
-    holdouts = {'test': folds[0], 'validation': folds[1]}
+    holdouts = (json.loads(args.split_file.read_text()) if args.split_file
+                else {'test': folds[0], 'validation': folds[1]})
     print('Test chromosomes:', holdouts['test'])
     print('Validation chromosomes:', holdouts['validation'])
     splits = split_by_chromosome(frame, holdouts['test'], holdouts['validation'])
@@ -1132,11 +1211,24 @@ def run_training(args):
         logger.info('GPU: %s', torch.cuda.get_device_name(device))
     config = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
     config.update({'torch_version': str(torch.__version__), 'device': str(device),
-                   'seed': RANDOM_SEED, 'sequence_length': length,
+                   'seed': args.training_seed, 'sequence_length': length,
+                   'model_construction': model_spec(args.architecture, length),
+                   'dataset_sha256': file_sha256(args.features),
+                   'split_file_sha256': file_sha256(args.split_file) if args.split_file else None,
                    'test_chromosomes': holdouts['test'], 'validation_chromosomes': holdouts['validation']})
     write_json(run_dir / 'run_config.json', config)
     model, history, best_val_f1 = train_cnn(length, loaders['train'], loaders['validation'],
                                            args, device, run_dir, logger)
+    if args.validation_only:
+        selected = copy.deepcopy(model).cpu().eval()
+        torch.jit.script(selected).save(str(run_dir / 'validation_model.ts'))
+        write_json(run_dir / 'validation_metrics.json', {
+            'best_validation_macro_f1': best_val_f1,
+            'parameter_count': sum(p.numel() for p in model.parameters()),
+            'training_seconds': float(history.seconds.sum()), 'epochs': len(history),
+            'test_evaluated': False})
+        logger.info('Validation-only complete; test not scored and no bundle exported.')
+        return
     logger.info('Training complete; evaluating %s held-out test sites', len(splits['test']))
     truth, scores = collect_probabilities(model, loaders['test'], device)
     metrics, per_class = classification_metrics(truth, scores)

@@ -240,7 +240,8 @@ def training_args(args, genome_id, species_name, assembly_id):
     cli = ['--train', '--features', str(args.table), '--genome-id', genome_id,
            '--species-name', species_name, '--assembly-id', assembly_id,
            '--model-version', args.model_version, '--output-dir', str(args.output_dir)]
-    for name in ('epochs', 'patience', 'batch_size', 'learning_rate', 'device', 'cpu_threads', 'log_every'):
+    for name in ('epochs', 'patience', 'batch_size', 'learning_rate', 'device', 'cpu_threads', 'log_every',
+                 'architecture', 'training_seed'):
         cli.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])
     return trainer.parse_args(cli)
 
@@ -294,15 +295,16 @@ def train_pooled(args, records):
     splits, removals = split_by_species(frame, groups)
     splits['train'], balancing = balance_training(splits['train'])
     provenance = {'sources': sources, 'species_splits': groups, 'overlap_removals': removals,
-                  'balancing': balancing, 'training_seed': trainer.RANDOM_SEED,
+                  'balancing': balancing, 'training_seed': training.training_seed,
                   'table': {'path': str(args.table.resolve()), 'sha256': trainer.file_sha256(args.table)}}
     run_dir.mkdir(parents=True, exist_ok=False)
     logger = trainer.setup_logger(run_dir)
-    trainer.seed_training(training.cpu_threads)
+    trainer.seed_training(training.cpu_threads, training.training_seed)
     loaders = trainer.make_loaders(splits, length, training.batch_size)
     inputs, _ = next(iter(loaders['validation']))
     config = {key: str(value) if isinstance(value, Path) else value for key, value in vars(training).items()}
-    trainer.write_json(run_dir / 'run_config.json', {**config, 'device': str(device), **provenance})
+    trainer.write_json(run_dir / 'run_config.json', {**config, 'device': str(device),
+                        'model_construction': trainer.model_spec(training.architecture, length), **provenance})
     # Only the training and validation loaders enter checkpoint selection.
     model, history, best_val_f1 = trainer.train_cnn(
         length, loaders['train'], loaders['validation'], training, device, run_dir, logger)
@@ -330,6 +332,8 @@ def train_pooled(args, records):
 
 
 def add_training_options(parser):
+    parser.add_argument('--architecture', choices=['cnn', 'residual', 'bigru'], default='cnn')
+    parser.add_argument('--training-seed', type=int, default=42)
     parser.add_argument('--output-dir', type=Path, default=Path('artifacts'))
     parser.add_argument('--model-version', required=True)
     parser.add_argument('--epochs', type=int, default=20)

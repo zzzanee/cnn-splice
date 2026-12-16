@@ -22,6 +22,8 @@ def parse_args(argv=None):
     parser.add_argument('--assembly-id', required=True)
     parser.add_argument('--model-version', required=True)
     parser.add_argument('--output-dir', type=Path, default=Path('artifacts'))
+    parser.add_argument('--architecture', choices=['cnn', 'residual', 'bigru'], default='cnn')
+    parser.add_argument('--training-seed', type=int, default=42)
     parser.add_argument('--window', type=int, default=40, help='Bases per side (40 produces 80 bases).')
     parser.add_argument('--seed', type=int, default=42, help='Dataset sampling seed; trainer seed remains 42.')
     parser.add_argument('--hard-negative-fraction', type=float, default=0.5)
@@ -67,7 +69,8 @@ def run_pipeline(args):
     # Let the existing parsers supply defaults and validate their own settings.
     training_cli = []
     for name in ('genome_id', 'species_name', 'assembly_id', 'model_version', 'output_dir',
-                 'device', 'epochs', 'patience', 'batch_size', 'learning_rate', 'cpu_threads', 'log_every'):
+                 'device', 'epochs', 'patience', 'batch_size', 'learning_rate', 'cpu_threads', 'log_every',
+                 'architecture', 'training_seed'):
         training_cli.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])
     if not args.prepare_only:
         training_cli.append('--train')
@@ -99,7 +102,7 @@ def run_pipeline(args):
         'settings': {name: str(value) if isinstance(value, Path) else value
                      for name, value in vars(args).items()},
         'dataset_seed': args.seed,
-        'training_seed': train_cnn.RANDOM_SEED,
+        'training_seed': training.training_seed,
         'commands': {'dataset': ['build_dataset.py', *dataset_cli],
                      'training': ['train_cnn.py', *training_cli, '--features', str(dataset_path)]},
         'outputs': {'dataset': str(dataset_path), 'bundle': str(bundle_dir), 'run': str(run_dir)},
