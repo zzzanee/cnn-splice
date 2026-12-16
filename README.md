@@ -1,18 +1,19 @@
 # CNN Splice
 
-Train a convolutional neural network (CNN) to classify DNA sequence windows as **none**, **donor**, or **acceptor**. CNN Splice builds labeled windows from a reference genome and annotation, trains a genome-specific model with chromosome holdouts, and evaluates saved models on CSV inputs.
+CNN Splice trains a convolutional neural network to classify DNA windows as **none**, **donor**, or **acceptor**. Build labeled windows from a reference genome and annotation, then train one model per species or a pooled model from several species.
 
-**Initial release:** a research baseline, not a biologically validated splice-site predictor. No datasets or pretrained weights are distributed; you must supply data and train a model. Whole-genome scanning and cross-species generalization are not established by this release.
+This is a research baseline, not a biologically validated splice-site predictor. Bring your own reference data and train a model; no datasets or pretrained weights are included.
 
-## What is included?
+## What's here
 
 - Dataset construction from matching FASTA and GFF3 files, including background and motif-centered negative examples.
 - A small, two-convolution-layer classifier using transcript-oriented DNA sequences.
-- Chromosome-separated training, validation-based checkpoint selection, and held-out test metrics.
+- Reusable species datasets with explicit mitochondrial exclusions and input provenance.
+- Per-species chromosome holdouts or pooled species holdouts, validation-based checkpoint selection, and held-out test metrics.
 - Versioned model export and saved-model prediction on labeled or unlabeled CSV windows.
 - Synthetic tests for dataset construction, training, export, and evaluation.
 
-The project consists of command-line scripts, not an installable Python package or web service. Genomic scanning, interval evaluation, and multi-organism orchestration are outside the initial release.
+This is a set of command-line scripts, not a Python package or web service. The workflow below classifies prepared windows; it does not scan whole genomes.
 
 ## Installation
 
@@ -33,7 +34,114 @@ For NVIDIA GPUs, follow the [PyTorch installation instructions](https://pytorch.
 
 ## Workflow
 
-The following examples use `my_species` and `assembly_v1` as placeholders. Replace them with your organism and assembly identifiers. There is no bundled example genome, so these commands require your own input files.
+The examples require your own FASTA and GFF3 files. Replace the example paths, species and assembly IDs with yours.
+
+### Prepare once, train per species or pooled
+
+`scripts/train_multi.py` builds reusable datasets and supports both training modes. It uses the existing builder and trainer without downloading references. No particular Bash version is needed for these Python commands. If you still use the local `train_multi.sh`, it remains per-species only and needs Bash 4+.
+
+Create `species.csv` in the repository root:
+
+```csv
+species_id,species_name,assembly_id,fasta_path,annotation_path,exclude_chroms
+human,Homo sapiens,GRCh38,data/human/reference.fa,data/human/annotation.gff3,NC_012920.1
+mouse,Mus musculus,GRCm39,data/mouse/reference.fa,data/mouse/annotation.gff,NC_005089.1
+rat,Rattus norvegicus,mRatBN7_2,data/rat/reference.fa,data/rat/annotation.gff3,NC_001665.2
+dog,Canis lupus familiaris,ROS_Cfam_1_0,data/dog/reference.fa,data/dog/annotation.gff3,NC_002008.4
+```
+
+The paths, assemblies and mitochondrial IDs above are examples, not verified references. Check that your FASTA and annotation match and that excluded IDs match your records exactly. Paths are relative to the table's directory. Quote fields containing commas using normal CSV quoting.
+
+Use one assembly per species and a unique `species_id` for each row. Species and assembly IDs may contain letters, digits, underscores and hyphens, starting with a letter or digit.
+
+Include the `exclude_chroms` column even if its cells are empty. Separate multiple record IDs with semicolons, for example `MT;mitochondrial_contig`. The script records these exclusions but does not identify mitochondria for you. Files ending in `.gff` must still contain supported GFF3 syntax; GFF2/GTF is not converted.
+
+#### 1. Prepare datasets
+
+```bash
+python scripts/train_multi.py prepare \
+  --table species.csv --prepared-dir data/prepared/mammals_v001 \
+  --window 40 --seed 42 --hard-negative-fraction 0.5
+```
+
+This prepares all table rows without training. Add `--species human mouse` to prepare a subset. Each `<prepared-dir>/<species_id>/<assembly_id>/` contains `windows.csv`, `annotation.gffdb` and `manifest.json`.
+
+Rows keep species/assembly IDs, chromosome names as text (including leading zeros), strand and original 1-based positions. Windows with ambiguous bases are skipped, not repaired. Skipped positives are counted; rejected negative candidates are replaced. The negative count still equals the retained positive count, or sampling fails at its attempt limit.
+
+Preparation refuses to reuse an existing species/assembly directory, including a failed one. Use a new preparation root to rebuild or change settings. Failed runs keep their manifest. Training checks dataset hashes and table records, so keep those records unchanged when reusing datasets. It does not reread the raw references. All species in a pool need the same window size.
+
+#### 2. Train per species
+
+```bash
+python scripts/train_multi.py per-species \
+  --table species.csv --prepared-dir data/prepared/mammals_v001 \
+  --species human mouse rat dog \
+  --model-version cnn_v001 --output-dir artifacts --device cpu
+```
+
+Omit `--species` to train every species in the table. Jobs run one at a time, in table order, and stop on the first failure. Each uses the standalone trainer's chromosome holdouts: at least three chromosomes/contigs are needed, with all classes left in each split.
+
+Bundles go to `artifacts/<species_id>/<assembly_id>/cnn_v001/`. Each bundle and run also gets a `preparation.json` with its source records. All selected output paths are checked before the first job starts.
+
+#### 3. Train one pooled model
+
+```bash
+python scripts/train_multi.py pooled \
+  --table species.csv --prepared-dir data/prepared/mammals_v001 \
+  --pool-id mammals --model-version mammals_v001 \
+  --train-species human mouse --validation-species rat --test-species dog \
+  --output-dir artifacts --device cpu
+```
+
+This trains a single CNN on the selected training species. It does not combine independently trained weights. Supply at least one species in each group, with no species repeated or shared between groups. That requires at least three species overall; unlisted species are ignored. Individual species do not need three chromosomes in this mode.
+
+Pooled chromosome names use `species_id/assembly_id/original_chrom` so different species can both have a chromosome named `1`. The prepared files and genomic coordinates are unchanged.
+
+Conflicting labels for the same sequence cause an error. Sequences shared across splits are removed with **test > validation > train** priority, and removal counts are printed and saved per species. Duplicates within a split remain. Training stops if filtering empties a species or removes a class from a split.
+
+To balance training species, the script samples the same number of rows from each, without replacement, using the smallest training dataset's count. It samples once with seed 42; larger species leave some rows unused. Validation and test data are not balanced. If sampling loses an entire training class, the run fails. Preparation uses `--seed`; training and shuffling use the trainer's fixed seed 42.
+
+The architecture and cross-entropy loss are unchanged. Validation macro F1 selects the checkpoint, then the selected model scores the test species. Choose groups and sampling settings before looking at test results; do not use test species to tune thresholds or pick another run. This command does not tune thresholds.
+
+The bundle goes to `artifacts/pooled/mammals/mammals_v001/`, next to `mammals_v001_run/`. In this path, `pooled` and `mammals` identify the pool, not a reference assembly.
+
+Metadata records source species/assemblies and hashes, preparation settings, seeds, species splits, overlap removals and balancing counts. Aggregate scores are in `test_metrics`; per-species scores are in `pooled_training.per_species_test_metrics`. Both are also saved in `test_metrics.json`. The bundle format, artifact checks and loader stay compatible with single-species models.
+
+Pooled training holds the selected tables in memory. Plan for enough RAM; it does not write another combined dataset copy.
+
+For example, evaluate the pooled model using the existing loader:
+
+```bash
+python scripts/train_cnn.py \
+  --evaluate-bundle artifacts/pooled/mammals/mammals_v001 \
+  --eval-features /path/to/independent_windows.csv \
+  --eval-output-dir results/mammals_v001_independent --device cpu
+```
+
+Use a new model version for every run; existing datasets, runs and bundles are never overwritten. Both training commands accept `--epochs`, `--patience`, `--batch-size`, `--learning-rate`, `--cpu-threads` and `--log-every`. See `--help` for defaults.
+
+These are window classifiers, not whole-genome splice-site discovery tools. Their softmax scores are not calibrated biological probabilities. A species holdout is useful for experiments, but it does not establish cross-species biological validity; related sequences can still occur across splits.
+
+### Build and train one species with one command
+
+```bash
+python scripts/build_model.py \
+  --genome /path/to/genome.fna \
+  --annotation /path/to/annotation.gff3 \
+  --genome-id my_species --species-name "My species" \
+  --assembly-id assembly_v1 --model-version cnn_v001 \
+  --device auto
+```
+
+This imports the existing dataset builder and trainer directly; no separate feature-table step is needed. It builds the dataset, runs the trainer's validation and split checks, trains, and exports the model. Dataset and training options such as `--window`, `--hard-negative-fraction`, `--epochs`, and `--learning-rate` are available through `--help`. `--seed` controls dataset sampling; the trainer currently uses a fixed seed of 42.
+
+Inputs must be FASTA and GFF3. A `.gff` file is accepted if its contents use GFF3 syntax. Older GFF/GTF formats are **not automatically converted**: convert them with a dedicated annotation tool first, preserving transcript/exon relationships.
+
+The wrapper creates `artifacts/<genome-id>/<assembly-id>/<model-version>_pipeline/` containing the dataset, annotation database, and `manifest.json`. The manifest records source paths and SHA-256 hashes, settings, equivalent stage commands, output paths, and completion/failure status. Existing pipeline, run, or bundle directories are never overwritten. Failed runs retain their manifest and any partial outputs; use a new version to retry.
+
+Add `--prepare-only` to build the dataset and inspect its class counts, motifs, and chromosome splits **without training**. This still reads and prepares the full dataset. After review, use `train_cnn.py` with the generated `splice_dataset.csv` as `--features` and the same identity settings to train it without rebuilding. The preparation manifest remains a record of that preparation-only invocation.
+
+For finer control, the equivalent individual stages are described below.
 
 ### 1. Build labeled windows
 
@@ -126,7 +234,7 @@ Training CSVs require these columns:
 | `strand` | `+` or `-` on the reference genome. |
 | `position` | Original 1-based genomic anchor coordinate. |
 
-Additional columns, including the builder's intron coordinates and `negative_type`, may be retained. Identical training sequences with conflicting labels are rejected.
+Additional columns, including the builder's intron coordinates and `negative_type`, may be retained. Identical sequences with conflicting labels are rejected, including across species in pooled training.
 
 A donor anchor is the **first intronic base** in transcription order; an acceptor anchor is the **last intronic base**. Minus-strand windows are reverse-complemented. For a window of length `2W`, the anchor is at zero-based sequence index `W`; canonical donor `GT` is at `[W:W+2]`, and acceptor `AG` at `[W-1:W+1]`.
 
@@ -134,12 +242,13 @@ Custom evaluation windows must use the same orientation and centering. Evaluatio
 
 ## Training outputs
 
-By default, training creates two directories under `artifacts/` (change the root with `--output-dir`):
+Training creates a bundle and a sibling run directory under `artifacts/` (change the root with `--output-dir`). The one-command wrapper also creates a pipeline directory:
 
 ```text
 artifacts/<genome-id>/<assembly-id>/
-  <model-version>_run/   # Logs, configuration, checkpoints, history, diagnostic plots
-  <model-version>/       # Exported model bundle
+  <model-version>_pipeline/  # Dataset, annotation DB, manifest (build_model.py only)
+  <model-version>_run/      # Logs, configuration, checkpoints, history, diagnostic plots
+  <model-version>/          # Exported model bundle
     model.ts
     weights.pt
     metadata.json
@@ -147,7 +256,7 @@ artifacts/<genome-id>/<assembly-id>/
     test_per_class.csv
 ```
 
-Keep the bundle files together. `metadata.json` records the input contract, label order, file hashes, dataset hash, chromosome assignments, training settings, and test metrics. Bundles use TorchScript (`model.ts`); `weights.pt` contains the corresponding model state.
+Keep the bundle files together. `metadata.json` records the input contract, label order, file and dataset hashes, chromosome assignments, training settings, and test metrics. Bundles use TorchScript (`model.ts`); `weights.pt` contains the corresponding model state.
 
 Training checkpoints and logs are saved during the run, but the CLI does not provide a resume option. For remote training, `scripts/train_cnn.py` is self-contained: copy it, the input CSV, and install its dependencies on the training host.
 
@@ -158,9 +267,10 @@ An initial *Caenorhabditis elegans* WBcel235 run achieved **95.71% macro F1** an
 Important limitations:
 
 - Sampled negatives differ from real genomic prevalence; window-level precision/F1 does not establish genome-wide performance.
-- Chromosome holdouts and exact-sequence filtering do not eliminate all possible similarity between splits.
+- Exact-sequence filtering removes duplicates across splits, not similar or homologous sequences.
 - Annotation-derived labels can be incomplete or ambiguous. Software checks alone do not establish biological correctness.
 - The baseline is genome-specific; transfer to other assemblies or species requires separate evaluation.
+- Pooled models have species-level holdouts, but have not been biologically validated across species.
 - Longer-context models, architecture comparisons, and real genomic interval evaluation remain future work.
 
 ## Tests
@@ -170,15 +280,19 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-Tests use temporary synthetic data and do not require genome downloads or pretrained weights. They cover dataset construction, encoding, split separation, checkpoint selection, early stopping, bundle validation, CSV evaluation, overwrite protection, and the standalone training workflow. CPU and Apple MPS workflows have synthetic test coverage; MPS tests skip when that backend is unavailable. Development has been done on Apple sillicon and therefore CUDA has not been verified for this release.
+Tests build small synthetic genomes in temporary directories; no downloads or pretrained weights are needed. They check dataset preparation, both training modes, split separation and balancing, checkpoint selection, export/reload, CSV evaluation and overwrite protection. The standalone trainer is also tested outside the repository.
+
+CPU and Apple MPS have synthetic test coverage. MPS tests skip if the backend is unavailable. Development has been on Apple silicon; CUDA has not been verified.
 
 ## Source layout
 
 ```text
 scripts/
+  build_model.py     # One-command dataset construction and CNN training
   build_dataset.py   # FASTA + GFF3 → labeled windows
   build_features.py  # Optional numeric features and sequence groups
-  train_cnn.py       # Inspect, train, export, and evaluate CSV windows
+  train_cnn.py       # Self-contained single-species trainer and saved-model evaluation
+  train_multi.py     # Explicit table → reusable preparation → per-species or pooled training
 tests/               # Synthetic dataset and training-workflow tests
 ```
 

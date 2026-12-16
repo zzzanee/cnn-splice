@@ -47,6 +47,9 @@ def test_end_to_end(pipeline, inputs, prepare_only):
     manifest = json.loads(manifest_path.read_text())
     assert manifest['status'] == ('prepared' if prepare_only else 'complete')
     assert manifest['dataset_sha256'] == pipeline.train_cnn.file_sha256(Path(manifest['outputs']['dataset']))
+    frame, _ = pipeline.train_cnn.load_training_table(Path(manifest['outputs']['dataset']))
+    assert frame.species_id.eq('synthetic').all()
+    assert frame.assembly_id.eq('v1').all()
     assert manifest['inputs']['genome']['sha256']
     bundle = Path(manifest['outputs']['bundle'])
     assert (bundle / 'model.ts').exists() is not prepare_only

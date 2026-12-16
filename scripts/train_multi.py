@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Prepare reusable species datasets and train separate or pooled splice-site CNNs."""
+"""
+File: train_multi.py
+Description:
+    Prepare reusable FASTA/GFF3 datasets, then train per-species CNNs with
+    chromosome holdouts or one pooled CNN with explicit species holdouts.
+Example:
+    python scripts/train_multi.py prepare --table species.csv --prepared-dir data/prepared/v001
+    python scripts/train_multi.py pooled --help
+Output:
+    Immutable species datasets and versioned model bundles with source provenance.
+"""
 
 import argparse
 import csv
@@ -65,7 +75,23 @@ def prepared_path(root, record):
 
 
 def prepare(args, records):
-    """Use the existing builder and GFF3 check, without imposing chromosome holdouts."""
+    """Build reusable datasets without training or imposing chromosome holdouts.
+
+    PARAMETERS
+    ----------
+    args : argparse.Namespace
+        table, destination root, and dataset sampling settings
+    records : list[dict]
+        selected, validated input-table rows with explicit exclusions
+
+    RAISES
+    ------
+    FileExistsError
+        if any selected preparation directory already exists
+    ValueError or RuntimeError
+        if inputs are invalid or dataset sampling cannot complete; failures
+        after directory creation retain a manifest and block accidental reuse
+    """
     jobs = []
     # Preflight all selected inputs and destinations before processing any genome.
     for record in records:
@@ -111,7 +137,7 @@ def prepare(args, records):
             trainer.write_json(manifest_path, manifest)
 
 
-def load_prepared(root, record):
+def prepared_source(root, record):
     """Verify provenance and integrity before reusing an immutable prepared CSV."""
     directory = prepared_path(root, record)
     path = directory / 'windows.csv'
@@ -121,13 +147,36 @@ def load_prepared(root, record):
     digest = trainer.file_sha256(path)
     if digest != manifest['dataset_sha256']:
         raise ValueError(f'Prepared dataset hash mismatch: {path}')
+    return path, {'species_id': record['species_id'], 'species_name': record['species_name'],
+                  'assembly_id': record['assembly_id'], 'path': str(path),
+                  'sha256': digest, 'preparation': manifest}
+
+
+def load_prepared(root, record):
+    path, source = prepared_source(root, record)
     frame, length = trainer.load_training_table(path)
     for key in ('species_id', 'assembly_id'):
         if key not in frame or not frame[key].eq(record[key]).all():
             raise ValueError(f'Prepared rows have missing or incorrect {key}: {path}')
-    return frame, length, {'species_id': record['species_id'], 'species_name': record['species_name'],
-                           'assembly_id': record['assembly_id'], 'path': str(path),
-                           'sha256': digest, 'preparation': manifest}
+    return frame, length, source
+
+
+def train_per_species(args, records):
+    """Preflight all destinations, then run the unchanged chromosome-holdout workflow sequentially."""
+    jobs = []
+    for record in records:
+        training = training_args(args, record['species_id'], record['species_name'], record['assembly_id'])
+        bundle_dir, run_dir = trainer.training_paths(training)
+        for path in (bundle_dir, run_dir):
+            if path.exists():
+                raise FileExistsError(f'Output already exists: {path}. Choose a new model version.')
+        training.features, source = prepared_source(args.prepared_dir, record)
+        jobs.append((training, source, bundle_dir, run_dir))
+    for training, source, bundle_dir, run_dir in jobs:
+        trainer.run_training(training)
+        trainer.write_json(run_dir / 'preparation.json', source)
+        trainer.write_json(bundle_dir / 'preparation.json', source)
+    return [bundle_dir for _, _, bundle_dir, _ in jobs]
 
 
 def validate_species_groups(groups, available):
@@ -197,6 +246,27 @@ def training_args(args, genome_id, species_name, assembly_id):
 
 
 def train_pooled(args, records):
+    """Fit one CNN on training species and select weights on validation only.
+
+    PARAMETERS
+    ----------
+    args : argparse.Namespace
+        explicit species splits, pool identity, prepared root and training settings
+    records : list[dict]
+        validated input-table rows; unselected species are not loaded
+
+    RETURNS
+    -------
+    pathlib.Path
+        schema-1 bundle with aggregate/per-species held-out test metrics
+
+    RAISES
+    ------
+    ValueError
+        if species splits, provenance, lengths, labels or retained classes are invalid
+    FileExistsError
+        if a run or bundle already exists
+    """
     groups = {'train': args.train_species, 'validation': args.validation_species,
               'test': args.test_species}
     validate_species_groups(groups, [record['species_id'] for record in records])
@@ -207,6 +277,7 @@ def train_pooled(args, records):
         if path.exists():
             raise FileExistsError(f'Output already exists: {path}. Choose a new model version.')
     device = trainer.select_device(training.device)
+    # shortcut: pooled tables stay in memory, use streaming if they outgrow available RAM.
     frames, sources, lengths = [], [], set()
     for record in records:
         frame, length, source = load_prepared(args.prepared_dir, record)
@@ -285,7 +356,10 @@ def parse_args(argv=None):
     pooled.add_argument('--validation-species', nargs='+', required=True)
     pooled.add_argument('--test-species', nargs='+', required=True)
     add_training_options(pooled)
-    for mode in (preparation, pooled):
+    per_species = modes.add_parser('per-species', help='Train one model per species, sequentially.')
+    per_species.add_argument('--species', nargs='+', help='Species IDs to train; default: all table rows.')
+    add_training_options(per_species)
+    for mode in (preparation, pooled, per_species):
         mode.add_argument('--table', type=Path, required=True)
         mode.add_argument('--prepared-dir', type=Path, required=True)
     return parser.parse_args(argv)
@@ -296,6 +370,8 @@ def main(argv=None):
     records = read_table(args.table)
     if args.mode == 'prepare':
         return prepare(args, select_records(records, args.species))
+    if args.mode == 'per-species':
+        return train_per_species(args, select_records(records, args.species))
     return train_pooled(args, records)
 
 

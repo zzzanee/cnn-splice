@@ -79,7 +79,8 @@ def run_pipeline(args):
                    '--annotation', str(args.annotation.expanduser().resolve()),
                    '--output', str(dataset_path), '--window', str(args.window),
                    '--seed', str(args.seed), '--hard-negative-fraction', str(args.hard_negative_fraction),
-                   '--transcript-feature', args.transcript_feature, '--rebuild-db']
+                   '--transcript-feature', args.transcript_feature,
+                   '--species-id', args.genome_id, '--assembly-id', args.assembly_id, '--rebuild-db']
     for chrom in args.exclude_chrom:
         dataset_cli.extend(['--exclude-chrom', chrom])
     dataset = build_dataset.parse_args(dataset_cli)

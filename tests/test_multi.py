@@ -282,6 +282,80 @@ def test_pooled_reports_each_test_species(prepared, tmp_path):
     assert all(row['assembly_id'] == '001' and len(row['per_class']) == 3 for row in metrics)
 
 
+def test_both_modes_reuse_datasets_without_modifying_inputs(prepared, tmp_path, monkeypatch):
+    table, root = prepared
+    records = multi.read_table(table)
+    hashes = {record['species_id']: multi.prepared_source(root, record)[1]['sha256'] for record in records}
+    calls = []
+    original = multi.trainer.run_training
+
+    def run(training):
+        calls.append(training.genome_id)
+        return original(training)
+
+    monkeypatch.setattr(multi.trainer, 'run_training', run)
+    output = tmp_path / 'artifacts'
+    bundles = multi.main(['per-species', '--table', str(table), '--prepared-dir', str(root),
+                          '--output-dir', str(output), '--model-version', 'cnn_v001',
+                          '--species', 'alpha', 'beta', '--device', 'cpu', '--epochs', '1'])
+    assert calls == ['alpha', 'beta']
+    assert len(bundles) == 2
+    for species, bundle in zip(calls, bundles):
+        model, info = multi.trainer.load_bundle(bundle, multi.trainer.select_device('cpu'))
+        assert info['genome_id'] == species
+        assert info['assembly_id'] == '001'
+        assert 'pooled_training' not in info
+        frame, _ = multi.trainer.load_training_table(root / species / '001/windows.csv')
+        folds = multi.trainer.build_chromosome_folds(frame)
+        assert info['training']['test_chromosomes'] == folds[0]
+        assert info['training']['validation_chromosomes'] == folds[1]
+        assert info['training']['train_chromosomes'] == sorted(sum(folds[2:], []))
+        assert info['dataset']['sha256'] == hashes[species]
+        assert info['output']['calibrated'] is False
+        source = json.loads((bundle / 'preparation.json').read_text())
+        assert source['sha256'] == hashes[species]
+        assert source['preparation']['inputs']['annotation']['sha256']
+        scores = multi.trainer.score_sequences(model, ['ACGT' * 4], 16, 2, multi.trainer.select_device('cpu'))
+        assert scores.shape == (1, 3)
+    pooled = multi.main(pooled_cli(table, root, output))
+    assert len(list(output.rglob('model.ts'))) == 3
+    result = multi.trainer.evaluate_saved_model(
+        pooled, root / 'delta/001/windows.csv', output_dir=tmp_path / 'evaluations', device_request='cpu')
+    assert result.status.tolist() == ['ok']
+    assert result.scored.tolist() == [22]
+    for record in records:
+        assert multi.prepared_source(root, record)[1]['sha256'] == hashes[record['species_id']]
+
+
+@pytest.mark.parametrize('suffix', ['', '_run'])
+def test_per_species_preflights_all_outputs(prepared, tmp_path, monkeypatch, suffix):
+    table, root = prepared
+    output = tmp_path / 'artifacts'
+    (output / f'beta/001/cnn_v001{suffix}').mkdir(parents=True)
+    monkeypatch.setattr(multi.trainer, 'run_training', lambda *a: pytest.fail('No jobs may launch'))
+    with pytest.raises(FileExistsError, match='already exists'):
+        multi.main(['per-species', '--table', str(table), '--prepared-dir', str(root),
+                    '--output-dir', str(output), '--model-version', 'cnn_v001', '--species', 'alpha', 'beta'])
+    assert not (output / 'alpha').exists()
+
+
+def test_failed_preparation_keeps_manifest_and_blocks_reuse(inputs, monkeypatch):
+    table, root = inputs
+
+    def fail(_):
+        raise RuntimeError('synthetic failure')
+
+    monkeypatch.setattr(multi.build_dataset, 'main', fail)
+    cli = ['prepare', '--table', str(table), '--prepared-dir', str(root), '--species', 'alpha']
+    with pytest.raises(RuntimeError, match='synthetic failure'):
+        multi.main(cli)
+    manifest = json.loads((root / 'alpha/001/manifest.json').read_text())
+    assert manifest['status'] == 'failed'
+    assert 'synthetic failure' in manifest['error']
+    with pytest.raises(FileExistsError, match='already exists'):
+        multi.main(cli)
+
+
 def test_table_and_selection_validation(inputs):
     table, _ = inputs
     records = multi.read_table(table)
