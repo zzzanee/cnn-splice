@@ -99,7 +99,7 @@ Pooled chromosome names use `species_id/assembly_id/original_chrom` so different
 
 Conflicting labels for the same sequence cause an error. Sequences shared across splits are removed with **test > validation > train** priority, and removal counts are printed and saved per species. Duplicates within a split remain. Training stops if filtering empties a species or removes a class from a split.
 
-To balance training species, the script samples the same number of rows from each, without replacement, using the smallest training dataset's count. It samples once with seed 42; larger species leave some rows unused. Validation and test data are not balanced. If sampling loses an entire training class, the run fails. Preparation uses `--seed`; training and shuffling use the trainer's fixed seed 42.
+To balance training species, the script samples the same number of rows from each, without replacement, using the smallest training dataset's count. It samples once with seed 42; larger species leave some rows unused. Validation and test data are not balanced. If sampling loses an entire training class, the run fails. Preparation uses `--seed`; training and shuffling default to seed 42 (override with `--training-seed`).
 
 The architecture and cross-entropy loss are unchanged. Validation macro F1 selects the checkpoint, then the selected model scores the test species. Choose groups and sampling settings before looking at test results; do not use test species to tune thresholds or pick another run. This command does not tune thresholds.
 
@@ -133,7 +133,7 @@ python scripts/build_model.py \
   --device auto
 ```
 
-This imports the existing dataset builder and trainer directly; no separate feature-table step is needed. It builds the dataset, runs the trainer's validation and split checks, trains, and exports the model. Dataset and training options such as `--window`, `--hard-negative-fraction`, `--epochs`, and `--learning-rate` are available through `--help`. `--seed` controls dataset sampling; the trainer currently uses a fixed seed of 42.
+This imports the existing dataset builder and trainer directly; no separate feature-table step is needed. It builds the dataset, runs the trainer's validation and split checks, trains, and exports the model. Dataset and training options such as `--window`, `--hard-negative-fraction`, `--epochs`, and `--learning-rate` are available through `--help`. `--seed` controls dataset sampling; `--training-seed` controls training and defaults to 42.
 
 Inputs must be FASTA and GFF3. A `.gff` file is accepted if its contents use GFF3 syntax. Older GFF/GTF formats are **not automatically converted**: convert them with a dedicated annotation tool first, preserving transcript/exon relationships.
 

@@ -77,7 +77,8 @@ def test_frozen_final_test_exports_normal_bundle(tmp_path):
            'validation_macro_f1': metrics['best_validation_macro_f1']}
     with pytest.raises(RuntimeError, match='Freeze selection'):
         comparison.final_test(tmp_path, row, {'split_assignments': holdouts}, 'cpu')
-    comparison.trainer.write_json(tmp_path / 'frozen_selection.json', {'test_runs': [row]})
+    comparison.trainer.write_json(tmp_path / 'frozen_selection.json', {
+        'test_runs': [row], 'winner': {'architecture': 'bigru', 'radius': 20}})
     result = comparison.final_test(tmp_path, row, {'split_assignments': holdouts}, 'cpu')
     assert len(result['per_class']) == 3
     assert all('average_precision' in item for item in result['per_class'])
@@ -85,6 +86,17 @@ def test_frozen_final_test_exports_normal_bundle(tmp_path):
     assert info['model_construction']['name'] == 'bigru'
     assert (bundle / 'experiment_provenance.json').is_file()
     assert (directory / 'test_confusion_matrix.csv').is_file()
+    comparison.trainer.write_json(tmp_path / 'provenance.json', {'cohort_changes': {
+        'before': {'none/background': 3}, 'largest_window_eligible': {'none/background': 3},
+        'retained': {'none/background': 3}, 'invalid_largest_context_rows': 0,
+        'union_conflict_or_overlap_rows': 0}})
+    report_row = {**row, 'stage': 'finalist', 'architecture': 'bigru', 'radius': 20, 'seed': 42,
+                  'parameter_count': 15747, 'epochs': 1, 'training_seconds': 0.1,
+                  'inference_windows_per_second': 100, 'child_peak_rss_bytes': 1024}
+    comparison.report(tmp_path, [report_row], [result])
+    report = (tmp_path / 'report.md').read_text()
+    assert 'Best tested configuration' in report and 'Average precision' in report
+    assert 'Memory observations' in report and 'not architecture alone' in report
 
 
 def test_selection_ignores_test_metrics():

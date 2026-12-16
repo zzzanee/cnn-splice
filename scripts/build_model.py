@@ -25,7 +25,7 @@ def parse_args(argv=None):
     parser.add_argument('--architecture', choices=['cnn', 'residual', 'bigru'], default='cnn')
     parser.add_argument('--training-seed', type=int, default=42)
     parser.add_argument('--window', type=int, default=40, help='Bases per side (40 produces 80 bases).')
-    parser.add_argument('--seed', type=int, default=42, help='Dataset sampling seed; trainer seed remains 42.')
+    parser.add_argument('--seed', type=int, default=42, help='Dataset sampling seed; independent of --training-seed.')
     parser.add_argument('--hard-negative-fraction', type=float, default=0.5)
     parser.add_argument('--transcript-feature', default='mRNA')
     parser.add_argument('--exclude-chrom', action='append', default=[])

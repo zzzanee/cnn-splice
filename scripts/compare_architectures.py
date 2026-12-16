@@ -317,16 +317,40 @@ def report(root, results, final=None):
         lines.extend(['', '## Repeated-seed validation summary', '', '```', summaries.to_string(), '```'])
     if final:
         trainer.write_json(root / 'final_test_results.json', final)
-        lines.extend(['', '## Frozen final test results', '', '```json', json.dumps(final, indent=2), '```'])
+        winner = json.loads((root / 'frozen_selection.json').read_text())['winner']
+        lines.extend(['', f"**Best tested configuration:** {winner['architecture']}, radius {winner['radius']} "
+                      f"({2 * winner['radius']} bases), selected by repeated-seed validation mean.",
+                      'This compares combined architecture/window settings, not architecture alone.',
+                      '', '## Frozen final test results', '',
+                      '|Run|Macro F1|Accuracy|', '|---|---:|---:|'])
+        for row in final:
+            lines.append(f"|{row['run']}|{row['macro_f1_all']:.5f}|{row['accuracy']:.5f}|")
+        lines.extend(['', '|Run|Class|Precision|Recall|F1|Average precision|', '|---|---|---:|---:|---:|---:|'])
+        for row in final:
+            for item in row['per_class']:
+                ap = item['average_precision']
+                ap_text = f'{ap:.5f}' if ap is not None else 'undefined'
+                lines.append(f"|{row['run']}|{item['class']}|{item['precision']:.5f}|{item['recall']:.5f}|{item['f1']:.5f}|{ap_text}|")
+        lines.extend(['', 'Normal bundles and confusion matrices are in the corresponding `models/c_elegans/WBcel235/` bundle/run directories.',
+                      'Full precision metrics and bundle paths: `final_test_results.json`.'])
     changes = json.loads((root / 'provenance.json').read_text())['cohort_changes']
-    lines.extend(['', '## Cohort changes', '', '```json', json.dumps(changes, indent=2), '```', '',
-        '## Measurement and evidence limits', '',
+    lines.extend(['', '## Cohort changes', '', '|Label/category|Original|Eligible at radius 160|Retained everywhere|', '|---|---:|---:|---:|'])
+    for category, count in changes['before'].items():
+        lines.append(f"|{category}|{count}|{changes['largest_window_eligible'].get(category, 0)}|{changes['retained'].get(category, 0)}|")
+    lines.extend(['', f"Removed {changes['invalid_largest_context_rows']} invalid largest-context rows, then the union of "
+                  f"{changes['union_conflict_or_overlap_rows']} conflict/overlap rows. No negative resampling.",
+                  '', '## Memory observations', '',
+                  f"Maximum completed-child peak RSS: {table.child_peak_rss_bytes.max() / 1024**3:.2f} GiB.",
+                  f"MPS inference snapshots: maximum allocated {table.get('mps_current_allocated_bytes', pd.Series([0])).max() / 1024**2:.1f} MiB; "
+                  f"maximum driver allocation {table.get('mps_driver_allocated_bytes', pd.Series([0])).max() / 1024**2:.1f} MiB.",
+                  'Per-run observations are in `experiments.csv`; these are not isolated training-device peaks.',
+                  '', '## Measurement and evidence limits', '',
         '- Throughput: synthetic one-hot batch 128, three warmups and ten timed batches; synchronized accelerator, no CSV/encoding time.',
         '- Child peak RSS is the cumulative maximum across trainer subprocesses, not isolated per-model memory. MPS snapshots are allocated/driver bytes after inference, not training peaks; unified memory overlaps RSS.',
         '- One fixed learning rate (0.001), batch size (128), and preset per architecture. Equal screening epochs and finalist early-stopping limits; no exhaustive tuning.',
         '- Screening uses 24k training / 12k validation targets sampled proportionally by label and negative category, rounding per category. Test rows are never sampled or scored for screening.',
         '- Historical negative sampling seed and original build command are unknown. No negatives are replaced; filtering changes counts as recorded above. Larger windows retain the original negative anchors/exclusion policy; they do not impose a new radius-sized exclusion zone.',
-        '- Three seeds, when complete, test training variability only. One organism and previously used chromosome holdouts do not establish universal superiority, whole-genome scanning accuracy, or cross-species transfer.',
+        '- Repeated seeds test training variability only. One organism and previously used chromosome holdouts do not establish universal superiority, whole-genome scanning accuracy, or cross-species transfer.',
         '- TorchScript is deprecated upstream; the installed Python 3.14 stack warns, although round-trip tests pass.'])
     (root / 'report.md').write_text('\n'.join(lines) + '\n')
 
