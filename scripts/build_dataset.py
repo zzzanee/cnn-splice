@@ -76,6 +76,8 @@ def parse_args(argv=None):
         required=True,
         help="Location of the output CSV file.",
     )
+    parser.add_argument("--species-id", help="Optional species identity retained on every row.")
+    parser.add_argument("--assembly-id", help="Assembly identity; required with --species-id.")
     parser.add_argument(
         "--window",
         type=int,
@@ -150,6 +152,8 @@ def validate_args(args):
         raise FileNotFoundError(
             f"Annotation file was not found: {args.annotation}"
         )
+    if bool(args.species_id) != bool(args.assembly_id):
+        raise ValueError("--species-id and --assembly-id must be supplied together")
     if args.output.exists():
         raise FileExistsError(f"Dataset already exists: {args.output}. Choose a new output path.")
     if args.window <= 0:
@@ -828,6 +832,10 @@ def main(args):
     )
 
     all_rows = positive_rows + negative_rows
+    if args.species_id:
+        for row in all_rows:
+            row["species_id"] = args.species_id
+            row["assembly_id"] = args.assembly_id
 
     # Shuffle deterministically so the CSV is not grouped entirely by label.
     rng.shuffle(all_rows)
