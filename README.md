@@ -1,13 +1,14 @@
 # CNN Splice
 
-CNN Splice trains a convolutional neural network to classify DNA windows as **none**, **donor**, or **acceptor**. Build labeled windows from a reference genome and annotation, then train one model per species or a pooled model from several species.
+CNN Splice trains neural networks to classify DNA windows as **none**, **donor**, or **acceptor**. Build labeled windows from a reference genome and annotation, then train one model per species or a pooled model from several species.
 
 This is a research baseline, not a biologically validated splice-site predictor. Bring your own reference data and train a model; no datasets or pretrained weights are included.
 
 ## What's here
 
 - Dataset construction from matching FASTA and GFF3 files, including background and motif-centered negative examples.
-- A small, two-convolution-layer classifier using transcript-oriented DNA sequences.
+- Three shared-input architectures: the original CNN, a dilated/residual CNN, and a bidirectional GRU.
+- A bounded, matched-cohort architecture/window comparison with validation-only screening and repeated-seed finalists.
 - Reusable species datasets with explicit mitochondrial exclusions and input provenance.
 - Per-species chromosome holdouts or pooled species holdouts, validation-based checkpoint selection, and held-out test metrics.
 - Versioned model export and saved-model prediction on labeled or unlabeled CSV windows.
@@ -101,7 +102,7 @@ Conflicting labels for the same sequence cause an error. Sequences shared across
 
 To balance training species, the script samples the same number of rows from each, without replacement, using the smallest training dataset's count. It samples once with seed 42; larger species leave some rows unused. Validation and test data are not balanced. If sampling loses an entire training class, the run fails. Preparation uses `--seed`; training and shuffling default to seed 42 (override with `--training-seed`).
 
-The architecture and cross-entropy loss are unchanged. Validation macro F1 selects the checkpoint, then the selected model scores the test species. Choose groups and sampling settings before looking at test results; do not use test species to tune thresholds or pick another run. This command does not tune thresholds.
+The default architecture remains the original CNN; `--architecture residual` or `--architecture bigru` selects another shared preset. All use the same cross-entropy loss. Validation macro F1 selects the checkpoint, then the selected model scores the test species. Choose groups and sampling settings before looking at test results; do not use test species to tune thresholds or pick another run. This command does not tune thresholds.
 
 The bundle goes to `artifacts/pooled/mammals/mammals_v001/`, next to `mammals_v001_run/`. In this path, `pooled` and `mammals` identify the pool, not a reference assembly.
 
@@ -118,7 +119,7 @@ python scripts/train_cnn.py \
   --eval-output-dir results/mammals_v001_independent --device cpu
 ```
 
-Use a new model version for every run; existing datasets, runs and bundles are never overwritten. Both training commands accept `--epochs`, `--patience`, `--batch-size`, `--learning-rate`, `--cpu-threads` and `--log-every`. See `--help` for defaults.
+Use a new model version for every run; existing datasets, runs and bundles are never overwritten. Both training commands accept `--architecture`, `--training-seed`, `--epochs`, `--patience`, `--batch-size`, `--learning-rate`, `--cpu-threads` and `--log-every`. See `--help` for defaults.
 
 These are window classifiers, not whole-genome splice-site discovery tools. Their softmax scores are not calibrated biological probabilities. A species holdout is useful for experiments, but it does not establish cross-species biological validity; related sequences can still occur across splits.
 
@@ -224,7 +225,7 @@ Use independent held-out windows for performance estimates. Passing the training
 
 ## Architecture selection
 
-All training entry points accept `--architecture cnn|residual|bigru` and
+All Python training entry points accept `--architecture cnn|residual|bigru` and
 `--training-seed 42`. The default `cnn` is unchanged. `residual` uses six
 32-channel dilated residual blocks and anchor/mean readout; `bigru` uses a
 32-unit bidirectional GRU and anchor/final-state readout. Fixed versioned
@@ -251,8 +252,16 @@ For validation-only experiments, use `train_cnn.py --train --validation-only`.
 It saves `validation_model.ts`, checkpoints, and validation metrics in the run
 folder, but does not score test examples or export a normal bundle. Optional
 `--split-file splits.json` freezes chromosome assignments using a JSON object
-with `test` and `validation` lists; the usual split checks still apply. Without
-this flag, existing automatic chromosome assignments are unchanged.
+with `test` and `validation` lists; the usual split checks still apply:
+
+```json
+{"test": ["NC_003283.11"], "validation": ["NC_003284.9"]}
+```
+
+These IDs are specific to the local c_elegans comparison, not defaults for other
+genomes. Without this flag, existing automatic chromosome assignments are unchanged.
+`--split-file` and `--validation-only` belong to the standalone trainer; pooled
+training continues to use explicit species groups, not chromosome split files.
 
 ### Bounded local c_elegans comparison
 
@@ -260,8 +269,8 @@ this flag, existing automatic chromosome assignments are unchanged.
 # Always choose a new output directory; no downloads or other species.
 mkdir -p results
 nohup python -u scripts/compare_architectures.py \
-  --output-dir results/architecture_comparison_v001 --device mps \
-  > results/architecture_comparison_v001.launch.log 2>&1 < /dev/null &
+  --output-dir results/architecture_comparison_v002 --device mps \
+  > results/architecture_comparison_v002.launch.log 2>&1 < /dev/null &
 ```
 
 This specific comparison requires the local `data/c_elegans/{features.csv,
@@ -324,11 +333,76 @@ artifacts/<genome-id>/<assembly-id>/
     test_per_class.csv
 ```
 
-Keep the bundle files together. `metadata.json` records the input contract, label order, file and dataset hashes, chromosome assignments, training settings, and test metrics. Bundles use TorchScript (`model.ts`); `weights.pt` contains the corresponding model state.
+Keep the bundle files together. `metadata.json` records the input contract, label order, file and dataset hashes, chromosome assignments, architecture construction preset/settings, parameter count, training settings, and test metrics. Bundles use TorchScript (`model.ts`); `weights.pt` contains the corresponding model state.
 
 Training checkpoints and logs are saved during the run, but the CLI does not provide a resume option. For remote training, `scripts/train_cnn.py` is self-contained: copy it, the input CSV, and install its dependencies on the training host.
 
-## Baseline results and limitations
+## Results and limitations
+
+### Completed architecture/window comparison
+
+A local c_elegans WBcel235 comparison completed 12 screening runs, six full-cohort
+repeats, and two frozen test evaluations on 2026-12-16 UTC. All radii used the
+same 446,803 anchors and frozen chromosome assignments. Of the original 447,286
+rows, three lacked valid largest-window context and 480 were removed by the
+union of conflicting-label/cross-split overlap filters. No negatives were resampled.
+
+Screening validation macro F1 (three epochs, seed 42, approximately 24k training
+and 12k validation rows; **not full-cohort or test results**):
+
+| Radius / total bases | Original CNN | Residual CNN | BiGRU |
+|---|---:|---:|---:|
+| 20 / 40 | 0.94497 | 0.94504 | 0.92939 |
+| 40 / 80 | 0.95348 | 0.95429 | 0.93812 |
+| 80 / 160 | 0.96218 | 0.96340 | 0.92905 |
+| 160 / 320 | 0.95876 | 0.96424 | 0.92251 |
+
+The screening winner and radius-40 CNN baseline advanced to full-cohort training
+with seeds 42/73/101. The table reports the mean and sample standard deviation
+across these three training seeds, not uncertainty across independent datasets. All used Adam, learning rate 0.001, batch size 128,
+up to 12 epochs, and patience 3. Mean validation F1 chose the configuration;
+the highest-validation seed of each finalist was frozen before test scoring.
+
+| Configuration | Parameters | Validation macro F1, mean ± sample SD | Selected seed | Test macro F1 | Test accuracy |
+|---|---:|---:|---:|---:|---:|
+| **Residual CNN, radius 160** | 42,531 | **0.985247 ± 0.000636** | 42 | **0.977682** | **0.977452** |
+| Original CNN, radius 40 | 167,155 | 0.965751 ± 0.000626 | 73 | 0.957850 | 0.957457 |
+
+**Best tested configuration: residual CNN at radius 160 (320 bases).** This is
+evidence for the combined architecture/window choice, not an isolated
+architecture gain. BiGRUs received screening only; this does not rule out better
+recurrent settings. The comparison did not establish that still larger windows
+help or that the residual CNN beats radius 80 after equal full training.
+
+The run took 40 minutes 36 seconds and produced about 571 MiB on an Apple M3,
+16 GiB RAM, MPS, one CPU thread. Selected-run synthetic inference throughput was
+about 25,700 windows/s for the winner versus 147,000 for the baseline (batch 128,
+warm, synchronized MPS; excludes encoding and I/O). Maximum completed-child
+process peak RSS was 1.46 GiB, a cumulative high-water mark, not isolated model
+or training-device memory. Full timings, memory limits, per-class metrics,
+average precision, confusion matrices, and hashes are in the local report and
+machine-readable artifacts under `results/architecture_comparison_v001/`.
+These ignored artifacts and source genomes are **not shipped with a clone**.
+
+The winning normal bundle is
+`results/architecture_comparison_v001/models/c_elegans/WBcel235/finalist_residual_w160_s42/`.
+For a validation-only reproduction from the saved matched cohort:
+
+```bash
+E=results/architecture_comparison_v001
+python scripts/train_cnn.py --train --validation-only \
+  --features "$E/windows_w160.csv" --split-file "$E/splits.json" \
+  --architecture residual --training-seed 42 --epochs 12 --patience 3 \
+  --batch-size 128 --device mps --model-version residual_w160_reproduction_v001
+```
+
+Use a fresh model version. This command does not score test or create a normal
+bundle. The bounded comparison runner performs normal export only after freezing
+finalists. **The test chromosome, NC_003283.11, was used in earlier development;
+it is not a fresh independent evaluation.** No settings were changed using its
+new test scores.
+
+### Historical proof-of-concept baseline
 
 An initial *Caenorhabditis elegans* WBcel235 run achieved **95.71% macro F1** and **95.66% accuracy** on 96,328 sampled windows from a held-out chromosome. These are results from one experiment, not a reproducibility guarantee or a genome-scanning accuracy estimate. The original annotation/build provenance is incomplete, and the result has not been independently reproduced.
 
@@ -339,7 +413,7 @@ Important limitations:
 - Annotation-derived labels can be incomplete or ambiguous. Software checks alone do not establish biological correctness.
 - The baseline is genome-specific; transfer to other assemblies or species requires separate evaluation.
 - Pooled models have species-level holdouts, but have not been biologically validated across species.
-- Longer-context models, architecture comparisons, and real genomic interval evaluation remain future work.
+- Larger-than-320-base contexts, attention/hybrid models, independent evaluation, and real genomic interval validation remain untested; no universal architecture winner is established.
 
 ## Tests
 
@@ -348,7 +422,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-Tests build small synthetic genomes in temporary directories; no downloads or pretrained weights are needed. They check dataset preparation, both training modes, split separation and balancing, checkpoint selection, export/reload, CSV evaluation and overwrite protection. The standalone trainer is also tested outside the repository.
+Tests build small synthetic genomes in temporary directories; no downloads or pretrained weights are needed. They check dataset preparation, both training modes with all architectures, valid/invalid model settings, finite forward/backward passes at every tested radius, matched cohorts and overlap removal, validation-only selection, frozen finalization, export/reload and old-bundle compatibility, CSV evaluation, and overwrite protection. The standalone trainer is also tested outside the repository.
 
 CPU and Apple MPS have synthetic test coverage. MPS tests skip if the backend is unavailable. Development has been on Apple silicon; CUDA has not been verified.
 
@@ -356,11 +430,12 @@ CPU and Apple MPS have synthetic test coverage. MPS tests skip if the backend is
 
 ```text
 scripts/
-  build_model.py     # One-command dataset construction and CNN training
+  build_model.py     # One-command dataset construction and neural-network training
   build_dataset.py   # FASTA + GFF3 → labeled windows
   build_features.py  # Optional numeric features and sequence groups
   train_cnn.py       # Self-contained single-species trainer and saved-model evaluation
   train_multi.py     # Explicit table → reusable preparation → per-species or pooled training
+  compare_architectures.py  # Bounded local c_elegans architecture/window comparison
 tests/               # Synthetic dataset and training-workflow tests
 ```
 

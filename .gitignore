@@ -30,7 +30,7 @@ env/
 *.swp
 *.swo
 
-# In development: keep local until real-data validation and a later release
+# In development
 /scripts/train_multi.sh
 /genomes_table.csv
 /scripts/audit_training.py
@@ -39,7 +39,7 @@ env/
 /scripts/evaluate_intervals.py
 /tests/test_prediction.py
 
-# Research inputs and outputs; keep locally, never in the source commit
+# Research inputs and outputs
 /data/
 /artifacts/
 /results/
