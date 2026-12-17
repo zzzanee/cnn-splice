@@ -23,6 +23,9 @@ Date Created: 8/20/2026
 Date Last Modified: 10/8/2026   
 """
 import argparse
+from bisect import bisect_left
+from collections import defaultdict
+import json
 import random
 from pathlib import Path
 
@@ -105,6 +108,10 @@ def parse_args(argv=None):
             "donor-like GT and acceptor-like AG motifs."
         ),
     )
+    parser.add_argument('--negative-policy', choices=('legacy', 'near-boundary'), default='legacy',
+                        help='legacy preserves old cohorts; near-boundary enables annotation-relative nearby negatives.')
+    parser.add_argument('--near-boundary-distance', type=int, default=160,
+                        help='Sampling distance in bases, independent of input context radius.')
     parser.add_argument(
         "--exclude-chrom",
         action="append",
@@ -156,6 +163,12 @@ def validate_args(args):
         raise ValueError("--species-id and --assembly-id must be supplied together")
     if args.output.exists():
         raise FileExistsError(f"Dataset already exists: {args.output}. Choose a new output path.")
+    if args.output.with_suffix('.sampling.json').exists():
+        raise FileExistsError(f'Sampling audit already exists: {args.output.with_suffix(".sampling.json")}')
+    if args.near_boundary_distance < 1:
+        raise ValueError('--near-boundary-distance must be positive')
+    if args.negative_policy == 'near-boundary' and args.hard_negative_fraction > 0.75:
+        raise ValueError('near-boundary reserves 25% of negatives; hard fraction must be <= 0.75')
     if args.window <= 0:
         raise ValueError("--window must be greater than zero")
     if args.seed < 0:
@@ -435,8 +448,8 @@ def extract_positive_examples(
     -------
     tuple[list[dict], set[tuple]]
         dataset rows for unique donor and acceptor examples, followed by the
-        chromosome-position pairs that must be avoided during negative
-        sampling
+        complete (chromosome, strand, 1-based anchor) truth, including sites
+        whose positive windows are filtered
     """
 
     rows = []
@@ -494,6 +507,8 @@ def extract_positive_examples(
                 continue
 
             seen_sites.add(site_key)
+            # Protect complete supported truth, even when its context is unusable.
+            used_positions.add((seqid, strand, anchor))
 
             sequence = get_window(
                 chrom_record=chrom,
@@ -522,9 +537,6 @@ def extract_positive_examples(
                 }
             )
 
-        used_positions.add((seqid, intron_start))
-        used_positions.add((seqid, intron_end))
-
     print(f"  examined {n_introns} annotated introns")
     print(f"  extracted {len(rows)} unique positive windows")
     print(f"  skipped {n_excluded} introns from excluded chromosomes")
@@ -545,14 +557,18 @@ def generate_negative_examples(
     rng,
     hard_negative_fraction=0.5,
     used_sequences=None,
+    negative_policy='legacy',
+    near_boundary_distance=160,
 ):
     """
     Generates background and motif-centered genomic negative examples.
 
     Hard negatives are extracted from real genomic positions that contain a
     centered donor-like GT or acceptor-like AG motif after strand orientation.
-    All negative examples avoid annotated splice boundaries, duplicate
-    positions, and sequences already used by positive examples.
+    All negatives avoid actual same-strand annotated anchors and positive
+    sequences. Legacy additionally excludes the radius band on either strand.
+    Near-boundary reserves 25% for offsets 1..near_boundary_distance from truth;
+    the remaining background/motif draws may also land near boundaries.
 
     PARAMETERS
     ----------
@@ -561,7 +577,7 @@ def generate_negative_examples(
     excluded_chroms : set[str]
         chromosome identifiers that should not contribute examples
     used_positions : set[tuple]
-        chromosome-position pairs representing annotated splice boundaries
+        complete (chromosome, strand, 1-based anchor) annotation truth
     count : int
         number of negative examples to generate
     window : int
@@ -573,6 +589,10 @@ def generate_negative_examples(
         0.5
     used_sequences : set[str] or None, optional
         positive sequences that cannot be reused as negatives, by default None
+    negative_policy : str
+        legacy radius-band exclusion, or near-boundary annotation-relative sampling
+    near_boundary_distance : int
+        maximum offset for the reserved 25% near-boundary quota, independent of window
 
     RETURNS
     -------
@@ -588,6 +608,19 @@ def generate_negative_examples(
         within the maximum number of attempts
     """
 
+    if negative_policy not in ('legacy', 'near-boundary'):
+        raise ValueError('Unknown negative policy')
+    if not 0 <= hard_negative_fraction <= 1 or near_boundary_distance < 1:
+        raise ValueError('Invalid sampling fraction or distance')
+    if negative_policy == 'near-boundary' and hard_negative_fraction > 0.75:
+        raise ValueError('near-boundary hard fraction must be <= 0.75')
+    if any(len(site) != 3 for site in used_positions):
+        raise ValueError('Truth must contain (chrom, strand, 1-based anchor) triples')
+    legacy_positions = {(chrom, position) for chrom, strand, position in used_positions}
+    truth = sorted(site for site in used_positions if site[0] not in excluded_chroms
+                   and site[0] in genome)
+    if negative_policy == 'near-boundary' and count and not truth:
+        raise ValueError('near-boundary sampling requires complete annotation truth')
     print("generating negative examples...")
 
     chromosome_ids = [
@@ -614,12 +647,14 @@ def generate_negative_examples(
     hard_count = round(count * hard_negative_fraction)
     hard_donor_count = hard_count // 2
     hard_acceptor_count = hard_count - hard_donor_count
-    background_count = count - hard_count
+    near_count = round(count * 0.25) if negative_policy == 'near-boundary' else 0
+    background_count = count - hard_count - near_count
 
     sampling_targets = [
         ("background", background_count),
         ("hard_donor_gt", hard_donor_count),
         ("hard_acceptor_ag", hard_acceptor_count),
+        ("near_boundary", near_count),
     ]
 
     rows = []
@@ -647,18 +682,24 @@ def generate_negative_examples(
                 chrom_len - window - 1,
             )
             strand = rng.choice(("+", "-"))
-            position_key = (seqid, position)
+            if negative_type == 'near_boundary':
+                seqid, strand, anchor = rng.choice(truth)
+                position = anchor + rng.choice((-1, 1)) * rng.randint(1, near_boundary_distance)
+                chrom = genome[seqid]
+            position_key = ((seqid, position) if negative_policy == 'legacy'
+                            else (seqid, strand, position))
 
             if position_key in selected_positions:
                 continue
 
-            near_splice_site = any(
-                (seqid, nearby_position) in used_positions
-                for nearby_position in range(
-                    position - window,
-                    position + window + 1,
-                )
+            near_splice_site = (
+                any((seqid, p) in legacy_positions
+                    for p in range(position - window, position + window + 1))
+                if negative_policy == 'legacy'
+                else (seqid, strand, position) in used_positions
             )
+            if position < 1 or position > len(chrom.seq):
+                continue
 
             if near_splice_site:
                 continue
@@ -719,6 +760,29 @@ def generate_negative_examples(
     print(f"  generated {len(rows)} total negative examples")
 
     return rows
+
+
+def sampling_audit(rows, truth, policy, distance):
+    """Count categories by chromosome, strand and nearest same-strand truth distance."""
+    anchors = defaultdict(list)
+    for chrom, strand, position in sorted(truth):
+        anchors[chrom, strand].append(position)
+    counts = defaultdict(int)
+    for row in rows:
+        positions = anchors[row['chrom'], row['strand']]
+        index = bisect_left(positions, row['position'])
+        neighbors = positions[max(0, index - 1):index + 1]
+        nearest = min((abs(p - row['position']) for p in neighbors), default=None)
+        band = ('no_truth' if nearest is None else '0' if nearest == 0
+                else f'1..{distance}' if nearest <= distance else f'>{distance}')
+        if row['label'] == 'none' and nearest == 0:
+            raise ValueError('Annotated true anchor sampled as negative')
+        counts[row['negative_type'] or row['label'], row['chrom'], row['strand'], band] += 1
+    return {'policy': policy, 'near_boundary_distance': distance,
+            'truth_anchors': len(truth),
+            'interpretation': 'Annotation-relative negatives; annotations are not assumed complete.',
+            'counts': [dict(category=c, chrom=chrom, strand=s, distance_to_truth=b, count=n)
+                       for (c, chrom, s, b), n in sorted(counts.items())]}
 
 
 def save_dataset(rows, output_path):
@@ -830,7 +894,14 @@ def main(args):
         rng=rng,
         hard_negative_fraction=args.hard_negative_fraction,
         used_sequences={row["sequence"] for row in positive_rows},
+        negative_policy=args.negative_policy,
+        near_boundary_distance=args.near_boundary_distance,
     )
+    audit_path = args.output.with_suffix('.sampling.json')
+    with audit_path.open('x') as handle:
+        json.dump(sampling_audit(positive_rows + negative_rows, used_positions,
+                                 args.negative_policy, args.near_boundary_distance), handle, indent=2)
+        handle.write('\n')
 
     all_rows = positive_rows + negative_rows
     if args.species_id:

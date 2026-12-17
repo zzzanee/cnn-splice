@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "type": "splice_site_thresholds",
+  "identity": {
+    "genome_id": "c_briggsae",
+    "species_name": "Caenorhabditis briggsae",
+    "assembly_id": "CGC2",
+    "model_version": "residual_w160_s42"
+  },
+  "artifact_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+  "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+  "sequence_length": 320,
+  "created_utc": "2026-12-17T01:39:53.930805+00:00",
+  "selection": {
+    "split": "validation",
+    "identity": {
+      "genome_id": "c_briggsae",
+      "species_name": "Caenorhabditis briggsae",
+      "assembly_id": "CGC2",
+      "model_version": "residual_w160_s42"
+    },
+    "artifact_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+    "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+    "source": {
+      "species_id": "c_briggsae",
+      "assembly_id": "CGC2",
+      "namespace": ""
+    },
+    "fasta_sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+    "sites_sha256": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a",
+    "intervals_sha256": "714d601e81530ad2a6b3fc7989264e0a43e7ea5289c83426b27129ce74612796",
+    "thresholds_sha256": null,
+    "chromosomes": [
+      "X"
+    ],
+    "intervals": [
+      {
+        "chrom": "X",
+        "start": 250001,
+        "end": 500000,
+        "strand": "+"
+      },
+      {
+        "chrom": "X",
+        "start": 6250001,
+        "end": 6500000,
+        "strand": "+"
+      },
+      {
+        "chrom": "X",
+        "start": 11087174,
+        "end": 11337173,
+        "strand": "+"
+      },
+      {
+        "chrom": "X",
+        "start": 14250001,
+        "end": 14500000,
+        "strand": "+"
+      },
+      {
+        "chrom": "X",
+        "start": 250001,
+        "end": 500000,
+        "strand": "-"
+      },
+      {
+        "chrom": "X",
+        "start": 6250001,
+        "end": 6500000,
+        "strand": "-"
+      },
+      {
+        "chrom": "X",
+        "start": 11087174,
+        "end": 11337173,
+        "strand": "-"
+      },
+      {
+        "chrom": "X",
+        "start": 14250001,
+        "end": 14500000,
+        "strand": "-"
+      }
+    ],
+    "annotation_counts": {
+      "input_rows": 198904,
+      "outside_intervals": 196825,
+      "unique_sites_in_intervals": 2079
+    },
+    "batch_size": 128,
+    "device": "mps",
+    "torch_cpu_threads": 1
+  },
+  "profiles": {
+    "sensitive": {
+      "exhaustive": {
+        "donor": {
+          "threshold": 0.2726537585258484,
+          "validation_precision": 0.0899023369375654,
+          "validation_scorable_recall": 0.9903938520653218,
+          "target": 0.99,
+          "target_met": true
+        },
+        "acceptor": {
+          "threshold": 0.26330992579460144,
+          "validation_precision": 0.06994148863790992,
+          "validation_scorable_recall": 0.9903660886319846,
+          "target": 0.99,
+          "target_met": true
+        }
+      },
+      "motif": {
+        "donor": {
+          "threshold": 0.003159354906529188,
+          "validation_precision": 0.02744909924315105,
+          "validation_scorable_recall": 0.989433237271854,
+          "target": 0.99,
+          "target_met": false
+        },
+        "acceptor": {
+          "threshold": 0.26330992579460144,
+          "validation_precision": 0.10955984226793136,
+          "validation_scorable_recall": 0.9903660886319846,
+          "target": 0.99,
+          "target_met": true
+        }
+      }
+    },
+    "balanced": {
+      "exhaustive": {
+        "donor": {
+          "threshold": 0.9916878342628479,
+          "validation_precision": 0.7046808510638298,
+          "validation_scorable_recall": 0.7953890489913544,
+          "target": null,
+          "target_met": null
+        },
+        "acceptor": {
+          "threshold": 0.9975605010986328,
+          "validation_precision": 0.7440758293838863,
+          "validation_scorable_recall": 0.75626204238921,
+          "target": null,
+          "target_met": null
+        }
+      },
+      "motif": {
+        "donor": {
+          "threshold": 0.9915796518325806,
+          "validation_precision": 0.8234704112337011,
+          "validation_scorable_recall": 0.7886647454370798,
+          "target": null,
+          "target_met": null
+        },
+        "acceptor": {
+          "threshold": 0.9964936375617981,
+          "validation_precision": 0.7447774750227066,
+          "validation_scorable_recall": 0.789980732177264,
+          "target": null,
+          "target_met": null
+        }
+      }
+    },
+    "selective": {
+      "exhaustive": {
+        "donor": {
+          "threshold": 0.9996440410614014,
+          "validation_precision": 0.901010101010101,
+          "validation_scorable_recall": 0.42843419788664744,
+          "target": 0.9,
+          "target_met": true
+        },
+        "acceptor": {
+          "threshold": 0.9998251795768738,
+          "validation_precision": 0.9002079002079002,
+          "validation_scorable_recall": 0.41714836223506746,
+          "target": 0.9,
+          "target_met": true
+        }
+      },
+      "motif": {
+        "donor": {
+          "threshold": 0.9982788562774658,
+          "validation_precision": 0.9002890173410405,
+          "validation_scorable_recall": 0.5984630163304515,
+          "target": 0.9,
+          "target_met": true
+        },
+        "acceptor": {
+          "threshold": 0.9998251795768738,
+          "validation_precision": 0.9002079002079002,
+          "validation_scorable_recall": 0.41714836223506746,
+          "target": 0.9,
+          "target_met": true
+        }
+      }
+    }
+  }
+}

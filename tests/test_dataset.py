@@ -104,6 +104,65 @@ class DatasetTests(unittest.TestCase):
             finally:
                 db.conn.close()
 
+    def test_complete_truth_protected_before_positive_filtering(self):
+        """Edge/ambiguous positives still protect their exact anchors, on both strands."""
+        from Bio.Seq import Seq
+        from Bio.SeqRecord import SeqRecord
+        from scripts import build_dataset as b
+        db = Mock()
+        transcript = Mock(seqid='chr', strand='+')
+        minus = Mock(seqid='chr', strand='-')
+        db.features_of_type.return_value = [transcript, minus]
+        db.children.side_effect = [
+            [Mock(end=2), Mock(start=10)], [Mock(end=80), Mock(start=100)]]
+        genome = {'chr': SeqRecord(Seq('N' * 120), id='chr')}
+        rows, truth = b.extract_positive_examples(genome, db, 'mRNA', set(), 8)
+        self.assertEqual(rows, [])
+        self.assertEqual(truth, {('chr', '+', 3), ('chr', '+', 9),
+                                 ('chr', '-', 81), ('chr', '-', 99)})
+
+    def test_near_policy_protects_exact_sites_and_allows_neighbors(self):
+        from Bio.Seq import Seq
+        from Bio.SeqRecord import SeqRecord
+        from scripts import build_dataset as b
+        genome = {'chr': SeqRecord(Seq(''.join(random.Random(5).choices('ACGT', k=2000))), id='chr')}
+        truth = {('chr', '+', 500), ('chr', '-', 1000)}
+        for strand, anchor in [('+', 500), ('-', 1000)]:
+            rng = Mock()
+            rng.choices.return_value = ['chr']
+            rng.choice.return_value = strand
+            rng.randint.side_effect = [anchor, anchor + 1]
+            rows = b.generate_negative_examples(genome, set(), truth, 1, 8, rng,
+                                               hard_negative_fraction=0, negative_policy='near-boundary')
+            self.assertEqual(rows[0]['position'], anchor + 1)
+            self.assertEqual(rows[0]['strand'], strand)
+        # The same genomic coordinate on the opposite strand is not this true site.
+        rng = Mock()
+        rng.choices.return_value = ['chr']
+        rng.choice.return_value = '-'
+        rng.randint.return_value = 500
+        opposite = b.generate_negative_examples(genome, set(), truth, 1, 8, rng,
+                                                hard_negative_fraction=0, negative_policy='near-boundary')
+        self.assertEqual((opposite[0]['strand'], opposite[0]['position']), ('-', 500))
+        def sample():
+            return b.generate_negative_examples(genome, set(), truth, 40, 8, random.Random(42),
+                                               negative_policy='near-boundary', near_boundary_distance=12)
+        rows = sample()
+        self.assertEqual(rows, sample())
+        self.assertEqual({r['strand'] for r in rows}, {'+', '-'})
+        self.assertEqual(sum(r['negative_type'] == 'near_boundary' for r in rows), 10)
+        for row in rows:
+            self.assertNotIn((row['chrom'], row['strand'], row['position']), truth)
+            if row['negative_type'] == 'near_boundary':
+                self.assertTrue(any(c == row['chrom'] and s == row['strand'] and
+                                    1 <= abs(p - row['position']) <= 12 for c, s, p in truth))
+        audit = b.sampling_audit(rows, truth, 'near-boundary', 12)
+        self.assertEqual(sum(r['count'] for r in audit['counts']), 40)
+        self.assertFalse(any(r['distance_to_truth'] == '0' for r in audit['counts']))
+        with self.assertRaises(ValueError):
+            b.generate_negative_examples(genome, set(), truth, 1, 8, random.Random(1),
+                                         hard_negative_fraction=1, negative_policy='near-boundary')
+
     def test_ambiguous_negative_candidates_are_replaced(self):
         """Retries N-containing background and motif candidates in the same quotas."""
         from Bio.Seq import Seq
@@ -194,6 +253,14 @@ class DatasetTests(unittest.TestCase):
             run("build_dataset.py", "--genome", root / "genome.fa", "--annotation", root / "annotation.gff3",
                 "--output", root / "repeated.csv", "--window", "8", "--seed", "42", "--rebuild-db")
             self.assertEqual((root / "repeated.csv").read_bytes(), original)
+            for name in ('near_a.csv', 'near_b.csv'):
+                run('build_dataset.py', '--genome', root / 'genome.fa',
+                    '--annotation', root / 'annotation.gff3', '--output', root / name,
+                    '--window', '8', '--seed', '42', '--negative-policy', 'near-boundary',
+                    '--near-boundary-distance', '12')
+            self.assertEqual((root / 'near_a.csv').read_bytes(), (root / 'near_b.csv').read_bytes())
+            self.assertEqual((root / 'near_a.sampling.json').read_bytes(),
+                             (root / 'near_b.sampling.json').read_bytes())
             features = root / "features.csv"
             run("build_features.py", "--input", dataset, "--output", features)
             with features.open() as handle:

@@ -1,0 +1,20 @@
+{
+  "experiment": "scanner_sampling_v002",
+  "parent_head": "4ffa606f7b477691235ead5454102ca6a7ae7603",
+  "predeclared_before_fitting": true,
+  "species": "c_briggsae", "assembly": "CGC2",
+  "train": ["I", "II", "III", "IV"], "validation": ["X"], "historical_test": ["V"],
+  "fresh_test": "None defensible for this within-species model: V already consulted. Do not score V again. Other species are not a substitute within-species test.",
+  "policies": {"baseline": "legacy radius-wide exclusion, 50% background / 25% GT / 25% AG", "new": "near-boundary: 25% background / 25% GT / 25% AG / 25% near-boundary; nearest same-strand truth distance 1..160; all exact supported same-strand anchors protected, including filtered positives"},
+  "sampling_seed": 42, "paired_training_seeds": [42],
+  "architecture": "residual", "radius": 160, "optimizer": "Adam", "learning_rate": 0.001,
+  "batch_size": 128, "epochs": 20, "patience": 4, "cpu_threads": 1, "device": "mps", "withhold_test": true,
+  "positive_cohort_check": "Require identical complete and retained positive rows before training; retain unchanged chromosome split and exact-sequence overlap guards. Negatives and their retention may differ.",
+  "baseline": "Regenerate legacy with current code; require byte identity to existing preparation before reusing existing seed-42 model. If not identical, train a new baseline with same settings.",
+  "validation_regions": "Before predictions, partition X into 250kb tiles starting at 1; exclude tiles overlapping historical X:11087174-11337173. Rank tiles lexicographically by annotated site density then GC fraction then start. Choose ranks 0, floor((n-1)/2), n-1, both strands. Include historical interval as fourth nonoverlapping region. Record region stats before scans. Compare pooled and per-region fixed pooled thresholds.",
+  "model_choice": "No search: paired seed-42 comparison only; report new even if worse. Window validation chooses each checkpoint under existing trainer.",
+  "profiles": {"discovery": {"implementation": "sensitive", "scorable_recall_target": 0.99}, "high_confidence": {"implementation": "selective", "annotation_relative_precision_target": 0.90}, "comparison": "balanced validation F1; exhaustive primary, motif secondary"},
+  "selection": "Validation only, pooled regions for each model; no test evaluation or biological probability interpretation.",
+  "resources": {"host": "Apple M3; 16 GiB RAM; MPS available; 273 GiB disk free", "max_training_jobs": 2, "expected_training_minutes": 20, "max_wall_minutes": 60, "max_new_artifacts_gib": 4, "max_process_rss_gib": 8, "scan_bases_per_model": 1000000, "no_background_jobs_on_handoff": true},
+  "scope": "No new architecture, dependencies, pooled training, multilabel outputs, trans-splicing, or prediction-mined negatives. Annotation-relative negatives do not imply complete annotation. No whole-genome score output."
+}

@@ -6,6 +6,29 @@ It is a **research pilot**, not a validated biological predictor. No weights, ge
 annotation databases, or hosted release are included. See [completed evidence and
 blockers](../experiments/scanner_pilot_v001/report.md).
 
+## Near-boundary sampling follow-up
+
+The [paired sampling experiment](../experiments/scanner_sampling_v002/report.md)
+adds an explicit opt-in policy, not a new architecture or prediction-mined negatives:
+
+```bash
+python scripts/train_multi.py prepare --table species_references_v001.csv \
+  --species c_briggsae --prepared-dir data/prepared/NEW_near \
+  --window 160 --seed 42 --hard-negative-fraction 0.5 \
+  --negative-policy near-boundary --near-boundary-distance 160
+```
+
+At these settings negatives are 25% random background, 25% GT, 25% AG and 25%
+near-boundary offsets. Every actual supported same-strand annotation anchor is
+protected before positive context filtering. Other annotation-unmatched anchors,
+including nearby ones, are eligible; annotations are not assumed complete. Sampling
+distance is independent of input radius. `windows.sampling.json` records category,
+chromosome, strand and distance-band counts. `legacy` remains the default to preserve
+old preparation recipes; choose the new policy explicitly. New sampling improved
+pooled donor F1 but reduced acceptor recall/F1 in the one-seed follow-up; it is not
+an unconditional model promotion. Discovery/high-confidence reuse sensitive/selective
+profiles with the existing 99% recall / 90% annotation-relative precision targets.
+
 ## Contract
 
 - Use only trusted local TorchScript bundles. Hash checks detect changes, **not malicious models**.

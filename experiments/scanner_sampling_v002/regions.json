@@ -1,0 +1,48 @@
+{
+  "rule": "plan.json validation_regions; no predictions read",
+  "fasta_sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+  "sites_sha256": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a",
+  "candidate_tiles": 87,
+  "regions": [
+    {
+      "name": "sparse",
+      "chrom": "X",
+      "start": 6250001,
+      "end": 6500000,
+      "annotated_sites": 117,
+      "genes_by_midpoint": 16,
+      "gc_fraction": 0.354512,
+      "ambiguous_bases": 0
+    },
+    {
+      "name": "median",
+      "chrom": "X",
+      "start": 14250001,
+      "end": 14500000,
+      "annotated_sites": 449,
+      "genes_by_midpoint": 40,
+      "gc_fraction": 0.377336,
+      "ambiguous_bases": 0
+    },
+    {
+      "name": "dense",
+      "chrom": "X",
+      "start": 250001,
+      "end": 500000,
+      "annotated_sites": 901,
+      "genes_by_midpoint": 57,
+      "gc_fraction": 0.371456,
+      "ambiguous_bases": 0
+    },
+    {
+      "name": "historical",
+      "chrom": "X",
+      "start": 11087174,
+      "end": 11337173,
+      "annotated_sites": 612,
+      "genes_by_midpoint": 36,
+      "gc_fraction": 0.380072,
+      "ambiguous_bases": 0
+    }
+  ]
+}

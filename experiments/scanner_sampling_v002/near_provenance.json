@@ -1,0 +1,81 @@
+{
+  "split": "validation",
+  "identity": {
+    "genome_id": "c_briggsae",
+    "species_name": "Caenorhabditis briggsae",
+    "assembly_id": "CGC2",
+    "model_version": "residual_w160_s42_near"
+  },
+  "artifact_sha256": "47e1b6c086b99fe57f4f541fb591658f74c0047e8af1199c8a1891c88fa46dbb",
+  "metadata_sha256": "8087711812981b7293546dab5039b9b9ef51284882a660e8504cc0d507af5cc5",
+  "source": {
+    "species_id": "c_briggsae",
+    "assembly_id": "CGC2",
+    "namespace": ""
+  },
+  "fasta_sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+  "sites_sha256": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a",
+  "intervals_sha256": "714d601e81530ad2a6b3fc7989264e0a43e7ea5289c83426b27129ce74612796",
+  "thresholds_sha256": null,
+  "chromosomes": [
+    "X"
+  ],
+  "intervals": [
+    {
+      "chrom": "X",
+      "start": 250001,
+      "end": 500000,
+      "strand": "+"
+    },
+    {
+      "chrom": "X",
+      "start": 6250001,
+      "end": 6500000,
+      "strand": "+"
+    },
+    {
+      "chrom": "X",
+      "start": 11087174,
+      "end": 11337173,
+      "strand": "+"
+    },
+    {
+      "chrom": "X",
+      "start": 14250001,
+      "end": 14500000,
+      "strand": "+"
+    },
+    {
+      "chrom": "X",
+      "start": 250001,
+      "end": 500000,
+      "strand": "-"
+    },
+    {
+      "chrom": "X",
+      "start": 6250001,
+      "end": 6500000,
+      "strand": "-"
+    },
+    {
+      "chrom": "X",
+      "start": 11087174,
+      "end": 11337173,
+      "strand": "-"
+    },
+    {
+      "chrom": "X",
+      "start": 14250001,
+      "end": 14500000,
+      "strand": "-"
+    }
+  ],
+  "annotation_counts": {
+    "input_rows": 198904,
+    "outside_intervals": 196825,
+    "unique_sites_in_intervals": 2079
+  },
+  "batch_size": 128,
+  "device": "mps",
+  "torch_cpu_threads": 1
+}

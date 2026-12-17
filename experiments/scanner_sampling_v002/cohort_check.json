@@ -1,0 +1,37 @@
+{
+  "legacy_byte_identical": true,
+  "dataset_sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+  "identical_positive_cohorts_before_and_after_overlap_removal": true,
+  "baseline_model_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+  "baseline_metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+  "rows": {
+    "legacy": {
+      "train": {
+        "rows": 236234,
+        "positives": 118931
+      },
+      "validation": {
+        "rows": 85302,
+        "positives": 40894
+      },
+      "test": {
+        "rows": 76051,
+        "positives": 38858
+      }
+    },
+    "near": {
+      "train": {
+        "rows": 237761,
+        "positives": 118931
+      },
+      "validation": {
+        "rows": 83128,
+        "positives": 40894
+      },
+      "test": {
+        "rows": 76698,
+        "positives": 38858
+      }
+    }
+  }
+}

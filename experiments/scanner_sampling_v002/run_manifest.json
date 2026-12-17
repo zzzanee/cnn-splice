@@ -1,0 +1,93 @@
+{
+  "initial_head": "4ffa606f7b477691235ead5454102ca6a7ae7603",
+  "initial_working_tree": "clean",
+  "status": "completed_validation_only",
+  "fresh_test_status": "unavailable; no test predictions generated",
+  "paired_metadata_checks": "model_construction and training hyperparameters/splits equal; datasets differ only by negatives",
+  "model_paths": {
+    "legacy": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+    "near": "results/scanner_sampling_v002/models/c_briggsae/CGC2/residual_w160_s42_near"
+  },
+  "model_hashes": {
+    "legacy": {
+      "model.ts": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+      "metadata.json": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9"
+    },
+    "near": {
+      "model.ts": "47e1b6c086b99fe57f4f541fb591658f74c0047e8af1199c8a1891c88fa46dbb",
+      "metadata.json": "8087711812981b7293546dab5039b9b9ef51284882a660e8504cc0d507af5cc5"
+    }
+  },
+  "events": [
+    {
+      "name": "prepare_legacy",
+      "log": "results/scanner_sampling_v002/prepare_legacy.log",
+      "log_sha256": "08426f3af35a8a9f3dc895061ec86c01306b7561693a6b4909d16ac592e6c79c",
+      "status": "completed",
+      "wall_seconds": 60.11,
+      "max_process_rss_bytes": 1272397824,
+      "per_process_swaps": 0
+    },
+    {
+      "name": "prepare_near",
+      "log": "results/scanner_sampling_v002/prepare_near.log",
+      "log_sha256": "2fc996afacf7c4c4800875b20c5f91df3fc3581d5d3324cb4007e517d50747b6",
+      "status": "completed",
+      "wall_seconds": 25.95,
+      "max_process_rss_bytes": 1245741056,
+      "per_process_swaps": 0
+    },
+    {
+      "name": "train_near",
+      "log": "results/scanner_sampling_v002/train_near.log",
+      "log_sha256": "f7a7821f2edf0767ad91d45e32ab1ce7f92726df88fcb168278d30fb00990893",
+      "status": "completed",
+      "wall_seconds": 535.6,
+      "max_process_rss_bytes": 1446576128,
+      "per_process_swaps": 0
+    },
+    {
+      "name": "validation_legacy",
+      "log": "results/scanner_sampling_v002/validation_legacy.log",
+      "log_sha256": "7c80b69aa71f7e610d58b277b9b23feca61d09b0473c467b09f955b1e7359ae4",
+      "status": "completed",
+      "wall_seconds": 147.22,
+      "max_process_rss_bytes": 943652864,
+      "per_process_swaps": 0
+    },
+    {
+      "name": "validation_near",
+      "log": "results/scanner_sampling_v002/validation_near.log",
+      "log_sha256": "c0d04ecf6631b42dcc1c6b0eb3e18199c090be2e4554ab85422f59e8319603a7",
+      "status": "completed",
+      "wall_seconds": 147.29,
+      "max_process_rss_bytes": 941277184,
+      "per_process_swaps": 0
+    }
+  ],
+  "failed_attempts": [
+    {
+      "name": "audit_near",
+      "reason": "wrong legacy C. elegans split file; unknown chromosomes, safely stopped",
+      "preserved": "results/scanner_sampling_v002/audit_near.log"
+    }
+  ],
+  "tests": {
+    "focused": "41 passed; 9.11s",
+    "full": "149 passed, 2 subtests, 130 warnings; 99.14s",
+    "log": "results/scanner_sampling_v002/full_tests_final.log",
+    "log_sha256": "a5a82463e5df2a6b0adc62d619fb378c77f17f15fa7f3ae56483ee3c94e6114d"
+  },
+  "final_source_sha256": {
+    "scripts/build_dataset.py": "10b9bc0d5688141968dbaa0d15707b910e1d662a8a866589808900f34fa2189d",
+    "scripts/train_multi.py": "0fda7927c094c83161a4eb3c871d6ac5a591d0c2cc3bea521547a31f8496982a",
+    "scripts/train_cnn.py": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6",
+    "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+    "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+    "scripts/prepare_scan_reference.py": "ff38c02175f51fc183c6ce9c32d681ec88415cb1bc01c7f8269812b3041ded53",
+    "tests/test_dataset.py": "22bc2da061930b33acb8db64741fa61236b7f97853feee4e39ba91b111291d94",
+    "tests/test_multi.py": "b81c50cc93ccb4aabd9022ff111077f34fe5f1afacfaff619c0fc8260fe15008"
+  },
+  "local_new_bytes": 1200946197,
+  "no_background_jobs": true
+}

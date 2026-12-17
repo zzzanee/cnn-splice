@@ -80,6 +80,23 @@ def test_prepare_and_reuse_preserves_ids_exclusions_and_balance(prepared):
             '--output', str(root / 'alpha/001/windows.csv')]))
 
 
+def test_prepare_near_policy_records_settings_and_complete_truth(inputs):
+    table, root = inputs
+    multi.main(['prepare', '--table', str(table), '--prepared-dir', str(root),
+                '--species', 'alpha', '--window', '8', '--negative-policy', 'near-boundary',
+                '--near-boundary-distance', '12'])
+    directory = root / 'alpha/001'
+    manifest = json.loads((directory / 'manifest.json').read_text())
+    assert manifest['settings']['negative_policy'] == 'near-boundary'
+    assert manifest['settings']['near_boundary_distance'] == 12
+    audit = json.loads((directory / 'windows.sampling.json').read_text())
+    assert audit['truth_anchors'] == 12  # Includes the one ambiguous positive filtered out.
+    assert sum(r['count'] for r in audit['counts'] if r['category'] == 'near_boundary') == 3
+    assert all(r['chrom'] != 'MT' for r in audit['counts'])
+    assert not any(r['distance_to_truth'] == '0' and r['category'] not in ('donor', 'acceptor')
+                   for r in audit['counts'])
+
+
 def test_prepared_hash_and_identity_are_checked(prepared):
     table, root = prepared
     record = multi.read_table(table)[0]

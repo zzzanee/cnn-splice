@@ -103,6 +103,8 @@ def prepare(args, records):
         cli = ['--genome', record['fasta_path'], '--annotation', record['annotation_path'],
                '--output', str(directory / 'windows.csv'), '--window', str(args.window),
                '--seed', str(args.seed), '--hard-negative-fraction', str(args.hard_negative_fraction),
+               '--negative-policy', args.negative_policy,
+               '--near-boundary-distance', str(args.near_boundary_distance),
                '--transcript-feature', args.transcript_feature or record.get('transcript_feature', 'mRNA'),
                '--species-id', record['species_id'], '--assembly-id', record['assembly_id']]
         for chrom in record['exclude_chroms']:
@@ -120,6 +122,8 @@ def prepare(args, records):
                        for name, path in (('fasta', dataset.genome), ('annotation', dataset.annotation))},
             'settings': {'window': args.window, 'seed': args.seed,
                          'hard_negative_fraction': args.hard_negative_fraction,
+                         'negative_policy': args.negative_policy,
+                         'near_boundary_distance': args.near_boundary_distance,
                          'transcript_feature': dataset.transcript_feature},
             'mitochondrial_exclusions': {'method': 'explicit_only', 'record_ids': record['exclude_chroms']},
             'command': ['build_dataset.py', *cli],
@@ -370,6 +374,8 @@ def parse_args(argv=None):
     preparation.add_argument('--window', type=int, default=40, help='Bases per side; default 40 = 80 bases.')
     preparation.add_argument('--seed', type=int, default=42)
     preparation.add_argument('--hard-negative-fraction', type=float, default=0.5)
+    preparation.add_argument('--negative-policy', choices=('legacy', 'near-boundary'), default='legacy')
+    preparation.add_argument('--near-boundary-distance', type=int, default=160)
     preparation.add_argument('--transcript-feature', help='Override table transcript_feature (default mRNA). Comma-separated types.')
     preparation.add_argument('--species', nargs='+', help='Species IDs to prepare; default: all table rows.')
     pooled = modes.add_parser('pooled', help='Train ONE model with explicit species holdouts.')
