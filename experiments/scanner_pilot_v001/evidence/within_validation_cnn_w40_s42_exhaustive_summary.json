@@ -1,0 +1,16 @@
+{
+  "strategy": "exhaustive",
+  "requested_genomic_bases": 250000,
+  "requested_strand_bases": 500000,
+  "scorable_strand_bases": 500000,
+  "model_windows": 500000,
+  "sequence_end": 0,
+  "ambiguous": 0,
+  "screened_out": 0,
+  "fraction_scorable_sent_to_cnn": 1.0,
+  "scan_seconds": 6.686327207997238,
+  "peak_process_rss_mib": 760.859375,
+  "peak_cuda_allocated_mib": null,
+  "windows_per_second": 74779.46927305186,
+  "scan_output_bytes": 43603215
+}

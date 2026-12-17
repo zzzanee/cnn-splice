@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "type": "splice_site_thresholds",
+  "identity": {
+    "genome_id": "c_briggsae",
+    "species_name": "Caenorhabditis briggsae",
+    "assembly_id": "CGC2",
+    "model_version": "residual_w160_s42"
+  },
+  "artifact_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+  "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+  "sequence_length": 320,
+  "created_utc": "2026-12-16T23:53:45.105575+00:00",
+  "selection": {
+    "split": "validation",
+    "identity": {
+      "genome_id": "c_briggsae",
+      "species_name": "Caenorhabditis briggsae",
+      "assembly_id": "CGC2",
+      "model_version": "residual_w160_s42"
+    },
+    "artifact_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+    "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+    "source": {
+      "species_id": "c_briggsae",
+      "assembly_id": "CGC2",
+      "namespace": ""
+    },
+    "fasta_sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+    "sites_sha256": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a",
+    "intervals_sha256": "5371f3447423cde0e97402f30ea2f81b674e0de6d9f4617a7ed44a8909424ccc",
+    "thresholds_sha256": null,
+    "chromosomes": [
+      "X"
+    ],
+    "intervals": [
+      {
+        "chrom": "X",
+        "start": 11087174,
+        "end": 11337173,
+        "strand": "+"
+      },
+      {
+        "chrom": "X",
+        "start": 11087174,
+        "end": 11337173,
+        "strand": "-"
+      }
+    ],
+    "annotation_counts": {
+      "input_rows": 198904,
+      "outside_intervals": 198292,
+      "unique_sites_in_intervals": 612
+    },
+    "batch_size": 128,
+    "device": "mps",
+    "torch_cpu_threads": 1
+  },
+  "profiles": {
+    "sensitive": {
+      "exhaustive": {
+        "donor": {
+          "threshold": 0.41868698596954346,
+          "validation_precision": 0.14080592867068087,
+          "validation_scorable_recall": 0.990228013029316,
+          "target": 0.99,
+          "target_met": true
+        },
+        "acceptor": {
+          "threshold": 0.8607080578804016,
+          "validation_precision": 0.2414068745003997,
+          "validation_scorable_recall": 0.9901639344262295,
+          "target": 0.99,
+          "target_met": true
+        }
+      },
+      "motif": {
+        "donor": {
+          "threshold": 0.12066448479890823,
+          "validation_precision": 0.1329252295583734,
+          "validation_scorable_recall": 0.990228013029316,
+          "target": 0.99,
+          "target_met": true
+        },
+        "acceptor": {
+          "threshold": 0.8607080578804016,
+          "validation_precision": 0.3199152542372881,
+          "validation_scorable_recall": 0.9901639344262295,
+          "target": 0.99,
+          "target_met": true
+        }
+      }
+    },
+    "balanced": {
+      "exhaustive": {
+        "donor": {
+          "threshold": 0.9943171143531799,
+          "validation_precision": 0.7625,
+          "validation_scorable_recall": 0.7947882736156352,
+          "target": null,
+          "target_met": null
+        },
+        "acceptor": {
+          "threshold": 0.9975741505622864,
+          "validation_precision": 0.7738853503184714,
+          "validation_scorable_recall": 0.7967213114754098,
+          "target": null,
+          "target_met": null
+        }
+      },
+      "motif": {
+        "donor": {
+          "threshold": 0.9925151467323303,
+          "validation_precision": 0.8802816901408451,
+          "validation_scorable_recall": 0.8143322475570033,
+          "target": null,
+          "target_met": null
+        },
+        "acceptor": {
+          "threshold": 0.9975741505622864,
+          "validation_precision": 0.7967213114754098,
+          "validation_scorable_recall": 0.7967213114754098,
+          "target": null,
+          "target_met": null
+        }
+      }
+    },
+    "selective": {
+      "exhaustive": {
+        "donor": {
+          "threshold": 0.999237060546875,
+          "validation_precision": 0.9,
+          "validation_scorable_recall": 0.6156351791530945,
+          "target": 0.9,
+          "target_met": true
+        },
+        "acceptor": {
+          "threshold": 0.9996534585952759,
+          "validation_precision": 0.9072164948453608,
+          "validation_scorable_recall": 0.5770491803278689,
+          "target": 0.9,
+          "target_met": true
+        }
+      },
+      "motif": {
+        "donor": {
+          "threshold": 0.9960904717445374,
+          "validation_precision": 0.9007936507936508,
+          "validation_scorable_recall": 0.739413680781759,
+          "target": 0.9,
+          "target_met": true
+        },
+        "acceptor": {
+          "threshold": 0.9996534585952759,
+          "validation_precision": 0.9072164948453608,
+          "validation_scorable_recall": 0.5770491803278689,
+          "target": 0.9,
+          "target_met": true
+        }
+      }
+    }
+  }
+}

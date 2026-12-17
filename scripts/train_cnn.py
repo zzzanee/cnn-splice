@@ -73,6 +73,8 @@ def parse_args(argv=None):
     parser.add_argument('--split-file', type=Path, help='JSON with frozen test/validation chromosome lists.')
     parser.add_argument('--validation-only', action='store_true',
                         help='Train/select on validation; save selected model without test scoring or bundle export.')
+    parser.add_argument('--withhold-test', action='store_true',
+                        help='Export validation-selected weights without scoring test; metadata marks test unevaluated.')
     parser.add_argument('--batch-size', type=int, default=64)
     parser.add_argument('--epochs', type=int, default=20)
     parser.add_argument('--patience', type=int, default=4)
@@ -98,6 +100,8 @@ def parse_args(argv=None):
         parser.error('--training-seed must be nonnegative.')
     if args.validation_only and (not args.train or args.evaluate_bundle is not None):
         parser.error('--validation-only requires --train.')
+    if args.withhold_test and (not args.train or args.validation_only):
+        parser.error('--withhold-test requires --train and cannot combine with --validation-only.')
     return args
 
 
@@ -724,6 +728,10 @@ def export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
     length = check_inputs.shape[2]
     exported = torch.jit.script(cpu_model)
     with torch.inference_mode():
+        original = model(check_inputs.to(next(model.parameters()).device)).cpu()
+        if not torch.isfinite(original).all():
+            raise ValueError('Cannot export nonfinite model outputs.')
+        torch.testing.assert_close(original, cpu_model(check_inputs), rtol=1e-4, atol=1e-5)
         torch.testing.assert_close(exported(check_inputs), cpu_model(check_inputs))
     bundle_dir.mkdir(parents=True, exist_ok=False)
     artifact = bundle_dir / 'model.ts'
@@ -824,8 +832,9 @@ def load_bundle(bundle_dir, device):
         raise ValueError('Model artifact hash mismatch.')
     model = torch.jit.load(str(artifact), map_location=device).eval()
     with torch.inference_mode():
-        if model(torch.zeros(1, 4, length, device=device)).shape != (1, 3):
-            raise ValueError('Artifact output does not match its manifest.')
+        logits = model(torch.zeros(1, 4, length, device=device))
+        if logits.shape != (1, 3) or not torch.isfinite(logits).all():
+            raise ValueError('Artifact output is nonfinite or does not match its manifest.')
     return model, info
 
 
@@ -1228,6 +1237,11 @@ def run_training(args):
             'training_seconds': float(history.seconds.sum()), 'epochs': len(history),
             'test_evaluated': False})
         logger.info('Validation-only complete; test not scored and no bundle exported.')
+        return
+    if args.withhold_test:
+        export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
+                      holdouts, {'test_evaluated': False}, pd.DataFrame(columns=['label']), inputs[:8])
+        logger.info('Exported without test scoring: %s', bundle_dir)
         return
     logger.info('Training complete; evaluating %s held-out test sites', len(splits['test']))
     truth, scores = collect_probabilities(model, loaders['test'], device)

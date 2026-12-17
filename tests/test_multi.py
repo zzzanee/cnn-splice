@@ -361,6 +361,113 @@ def test_failed_preparation_keeps_manifest_and_blocks_reuse(inputs, monkeypatch)
         multi.main(cli)
 
 
+def test_withheld_pooled_export_never_scores_test(prepared, tmp_path, monkeypatch):
+    table, root = prepared
+    validation, _, _ = multi.load_prepared(root, multi.read_table(table)[2])
+    original = multi.trainer.collect_probabilities
+
+    def only_validation(model, loader, device):
+        assert set(loader.dataset.sequences) == set(validation.sequence)
+        return original(model, loader, device)
+
+    monkeypatch.setattr(multi.trainer, 'collect_probabilities', only_validation)
+    bundle = multi.main(pooled_cli(table, root, tmp_path / 'models') + ['--withhold-test'])
+    _, info = multi.trainer.load_bundle(bundle, multi.trainer.select_device('cpu'))
+    assert info['test_metrics'] == {'test_evaluated': False}
+    assert info['pooled_training']['test_evaluated'] is False
+    assert 'per_species_test_metrics' not in info['pooled_training']
+    assert not (bundle / 'test_metrics.json').exists()
+
+
+def test_explicit_multiple_transcript_types_and_preflight(inputs, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    import preflight_references as preflight
+    table, root = inputs
+    record = multi.read_table(table)[0]
+    annotation = Path(record['annotation_path'])
+    annotation.write_text(annotation.read_text().replace('\tmRNA\t601', '\tlnc_RNA\t601'))
+    # Missing a supported exon-parent type must fail rather than silently drop annotations.
+    out = root.parent / 'preflight'
+    out.mkdir()
+    with pytest.raises(ValueError, match='unsupported'):
+        preflight.inspect_pair(record, out)
+    record['transcript_feature'] = 'mRNA,lnc_RNA'
+    from Bio import SeqIO
+    fasta = Path(record['fasta_path'])
+    records = list(SeqIO.parse(fasta, 'fasta'))
+    from Bio.Seq import Seq
+    for item in records:
+        sequence = list(str(item.seq))
+        for start, motif in [(200, 'GT'), (298, 'AG'), (798, 'AC'), (700, 'CT')]:
+            sequence[start:start + 2] = motif
+        item.seq = Seq(''.join(sequence))
+    SeqIO.write(records, fasta, 'fasta')
+    with annotation.open('a') as handle:
+        handle.write('001\ttest\tmRNA\t1\t10\t.\t+\t.\tID=unused\n')
+        handle.write('001\ttest\tmRNA\t20\t30\t.\t+\t.\tID=unused\n')
+    result = preflight.inspect_pair(record, out)
+    assert result['status'] == 'passed'
+    assert result['unique_sites'] == 12
+    assert result['duplicate_nonparent_ids'] == ['unused']
+    assert set(result['known_anchor_examples']) == {'+_donor', '+_acceptor', '-_donor', '-_acceptor'}
+    args = multi.parse_args(['prepare', '--table', str(table), '--prepared-dir', str(root), '--window', '8'])
+    multi.prepare(args, [record])
+    frame, _, source = multi.load_prepared(root, record)
+    assert set(frame.strand) == {'+', '-'}
+    assert source['preparation']['settings']['transcript_feature'] == 'mRNA,lnc_RNA'
+
+
+@pytest.mark.parametrize('problem', ['duplicate_parent', 'unknown_strand', 'unknown_record'])
+def test_preflight_stops_unsupported_annotations(inputs, tmp_path, monkeypatch, problem):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    import preflight_references as preflight
+    table, _ = inputs
+    record = multi.read_table(table)[0]
+    annotation = Path(record['annotation_path'])
+    text = annotation.read_text()
+    if problem == 'duplicate_parent':
+        text += text.splitlines()[1] + '\n'
+    elif problem == 'unknown_strand':
+        text = text.replace('\t+\t', '\t?\t')
+    else:
+        text = text.replace('001\t', 'missing\t')
+    annotation.write_text(text)
+    with pytest.raises(ValueError):
+        preflight.inspect_pair(record, tmp_path)
+
+
+def test_preflight_requires_explicit_annotated_organelle_exclusion(inputs, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    import preflight_references as preflight
+    table, root = inputs
+    record = multi.read_table(table)[0]
+    with Path(record['annotation_path']).open('a') as handle:
+        handle.write('MT\ttest\tregion\t1\t2000\t.\t+\t.\tID=MT;Name=MT;genome=mitochondrion\n')
+    record['exclude_chroms'] = []
+    with pytest.raises(ValueError, match='Organelle record needs explicit exclusion: MT'):
+        preflight.inspect_pair(record, root)
+
+
+def test_preflight_missing_pair_is_recorded_without_losing_other_inventories(inputs, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    import preflight_references as preflight
+    table, root = inputs
+    first = multi.read_table(table)[0]
+    Path(first['fasta_path']).unlink()
+    out = root.parent / 'inventory'
+    with pytest.raises(SystemExit) as error:
+        preflight.main(['--table', str(table), '--output-dir', str(out)])
+    assert error.value.code == 1
+    report = json.loads((out / 'manifest.json').read_text())
+    assert len(report['species']) == 4
+    assert report['species'][0]['status'] == 'failed'
+    assert report['species'][0]['fasta_sha256'] is None
+    assert 'FileNotFoundError' in report['species'][0]['error']
+    assert (out / 'delta/inventory.json').exists()
+    with pytest.raises(FileExistsError):
+        preflight.main(['--table', str(table), '--output-dir', str(out)])
+
+
 def test_table_and_selection_validation(inputs):
     table, _ = inputs
     records = multi.read_table(table)

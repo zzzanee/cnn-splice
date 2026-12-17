@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "within_original_filesystem_birth_times_utc": {
+    "policy_created": "2026-12-16T23:54:21.458219+00:00",
+    "frozen_selection_created": "2026-12-17T00:15:55.039813+00:00",
+    "test_directory_created": "2026-12-17T00:15:58.610918+00:00"
+  },
+  "note": "Observed original local filesystem metadata, not a signed provenance guarantee. Published runner writes freeze before test; loader/selection tests separately enforce validation-only use."
+}

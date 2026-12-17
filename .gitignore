@@ -33,11 +33,6 @@ env/
 # In development
 /scripts/train_multi.sh
 /genomes_table.csv
-/scripts/audit_training.py
-/scripts/prepare_scan_reference.py
-/scripts/scan_cnn.py
-/scripts/evaluate_intervals.py
-/tests/test_prediction.py
 
 # Research inputs and outputs
 /data/

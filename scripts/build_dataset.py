@@ -87,7 +87,7 @@ def parse_args(argv=None):
     parser.add_argument(
         "--transcript-feature",
         default="mRNA",
-        help="GFF feature type representing transcripts.",
+        help="Comma-separated explicit GFF feature types representing transcripts.",
     )
     parser.add_argument(
         "--seed",
@@ -206,7 +206,7 @@ def get_window(chrom_record, anchor_1based, strand, window):
 
 def get_introns(db, transcript_feature):
     """
-    Infers intron coordinates from exon gaps of the same transcript
+    Infers intron coordinates from direct exon children of the same transcript
 
     PARAMETERS
     ----------
@@ -225,12 +225,13 @@ def get_introns(db, transcript_feature):
     n_multi_exon = 0
     n_malformed = 0
 
-    for transcript in db.features_of_type(transcript_feature):
+    for transcript in db.features_of_type(transcript_feature.split(',')):
         n_transcripts += 1
         exons = list(
             db.children(
                 transcript,
                 featuretype="exon",
+                level=1,
                 order_by="start",
             )
         )

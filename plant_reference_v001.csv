@@ -1,0 +1,2 @@
+species_id,species_name,assembly_id,fasta_path,annotation_path,exclude_chroms,transcript_feature
+a_thaliana,Arabidopsis thaliana,TAIR10,data/plant/a_thaliana/genome.fna,data/plant/a_thaliana/annotation.gff3,,"mRNA,lnc_RNA,ncRNA,tRNA,miRNA,snoRNA,snRNA,rRNA"

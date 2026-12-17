@@ -12,9 +12,10 @@ This is a research baseline, not a biologically validated splice-site predictor.
 - Reusable species datasets with explicit mitochondrial exclusions and input provenance.
 - Per-species chromosome holdouts or pooled species holdouts, validation-based checkpoint selection, and held-out test metrics.
 - Versioned model export and saved-model prediction on labeled or unlabeled CSV windows.
-- Synthetic tests for dataset construction, training, export, and evaluation.
+- Experimental both-strand FASTA scanning, validation-selected donor/acceptor thresholds, and continuous held-out interval evaluation.
+- Synthetic tests for dataset construction, training, export, scanning, and leakage guards.
 
-This is a set of command-line scripts, not a Python package or web service. The workflow below classifies prepared windows; it does not scan whole genomes.
+This is a set of command-line scripts, not a Python package or web service. Scanning is an **experimental research feature**, not a biologically validated predictor. See the [scanner workflow](docs/scanner_pilot.md) and [pilot evidence/status](experiments/scanner_pilot_v001/report.md). No pretrained weights are bundled.
 
 ## Installation
 
@@ -102,7 +103,7 @@ Conflicting labels for the same sequence cause an error. Sequences shared across
 
 To balance training species, the script samples the same number of rows from each, without replacement, using the smallest training dataset's count. It samples once with seed 42; larger species leave some rows unused. Validation and test data are not balanced. If sampling loses an entire training class, the run fails. Preparation uses `--seed`; training and shuffling default to seed 42 (override with `--training-seed`).
 
-The default architecture remains the original CNN; `--architecture residual` or `--architecture bigru` selects another shared preset. All use the same cross-entropy loss. Validation macro F1 selects the checkpoint, then the selected model scores the test species. Choose groups and sampling settings before looking at test results; do not use test species to tune thresholds or pick another run. This command does not tune thresholds.
+The default architecture remains the original CNN; `--architecture residual` or `--architecture bigru` selects another shared preset. All use the same cross-entropy loss. Validation macro F1 selects the checkpoint, then the selected model scores the test species **unless `--withhold-test` is supplied**. Use that flag for every candidate/seed during selection; it exports a normal inference bundle with `test_evaluated: false`, without test metrics. Choose groups and sampling settings before looking at test results; do not use test species to tune thresholds or pick another run. This command does not tune thresholds.
 
 The bundle goes to `artifacts/pooled/mammals/mammals_v001/`, next to `mammals_v001_run/`. In this path, `pooled` and `mammals` identify the pool, not a reference assembly.
 
@@ -119,9 +120,9 @@ python scripts/train_cnn.py \
   --eval-output-dir results/mammals_v001_independent --device cpu
 ```
 
-Use a new model version for every run; existing datasets, runs and bundles are never overwritten. Both training commands accept `--architecture`, `--training-seed`, `--epochs`, `--patience`, `--batch-size`, `--learning-rate`, `--cpu-threads` and `--log-every`. See `--help` for defaults.
+Use a new model version for every run; existing datasets, runs and bundles are never overwritten. Both training commands accept `--withhold-test`, `--architecture`, `--training-seed`, `--epochs`, `--patience`, `--batch-size`, `--learning-rate`, `--cpu-threads` and `--log-every`. Per-species training accepts `--split-file` with exactly one selected species. See `--help` for defaults.
 
-These are window classifiers, not whole-genome splice-site discovery tools. Their softmax scores are not calibrated biological probabilities. A species holdout is useful for experiments, but it does not establish cross-species biological validity; related sequences can still occur across splits.
+These models classify anchored windows. The separate experimental scanner applies them to continuous FASTA sequence; balanced-window metrics do not establish scanning accuracy. Their softmax scores are not calibrated biological probabilities. A species holdout is useful for experiments, but it does not establish cross-species biological validity; related sequences can still occur across splits.
 
 ### Build and train one species with one command
 
@@ -158,7 +159,7 @@ python scripts/build_dataset.py \
 ```
 
 - `--window 40` extracts **80-base** windows, not 81.
-- Transcript features default to `mRNA`; use `--transcript-feature TYPE` for another GFF3 feature type.
+- Transcript features default to `mRNA`; use `--transcript-feature TYPE1,TYPE2` for explicit GFF3 exon-parent types. `train_multi.py prepare` also reads an optional `transcript_feature` table column. Run `preflight_references.py` first: it rejects unsupported exon parents rather than silently dropping their annotations.
 - Repeat `--exclude-chrom ID` to exclude unsuitable sequences, such as a mitochondrial genome.
 - The builder caches an annotation database next to the output. Use `--rebuild-db` when changing the annotation, or choose a separate cache with `--database`.
 - The number of `none` examples equals the combined number of donor and acceptor examples. By default, half the negatives are GT/AG motif decoys and half are background samples. This is a sampled training distribution, not natural genomic prevalence.
@@ -221,7 +222,7 @@ Outputs include:
 
 Scores are softmax outputs, **not calibrated biological probabilities**. Evaluation skips invalid rows by default; use `--invalid-sequences error` to reject them. Longer sequences are center-cropped when the length difference is even; `--no-crop` disables cropping. Short sequences and non-ACGT bases in the scored window are invalid. Check skipped-row counts before interpreting metrics.
 
-Use independent held-out windows for performance estimates. Passing the training CSV to saved-model evaluation does not recreate the held-out test split—it scores the supplied rows, including training examples. This command classifies prepared windows; it does not scan a genome or discover splice sites in arbitrary sequences.
+Use independent held-out windows for performance estimates. Passing the training CSV to saved-model evaluation does not recreate the held-out test split—it scores the supplied rows, including training examples. This command classifies prepared windows. Use `scripts/scan_cnn.py` for experimental arbitrary-FASTA scanning, as described below.
 
 ## Architecture selection
 
@@ -260,8 +261,10 @@ with `test` and `validation` lists; the usual split checks still apply:
 
 These IDs are specific to the local c_elegans comparison, not defaults for other
 genomes. Without this flag, existing automatic chromosome assignments are unchanged.
-`--split-file` and `--validation-only` belong to the standalone trainer; pooled
-training continues to use explicit species groups, not chromosome split files.
+`--validation-only` belongs to the standalone trainer. Both trainers support
+`--withhold-test` to export without test scoring. `train_multi.py per-species`
+forwards a `--split-file` for one selected species; pooled training uses explicit
+species groups instead of chromosome split files.
 
 ### Bounded local c_elegans comparison
 
@@ -413,7 +416,7 @@ Important limitations:
 - Annotation-derived labels can be incomplete or ambiguous. Software checks alone do not establish biological correctness.
 - The baseline is genome-specific; transfer to other assemblies or species requires separate evaluation.
 - Pooled models have species-level holdouts, but have not been biologically validated across species.
-- Larger-than-320-base contexts, attention/hybrid models, independent evaluation, and real genomic interval validation remain untested; no universal architecture winner is established.
+- Larger-than-320-base contexts and attention/hybrid models remain untested. The experimental interval pilot has deliberately narrow scope; no universal architecture winner or broad cross-species validity is established.
 
 ## Tests
 
@@ -436,12 +439,19 @@ scripts/
   train_cnn.py       # Self-contained single-species trainer and saved-model evaluation
   train_multi.py     # Explicit table → reusable preparation → per-species or pooled training
   compare_architectures.py  # Bounded local c_elegans architecture/window comparison
+  preflight_references.py   # Independent sequence/annotation/strand audit
+  audit_training.py         # Actual dataset split and FASTA-context audit
+  prepare_scan_reference.py # Complete supported annotation sites (not filtered windows)
+  evaluate_intervals.py     # Validation selection / frozen test scanning
+  scan_cnn.py               # Experimental arbitrary-FASTA scanner
+  run_scanner_pilot.py      # Sequential resource-bounded within-species pilot
+  run_pooled_scanner_pilot.py # Audited pooled extension; current data blockers are reported
 tests/               # Synthetic dataset and training-workflow tests
 ```
 
-Run any script with `--help` for its complete options. Local development copies may contain additional unreleased tools; they are not part of the initial-release workflow described here.
+Run any script with `--help` for its complete options. The scanner is an experimental repository release: no hosted release, service, weights, or biological validity guarantee is provided.
 
-Datasets, annotations, model bundles, experiment results, and local environments are excluded from Git. Back them up separately.
+Datasets, annotations, model bundles, large experiment outputs, and local environments are excluded from Git. Back them up separately. Compact pilot plans, provenance and aggregate metrics are included under `experiments/scanner_pilot_v001/`; its report explicitly separates completed and blocked work.
 
 ## License
 

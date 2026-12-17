@@ -1,0 +1,29 @@
+{
+  "rule": "largest seed-42 mean donor/acceptor balanced exhaustive F1 over ALL annotated validation sites; ties choose first listed candidate",
+  "candidates": [
+    {
+      "architecture": "cnn",
+      "radius": 40,
+      "seed": 42,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/cnn_w40_s42",
+      "selection": "results/scanner_pilot_v001/within/validation_cnn_w40_s42",
+      "validation_score": 0.6419386745796241
+    },
+    {
+      "architecture": "residual",
+      "radius": 160,
+      "seed": 42,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+      "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s42",
+      "validation_score": 0.7817233640718038
+    }
+  ],
+  "winner": {
+    "architecture": "residual",
+    "radius": 160,
+    "seed": 42,
+    "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+    "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s42",
+    "validation_score": 0.7817233640718038
+  }
+}

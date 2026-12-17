@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-12-16T23:22:34.723902+00:00",
+  "base_commit": "11c5348e948e4386ad591f170050fe13ea16c20f",
+  "initial_tracked_worktree": "clean",
+  "platform": "macOS 27.3 arm64",
+  "cpu": "Apple M3",
+  "logical_cpus": 8,
+  "ram_bytes": 17179869184,
+  "initial_available_disk_bytes": 303617183744,
+  "accelerators": {"mps_available": true, "cuda_available": false, "mps_cpu_matrix_parity": "passed", "model_batch_128_forward_backward_cpu_parity": "passed for cnn/80 and residual/320, rtol=1e-4 atol=1e-5"},
+  "python": "3.14.10 (conda-forge)",
+  "dependencies": {"torch": "2.15.0", "numpy": "2.5.4", "pandas": "3.1.0", "scikit-learn": "1.9.1", "biopython": "1.88", "gffutils": "0.14", "matplotlib": "3.11.2", "pytest": "9.2.0"},
+  "limits": {"sequential_expensive_jobs": true, "cpu_threads": 1, "OMP_NUM_THREADS": 1, "OPENBLAS_NUM_THREADS": 1, "MKL_NUM_THREADS": 1, "max_child_process_rss_gib": 8, "max_new_artifacts_gib": 20, "min_free_disk_gib": 50, "global_compute_stop_utc": "2026-12-17T19:22:34+00:00", "authorized_task_end_utc": "2026-12-17T23:22:34+00:00"},
+  "measurement_notes": ["Runner RSS is sampled every second using POSIX ps; scanner/audit process RSS high-water marks are separately recorded where available.", "Apple MPS uses unified memory: RSS and device allocation are not additive isolated measurements.", "TorchScript emits Python 3.14 compatibility/deprecation warnings; round-trip and finite-output tests pass locally.", "Seeds and exact software versions are recorded; cross-version/hardware bitwise determinism is not claimed.", "Pre-existing Git-ignored scanner/audit files and real-data results were inspected; no unrelated tracked changes were present."]
+}

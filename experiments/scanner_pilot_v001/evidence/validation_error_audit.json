@@ -1,0 +1,13 @@
+{
+  "split": "validation",
+  "species_id": "c_briggsae",
+  "chromosome": "X",
+  "model": "residual_w160_s42",
+  "strategy": "exhaustive",
+  "profile": "balanced",
+  "definition": "Minimum original-coordinate distance to any donor or acceptor annotation on the same strand, using complete reference truth; only annotation-unmatched calls in the predeclared validation interval.",
+  "radius_bases": 160,
+  "donor": {"unmatched_calls": 76, "within_radius_of_annotation": 55},
+  "acceptor": {"unmatched_calls": 71, "within_radius_of_annotation": 40},
+  "interpretation": "Validation-only sampling diagnostic, not a causal claim. Training negatives exclude this band. No mining, resampling, model change or test retuning was performed."
+}

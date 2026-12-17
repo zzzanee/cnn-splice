@@ -34,7 +34,8 @@ def test_invalid_model_settings(architecture, length):
         trainer.make_model(architecture, length)
 
 
-def test_validation_only_does_not_score_test(tmp_path, monkeypatch):
+@pytest.mark.parametrize('mode', ['--validation-only', '--withhold-test'])
+def test_validation_only_does_not_score_test(tmp_path, monkeypatch, mode):
     import pandas as pd
     import random
     rng = random.Random(7)
@@ -52,14 +53,18 @@ def test_validation_only_does_not_score_test(tmp_path, monkeypatch):
         return original(model, loader, device)
 
     monkeypatch.setattr(trainer, 'collect_probabilities', validation_only)
-    args = trainer.parse_args(['--train', '--validation-only', '--features', str(features),
+    args = trainer.parse_args(['--train', mode, '--features', str(features),
                                '--split-file', str(split), '--output-dir', str(tmp_path / 'out'),
                                '--epochs', '1', '--architecture', 'residual', '--device', 'cpu'])
     trainer.run_training(args)
     bundle, run = trainer.training_paths(args)
-    assert not bundle.exists()
-    metrics = json.loads((run / 'validation_metrics.json').read_text())
-    assert metrics['test_evaluated'] is False
+    if mode == '--validation-only':
+        assert not bundle.exists()
+        metrics = json.loads((run / 'validation_metrics.json').read_text())
+        assert metrics['test_evaluated'] is False
+    else:
+        _, info = trainer.load_bundle(bundle, torch.device('cpu'))
+        assert info['test_metrics'] == {'test_evaluated': False}
     config = json.loads((run / 'run_config.json').read_text())
     assert config['model_construction']['name'] == 'residual'
     assert config['split_file_sha256'] == trainer.file_sha256(split)

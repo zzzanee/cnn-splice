@@ -1,0 +1,55 @@
+{
+  "status": "completed",
+  "scope": "final direct-exon code reproduces BOTH original C. briggsae training CSVs byte-for-byte; no retraining or new test selection",
+  "results": [
+    {
+      "radius": 40,
+      "command": [
+        "python",
+        "scripts/train_multi.py",
+        "prepare",
+        "--table",
+        "species_references_v001.csv",
+        "--prepared-dir",
+        "data/prepared/scanner_final_code_smoke_w40",
+        "--species",
+        "c_briggsae",
+        "--window",
+        "40",
+        "--seed",
+        "42",
+        "--hard-negative-fraction",
+        "0.5"
+      ],
+      "new_dataset": "data/prepared/scanner_final_code_smoke_w40/c_briggsae/CGC2/windows.csv",
+      "original_dataset": "data/prepared/scanner_pilot_v001_w40/c_briggsae/CGC2/windows.csv",
+      "dataset_sha256": "f021ff29b51978b0551ee8c8f566702d0c18b7f0de0b9ec87e62803c551bd2ce",
+      "byte_identical": true
+    },
+    {
+      "radius": 160,
+      "command": [
+        "python",
+        "scripts/train_multi.py",
+        "prepare",
+        "--table",
+        "species_references_v001.csv",
+        "--prepared-dir",
+        "data/prepared/scanner_final_code_smoke_w160",
+        "--species",
+        "c_briggsae",
+        "--window",
+        "160",
+        "--seed",
+        "42",
+        "--hard-negative-fraction",
+        "0.5"
+      ],
+      "new_dataset": "data/prepared/scanner_final_code_smoke_w160/c_briggsae/CGC2/windows.csv",
+      "original_dataset": "data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+      "dataset_sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+      "byte_identical": true
+    }
+  ],
+  "seconds": 91.16027949999989
+}

@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "reason": "Foreground execution-harness timeout after 300 seconds; the full 250kb CPU query scan did not finish. No completion or biological metrics claimed. Partial output is preserved and must not be resumed or used as a completed scan.",
+  "log": "results/scanner_pilot_v001/final_real_data_smoke.log",
+  "partial_output": "results/scanner_pilot_v001/new_query_cpu_smoke",
+  "query": "results/scanner_pilot_v001/new_query_smoke.fna",
+  "completed_reference_preparation": "results/scanner_pilot_v001/final_reference_smoke",
+  "next_action": "New deterministic 10kb prefix query and a fresh output directory for bounded CPU/coordinate parity smoke only; the predeclared 250kb biological benchmark is unchanged."
+}

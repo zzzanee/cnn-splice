@@ -1,0 +1,13 @@
+strategy,label,stratum,annotated,scorable_annotated,unscorable_annotated,screen_missed,screening_recall
+exhaustive,donor,all,283,283,0,0,1.0
+exhaustive,donor,canonical,277,277,0,0,1.0
+exhaustive,donor,noncanonical,6,6,0,0,1.0
+exhaustive,acceptor,all,283,283,0,0,1.0
+exhaustive,acceptor,canonical,283,283,0,0,1.0
+exhaustive,acceptor,noncanonical,0,0,0,0,
+motif,donor,all,283,283,0,6,0.9787985865724381
+motif,donor,canonical,277,277,0,0,1.0
+motif,donor,noncanonical,6,6,0,6,0.0
+motif,acceptor,all,283,283,0,0,1.0
+motif,acceptor,canonical,283,283,0,0,1.0
+motif,acceptor,noncanonical,0,0,0,0,

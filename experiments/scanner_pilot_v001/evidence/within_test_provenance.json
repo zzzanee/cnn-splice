@@ -1,0 +1,45 @@
+{
+  "split": "test",
+  "identity": {
+    "genome_id": "c_briggsae",
+    "species_name": "Caenorhabditis briggsae",
+    "assembly_id": "CGC2",
+    "model_version": "residual_w160_s42"
+  },
+  "artifact_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+  "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+  "source": {
+    "species_id": "c_briggsae",
+    "assembly_id": "CGC2",
+    "namespace": ""
+  },
+  "fasta_sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+  "sites_sha256": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a",
+  "intervals_sha256": "ccca3d9fe47cef893c20ac0f779accaabcef91409106feb12d3f7ec3a714ee1e",
+  "thresholds_sha256": "6bcf8062a28150c580c46e6feea0dd39771caa811a3f93cd1746afd82188b0b0",
+  "chromosomes": [
+    "V"
+  ],
+  "intervals": [
+    {
+      "chrom": "V",
+      "start": 9941270,
+      "end": 10191269,
+      "strand": "+"
+    },
+    {
+      "chrom": "V",
+      "start": 9941270,
+      "end": 10191269,
+      "strand": "-"
+    }
+  ],
+  "annotation_counts": {
+    "input_rows": 198904,
+    "outside_intervals": 198338,
+    "unique_sites_in_intervals": 566
+  },
+  "batch_size": 128,
+  "device": "mps",
+  "torch_cpu_threads": 1
+}

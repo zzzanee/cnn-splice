@@ -44,6 +44,8 @@ def read_table(path):
             if None in row or any(row.get(key) is None for key in TABLE_COLUMNS):
                 raise ValueError(f'{path}:{number}: malformed CSV row')
             record = {key: row[key].strip() for key in TABLE_COLUMNS}
+            if row.get('transcript_feature'):
+                record['transcript_feature'] = row['transcript_feature'].strip()
             if any(not record[key] for key in TABLE_COLUMNS - {'exclude_chroms'}):
                 raise ValueError(f'{path}:{number}: required value is empty')
             trainer.training_paths(SimpleNamespace(
@@ -101,7 +103,7 @@ def prepare(args, records):
         cli = ['--genome', record['fasta_path'], '--annotation', record['annotation_path'],
                '--output', str(directory / 'windows.csv'), '--window', str(args.window),
                '--seed', str(args.seed), '--hard-negative-fraction', str(args.hard_negative_fraction),
-               '--transcript-feature', args.transcript_feature,
+               '--transcript-feature', args.transcript_feature or record.get('transcript_feature', 'mRNA'),
                '--species-id', record['species_id'], '--assembly-id', record['assembly_id']]
         for chrom in record['exclude_chroms']:
             cli.extend(['--exclude-chrom', chrom])
@@ -118,7 +120,7 @@ def prepare(args, records):
                        for name, path in (('fasta', dataset.genome), ('annotation', dataset.annotation))},
             'settings': {'window': args.window, 'seed': args.seed,
                          'hard_negative_fraction': args.hard_negative_fraction,
-                         'transcript_feature': args.transcript_feature},
+                         'transcript_feature': dataset.transcript_feature},
             'mitochondrial_exclusions': {'method': 'explicit_only', 'record_ids': record['exclude_chroms']},
             'command': ['build_dataset.py', *cli],
         }
@@ -163,6 +165,8 @@ def load_prepared(root, record):
 
 def train_per_species(args, records):
     """Preflight all destinations, then run the unchanged chromosome-holdout workflow sequentially."""
+    if args.split_file and len(records) != 1:
+        raise ValueError('--split-file requires exactly one selected species.')
     jobs = []
     for record in records:
         training = training_args(args, record['species_id'], record['species_name'], record['assembly_id'])
@@ -175,7 +179,8 @@ def train_per_species(args, records):
     for training, source, bundle_dir, run_dir in jobs:
         trainer.run_training(training)
         trainer.write_json(run_dir / 'preparation.json', source)
-        trainer.write_json(bundle_dir / 'preparation.json', source)
+        if bundle_dir.exists():
+            trainer.write_json(bundle_dir / 'preparation.json', source)
     return [bundle_dir for _, _, bundle_dir, _ in jobs]
 
 
@@ -243,6 +248,10 @@ def training_args(args, genome_id, species_name, assembly_id):
     for name in ('epochs', 'patience', 'batch_size', 'learning_rate', 'device', 'cpu_threads', 'log_every',
                  'architecture', 'training_seed'):
         cli.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])
+    if args.withhold_test:
+        cli.append('--withhold-test')
+    if getattr(args, 'split_file', None):
+        cli.extend(['--split-file', str(args.split_file)])
     return trainer.parse_args(cli)
 
 
@@ -308,6 +317,14 @@ def train_pooled(args, records):
     # Only the training and validation loaders enter checkpoint selection.
     model, history, best_val_f1 = trainer.train_cnn(
         length, loaders['train'], loaders['validation'], training, device, run_dir, logger)
+    holdouts = {name: sorted(splits[name].chrom.unique().tolist()) for name in ('validation', 'test')}
+    if training.withhold_test:
+        provenance['test_evaluated'] = False
+        trainer.export_bundle(model, history, best_val_f1, training, bundle_dir, frame, splits,
+                              holdouts, {'test_evaluated': False}, pd.DataFrame(columns=['label']),
+                              inputs[:8], pooled_provenance=provenance)
+        print(f'Exported pooled model without test scoring: {bundle_dir}')
+        return bundle_dir
     truth, scores = trainer.collect_probabilities(model, loaders['test'], device)
     aggregate, per_class = trainer.classification_metrics(truth, scores)
     summary = {'model': f'pooled/{args.pool_id}/{args.model_version}',
@@ -332,6 +349,7 @@ def train_pooled(args, records):
 
 
 def add_training_options(parser):
+    parser.add_argument('--withhold-test', action='store_true', help='Export without scoring tests; use during model selection.')
     parser.add_argument('--architecture', choices=['cnn', 'residual', 'bigru'], default='cnn')
     parser.add_argument('--training-seed', type=int, default=42)
     parser.add_argument('--output-dir', type=Path, default=Path('artifacts'))
@@ -352,7 +370,7 @@ def parse_args(argv=None):
     preparation.add_argument('--window', type=int, default=40, help='Bases per side; default 40 = 80 bases.')
     preparation.add_argument('--seed', type=int, default=42)
     preparation.add_argument('--hard-negative-fraction', type=float, default=0.5)
-    preparation.add_argument('--transcript-feature', default='mRNA')
+    preparation.add_argument('--transcript-feature', help='Override table transcript_feature (default mRNA). Comma-separated types.')
     preparation.add_argument('--species', nargs='+', help='Species IDs to prepare; default: all table rows.')
     pooled = modes.add_parser('pooled', help='Train ONE model with explicit species holdouts.')
     pooled.add_argument('--pool-id', required=True, help='Group identity, e.g. mammals.')
@@ -362,6 +380,7 @@ def parse_args(argv=None):
     add_training_options(pooled)
     per_species = modes.add_parser('per-species', help='Train one model per species, sequentially.')
     per_species.add_argument('--species', nargs='+', help='Species IDs to train; default: all table rows.')
+    per_species.add_argument('--split-file', type=Path, help='Frozen chromosome assignments; use with one selected species.')
     add_training_options(per_species)
     for mode in (preparation, pooled, per_species):
         mode.add_argument('--table', type=Path, required=True)

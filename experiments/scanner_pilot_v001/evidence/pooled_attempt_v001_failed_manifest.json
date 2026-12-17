@@ -1,0 +1,130 @@
+{
+  "status": "failed",
+  "created_utc": "2026-12-17T00:17:28.744611+00:00",
+  "plan": "experiments/scanner_pilot_v001/pooled_plan_v005.json",
+  "plan_sha256": "52d66b81d2a972e1ee427ea773c222092ae76769e4403df858f96c0aa7fa0325",
+  "table_sha256": "e4be854c0570ed31cc56f1650f6659f6bf21fdb0542e191363c0c4049938f478",
+  "code_sha256": {
+    "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+    "scripts/preflight_references.py": "16d4ab627c9a4406b0f2c0bcce469710ed9d6012b5bf4ed411ae0c8f167c0681",
+    "scripts/run_pooled_scanner_pilot.py": "7101fbba6eb7fd705b432e0fde7a3fa289eb3b935ba64e58f5f3d7646553dd7f",
+    "scripts/build_features.py": "d702f94e86ad7b40ae15b1a816fbbf088ed0e3a99631e17a1fe63d681be82f4e",
+    "scripts/audit_training.py": "d5090cb6aaba8f5f49c1f12093f31bdb49dd0dd508e1cc5d002d918c08eeb86e",
+    "scripts/compare_architectures.py": "24b109163cd65d289118abd88a651d7d538f981dd7190cfdf26fed024da634be",
+    "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+    "scripts/prepare_scan_reference.py": "ff38c02175f51fc183c6ce9c32d681ec88415cb1bc01c7f8269812b3041ded53",
+    "scripts/build_model.py": "3f4ad12ddd49add4308e1cc7dc45661966b8c21385814845799c03375b73f256",
+    "scripts/build_dataset.py": "e81fa72a9aab372d47d5d6666a430aa93c609689f6c35178016883bb29b1007e",
+    "scripts/run_scanner_pilot.py": "2209dfcfd756f12110d96f08c9c7549127e2085b8c1a9b3d026745d81ba7bed8",
+    "scripts/train_multi.py": "bae2caf4db5e4caa4ef4251beab1ff337814c5b3aa76a299db296e20aa739b21",
+    "scripts/train_cnn.py": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6"
+  },
+  "base_commit": "11c5348e948e4386ad591f170050fe13ea16c20f",
+  "species_splits": {
+    "train": [
+      "c_elegans",
+      "m_musculus"
+    ],
+    "validation": [
+      "c_briggsae"
+    ],
+    "test": [
+      "d_rerio"
+    ]
+  },
+  "commands": [
+    {
+      "name": "prepare_c_elegans_w40",
+      "command": [
+        "python",
+        "scripts/train_multi.py",
+        "prepare",
+        "--table",
+        "species_references_v001.csv",
+        "--prepared-dir",
+        "data/prepared/scanner_pilot_v001_w40",
+        "--species",
+        "c_elegans",
+        "--window",
+        "40",
+        "--seed",
+        "42",
+        "--hard-negative-fraction",
+        "0.5"
+      ],
+      "status": "completed",
+      "log": "results/scanner_pilot_v001/pooled/prepare_c_elegans_w40.log",
+      "started_utc": "2026-12-17T00:17:28.765272+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-12-17T00:18:14.315135+00:00",
+      "seconds": 45.54978595799912,
+      "sampled_peak_process_rss_bytes": 1065779200,
+      "log_sha256": "1701f968ead7be27a0183e98b96e0698b1c3fe86a35b1e98442dc66609b13190"
+    },
+    {
+      "name": "audit_c_elegans_w40",
+      "command": [
+        "python",
+        "scripts/audit_training.py",
+        "--features",
+        "data/prepared/scanner_pilot_v001_w40/c_elegans/WBcel235/windows.csv",
+        "--fasta",
+        "data/c_elegans/genome.fna",
+        "--output-dir",
+        "results/scanner_pilot_v001/pooled/audit_c_elegans_w40"
+      ],
+      "status": "completed",
+      "log": "results/scanner_pilot_v001/pooled/audit_c_elegans_w40.log",
+      "started_utc": "2026-12-17T00:18:14.321355+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-12-17T00:18:27.492656+00:00",
+      "seconds": 13.17104387499785,
+      "sampled_peak_process_rss_bytes": 1374814208,
+      "log_sha256": "ab3950a68230e80c10757b4cb14bd9ba13517c061f31ac7823cad374e8de27ef"
+    },
+    {
+      "name": "reference_c_elegans_w40",
+      "command": [
+        "python",
+        "scripts/prepare_scan_reference.py",
+        "--fasta",
+        "data/c_elegans/genome.fna",
+        "--annotation",
+        "data/c_elegans/annotation.gff3",
+        "--audit",
+        "results/scanner_pilot_v001/pooled/audit_c_elegans_w40/audit.json",
+        "--transcript-feature",
+        "mRNA,piRNA,ncRNA,transcript,tRNA,miRNA,lncRNA,snoRNA,primary_transcript,pseudogenic_tRNA,antisense_RNA,snRNA,rRNA,scRNA,pseudogenic_rRNA",
+        "--output-dir",
+        "results/scanner_pilot_v001/pooled/reference_c_elegans_w40"
+      ],
+      "status": "completed",
+      "log": "results/scanner_pilot_v001/pooled/reference_c_elegans_w40.log",
+      "started_utc": "2026-12-17T00:18:27.498771+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-12-17T00:18:53.825454+00:00",
+      "seconds": 26.326492208001582,
+      "sampled_peak_process_rss_bytes": 1008943104,
+      "log_sha256": "93e3311b939732edb1ef9a9acfb6ff7af8f646f361b0f9de3bc859b97c612121"
+    }
+  ],
+  "outputs": [],
+  "positive_audits": {},
+  "resource_projection": {
+    "method": "DB proportional to annotation bytes; CSV proportional to unique sites; RSS=0.5GiB+FASTA bytes+6*CSV; safety factor 1.2 on disk",
+    "estimated_prepared_bytes": 17711320966.642494,
+    "estimated_prepare_rss_bytes": {
+      "c_elegans_w40": 1002373404.8897055,
+      "c_briggsae_w40": 966876268.0,
+      "d_rerio_w40": 2691455628.626151,
+      "m_musculus_w40": 4540816154.908247,
+      "c_elegans_w160": 1650986437.2725637,
+      "c_briggsae_w160": 1539719428.0,
+      "d_rerio_w160": 4094072347.1597157,
+      "m_musculus_w160": 6741944051.622039
+    }
+  },
+  "error": "RuntimeError: c_elegans: DB and independent reference truth differ",
+  "seconds": 85.0911686670006,
+  "output_bytes_including_within_and_prepared": 1531212164
+}

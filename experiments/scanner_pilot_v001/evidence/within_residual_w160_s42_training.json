@@ -1,0 +1,97 @@
+{
+  "genome_id": "c_briggsae",
+  "species_name": "Caenorhabditis briggsae",
+  "assembly_id": "CGC2",
+  "model_version": "residual_w160_s42",
+  "artifact_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+  "weights_sha256": "259f40326ed8e18377d637be7d960e0c29cf7605183dc5316a19e77308b735d0",
+  "input": {
+    "layout": "NCL",
+    "dtype": "float32",
+    "channels": [
+      "A",
+      "C",
+      "G",
+      "T"
+    ],
+    "sequence_length": 320,
+    "window": 160,
+    "alphabet": "ACGT",
+    "orientation": "transcript",
+    "ambiguous_bases": "reject",
+    "padding": "none"
+  },
+  "output": {
+    "type": "logits",
+    "label_order": [
+      "none",
+      "donor",
+      "acceptor"
+    ],
+    "score_transform": "softmax",
+    "calibrated": false
+  },
+  "model_construction": {
+    "name": "residual",
+    "preset_version": 1,
+    "sequence_length": 320,
+    "settings": {
+      "channels": 32,
+      "stem_kernel": 7,
+      "block_kernel": 3,
+      "dilations": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "convolutions_per_block": 2,
+      "hidden": 64,
+      "readout": "anchor_and_mean",
+      "dropout": 0.2,
+      "classes": 3
+    }
+  },
+  "parameter_count": 42531,
+  "training": {
+    "seed": 42,
+    "max_epochs": 20,
+    "patience": 4,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "torch_cpu_threads": 1,
+    "best_validation_macro_f1": 0.981179671633793,
+    "train_chromosomes": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "validation_chromosomes": [
+      "X"
+    ],
+    "test_chromosomes": [
+      "V"
+    ],
+    "rows": {
+      "train": 236234,
+      "validation": 85302,
+      "test": 76051
+    }
+  },
+  "test_metrics": {
+    "test_evaluated": false
+  },
+  "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+  "external_bundle_path": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+  "dataset": {
+    "sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+    "class_counts": {
+      "none": 198904,
+      "acceptor": 99666,
+      "donor": 99238
+    }
+  }
+}

@@ -82,6 +82,28 @@ class DatasetTests(unittest.TestCase):
             self.assertEqual(repeated.returncode, 0, repeated.stdout + repeated.stderr)
             self.assertEqual((root / "repeated.csv").read_bytes(), original)
 
+    def test_nested_transcripts_do_not_create_cross_parent_introns(self):
+        """Only direct exon children define a parent's introns, not descendant RNA exons."""
+        from scripts import build_dataset
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            annotation = root / 'annotation.gff3'
+            annotation.write_text('\n'.join([
+                '##gff-version 3',
+                'chr\ttest\tprimary_transcript\t1\t900\t.\t+\t.\tID=primary',
+                'chr\ttest\texon\t100\t200\t.\t+\t.\tParent=primary',
+                'chr\ttest\texon\t800\t900\t.\t+\t.\tParent=primary',
+                'chr\ttest\tmRNA\t300\t600\t.\t+\t.\tID=child;Parent=primary',
+                'chr\ttest\texon\t300\t400\t.\t+\t.\tParent=child',
+                'chr\ttest\texon\t500\t600\t.\t+\t.\tParent=child',
+            ]) + '\n')
+            db = build_dataset.load_annotation(annotation, root / 'annotation.gffdb', True)
+            try:
+                self.assertEqual(set(build_dataset.get_introns(db, 'primary_transcript,mRNA')),
+                                 {('chr', '+', 201, 799), ('chr', '+', 401, 499)})
+            finally:
+                db.conn.close()
+
     def test_ambiguous_negative_candidates_are_replaced(self):
         """Retries N-containing background and motif candidates in the same quotas."""
         from Bio.Seq import Seq

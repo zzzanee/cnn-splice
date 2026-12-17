@@ -1,0 +1,93 @@
+{
+  "genome_id": "c_briggsae",
+  "species_name": "Caenorhabditis briggsae",
+  "assembly_id": "CGC2",
+  "model_version": "cnn_w40_s42",
+  "artifact_sha256": "59ae167370c05cb3062f26d375ec01eb2d366f2ed15a3c70319ac861178d505d",
+  "weights_sha256": "d8881e41842e52467535c2b9b7f320072f6892ec626d03218d77be7a80eee3c3",
+  "input": {
+    "layout": "NCL",
+    "dtype": "float32",
+    "channels": [
+      "A",
+      "C",
+      "G",
+      "T"
+    ],
+    "sequence_length": 80,
+    "window": 40,
+    "alphabet": "ACGT",
+    "orientation": "transcript",
+    "ambiguous_bases": "reject",
+    "padding": "none"
+  },
+  "output": {
+    "type": "logits",
+    "label_order": [
+      "none",
+      "donor",
+      "acceptor"
+    ],
+    "score_transform": "softmax",
+    "calibrated": false
+  },
+  "model_construction": {
+    "name": "cnn",
+    "preset_version": 1,
+    "sequence_length": 80,
+    "settings": {
+      "channels": [
+        16,
+        32
+      ],
+      "kernels": [
+        7,
+        5
+      ],
+      "hidden": 64,
+      "readout": "flatten",
+      "dropout": 0.2,
+      "classes": 3
+    }
+  },
+  "parameter_count": 167155,
+  "training": {
+    "seed": 42,
+    "max_epochs": 20,
+    "patience": 4,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "torch_cpu_threads": 1,
+    "best_validation_macro_f1": 0.9620733529462778,
+    "train_chromosomes": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "validation_chromosomes": [
+      "X"
+    ],
+    "test_chromosomes": [
+      "V"
+    ],
+    "rows": {
+      "train": 237752,
+      "validation": 83323,
+      "test": 76205
+    }
+  },
+  "test_metrics": {
+    "test_evaluated": false
+  },
+  "metadata_sha256": "82d022fe31adf53c9f5465477904ea995d1afaae092bc96e12ed9a44ba49a63a",
+  "external_bundle_path": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/cnn_w40_s42",
+  "dataset": {
+    "sha256": "f021ff29b51978b0551ee8c8f566702d0c18b7f0de0b9ec87e62803c551bd2ce",
+    "class_counts": {
+      "none": 198904,
+      "acceptor": 99666,
+      "donor": 99238
+    }
+  }
+}

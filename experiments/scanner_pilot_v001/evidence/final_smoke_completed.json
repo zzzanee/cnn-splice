@@ -1,0 +1,61 @@
+{
+  "status": "completed",
+  "scope": "final-code real-data arbitrary-FASTA/CPU smoke, deterministic 10kb prefix of already-opened C. briggsae test interval; not an independent biological result",
+  "command": [
+    "python",
+    "scripts/scan_cnn.py",
+    "--bundle",
+    "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+    "--fasta",
+    "results/scanner_pilot_v001/new_query_smoke_v002.fna",
+    "--thresholds",
+    "results/scanner_pilot_v001/within/validation_residual_w160_s42/thresholds.json",
+    "--profile",
+    "balanced",
+    "--output-dir",
+    "results/scanner_pilot_v001/new_query_cpu_smoke_v002",
+    "--device",
+    "cpu",
+    "--batch-size",
+    "128"
+  ],
+  "source_interval": {
+    "chrom": "V",
+    "start": "9941270",
+    "end": "10191269",
+    "strand": "+"
+  },
+  "query_bases": 10000,
+  "query_id": "cb_V_test_prefix_10000_smoke_only",
+  "query_sha256": "cd7a86b39c61b9d774b199047b8764f3b6d28f7a48c0892f9f44b9cc921cd850",
+  "reference_sites_sha256": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a",
+  "bundle_path": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+  "model_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+  "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+  "threshold_policy_sha256": "6bcf8062a28150c580c46e6feea0dd39771caa811a3f93cd1746afd82188b0b0",
+  "windows_compared": 19362,
+  "max_absolute_score_difference_cpu_vs_mps": 1.0132789611816406e-06,
+  "rtol": 0.0001,
+  "atol": 1e-05,
+  "seconds": 28.967657500001224,
+  "cpu_scan_runtime": {
+    "end_to_end_seconds": 26.26537183400069,
+    "peak_process_rss_mib": 463.46875
+  },
+  "cpu_scan_summary": {
+    "strategy": "exhaustive",
+    "requested_genomic_bases": 10000,
+    "requested_strand_bases": 20000,
+    "scorable_strand_bases": 19362,
+    "model_windows": 19362,
+    "sequence_end": 638,
+    "ambiguous": 0,
+    "screened_out": 0,
+    "fraction_scorable_sent_to_cnn": 1.0,
+    "scan_seconds": 26.202592749999894,
+    "peak_process_rss_mib": 463.46875,
+    "peak_cuda_allocated_mib": null,
+    "windows_per_second": 738.934508685217,
+    "scan_output_bytes": 2226928
+  }
+}

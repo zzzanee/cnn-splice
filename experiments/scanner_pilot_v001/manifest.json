@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "experiment": "scanner_pilot_v001",
+  "status": "partial_completed_with_explicit_pooled_blockers",
+  "recorded_utc": "2026-12-17T01:05:22.901292+00:00",
+  "task_started_utc": "2026-12-16T23:22:34+00:00",
+  "elapsed_wall_seconds_to_evidence": 6168.901292,
+  "base_commit": "11c5348e948e4386ad591f170050fe13ea16c20f",
+  "final_code_sha256": {
+    "scripts/audit_training.py": "d5090cb6aaba8f5f49c1f12093f31bdb49dd0dd508e1cc5d002d918c08eeb86e",
+    "scripts/build_dataset.py": "1c04b6be2898e7956b9aaa392648cafea75838097a88a5cebc98713b768aa250",
+    "scripts/build_features.py": "d702f94e86ad7b40ae15b1a816fbbf088ed0e3a99631e17a1fe63d681be82f4e",
+    "scripts/build_model.py": "3f4ad12ddd49add4308e1cc7dc45661966b8c21385814845799c03375b73f256",
+    "scripts/compare_architectures.py": "24b109163cd65d289118abd88a651d7d538f981dd7190cfdf26fed024da634be",
+    "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+    "scripts/preflight_references.py": "08ea3526ab0e1033104631cd565ad9294b4e60acf4fd18b22abcb365335b4f4d",
+    "scripts/prepare_scan_reference.py": "ff38c02175f51fc183c6ce9c32d681ec88415cb1bc01c7f8269812b3041ded53",
+    "scripts/run_pooled_scanner_pilot.py": "1321372ef3139f9dac9334ba1128fa34c90b3e27e7a05e0dcbcd637debc98f88",
+    "scripts/run_scanner_pilot.py": "2209dfcfd756f12110d96f08c9c7549127e2085b8c1a9b3d026745d81ba7bed8",
+    "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+    "scripts/train_cnn.py": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6",
+    "scripts/train_multi.py": "bae2caf4db5e4caa4ef4251beab1ff337814c5b3aa76a299db296e20aa739b21"
+  },
+  "table_sha256": "e4be854c0570ed31cc56f1650f6659f6bf21fdb0542e191363c0c4049938f478",
+  "plant_table_sha256": "87bbf44392f1abd07349ba75599c828d2f0d57b48ad12d471d0fcde23c29b600",
+  "plan_sha256": {
+    "plan.json": "ee3f0a212d3af59823b7e5420576a8c463566e1e0678eb65175a66497f5eb5a3",
+    "pooled_plan_v005.json": "52d66b81d2a972e1ee427ea773c222092ae76769e4403df858f96c0aa7fa0325",
+    "pooled_plan_v004.json": "5d465456957022563aa02c883d33aaa90b0c3efd97726638f56fb865c626f8ed",
+    "within_splits.json": "946a8bb85e4465627b9aa2763ecb2845b2d567d0dcc818834c586b60176deb13",
+    "valid_species_plan_v003.json": "4c5ed32a618eb09eb34d48c80fbd7e82cb9d4639fda54b028e677a1f6ce80ef7",
+    "valid_species_plan_v002.json": "573ba7cb367e3fa7d55d16b31ec91a4d1d471e181885f4f03aa68aee2064fc5f",
+    "pooled_plan_v006.json": "02a690bd707d362dc53af819275b0c486379bbb369b8acb5c12775111bd774db"
+  },
+  "plan_status": {
+    "plan.json": "superseded: D. melanogaster unsupported; C. elegans holdout already development-only",
+    "valid_species_plan_v002.json": "superseded before training: false duplicate-nonparent preflight rejection diagnosed",
+    "valid_species_plan_v003.json": "completed C. briggsae within-species pilot",
+    "pooled_plan_v004.json": "superseded before launch: added shared absolute deadline in v005",
+    "pooled_plan_v005.json": "failed before training: recursive descendant exon gaps",
+    "pooled_plan_v006.json": "failed before training: mouse dual-role anchors incompatible with exclusive labels",
+    "within_splits.json": "unused original C. elegans split, not the actual C. briggsae trainer split"
+  },
+  "preflight_runs": [
+    {
+      "path": "results/scanner_pilot_v001/preflight/manifest.json",
+      "sha256": "ef4137b125b9f44ac20960efccb2ca9ef2a29e110ed0a8ada309ec11deceb400",
+      "status": "failed",
+      "command": [
+        "python",
+        "scripts/preflight_references.py",
+        "--table",
+        "species_references_v001.csv",
+        "--output-dir",
+        "results/scanner_pilot_v001/preflight"
+      ],
+      "base_commit": "11c5348e948e4386ad591f170050fe13ea16c20f",
+      "code_sha256": {
+        "scripts/audit_training.py": "2deeeeca9eb1c545edc8f6b7ddec31a851d0058130977482b399d509a2f67656",
+        "scripts/build_dataset.py": "e81fa72a9aab372d47d5d6666a430aa93c609689f6c35178016883bb29b1007e",
+        "scripts/build_features.py": "d702f94e86ad7b40ae15b1a816fbbf088ed0e3a99631e17a1fe63d681be82f4e",
+        "scripts/build_model.py": "3f4ad12ddd49add4308e1cc7dc45661966b8c21385814845799c03375b73f256",
+        "scripts/compare_architectures.py": "24b109163cd65d289118abd88a651d7d538f981dd7190cfdf26fed024da634be",
+        "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+        "scripts/preflight_references.py": "37d4d04b9e3be1139eb4f2b4f36f3ac369f6a0ae198f2ead181243f52ed0f299",
+        "scripts/prepare_scan_reference.py": "ff38c02175f51fc183c6ce9c32d681ec88415cb1bc01c7f8269812b3041ded53",
+        "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+        "scripts/train_cnn.py": "de1b953636f89ef4cdd9f512ba7a6d17f86c82b482ddd9778aae25a220b877fa",
+        "scripts/train_multi.py": "bae2caf4db5e4caa4ef4251beab1ff337814c5b3aa76a299db296e20aa739b21"
+      },
+      "species_status": [
+        {
+          "status": "failed",
+          "species_id": "c_elegans",
+          "error": "ValueError: GFF3 line 83427: missing/duplicate selected parent ID id-CELE_C40A11.10"
+        },
+        {
+          "status": "passed",
+          "species_id": "c_briggsae"
+        },
+        {
+          "status": "failed",
+          "species_id": "d_melanogaster",
+          "error": "ValueError: Unknown transcript strand: rna-NM_176521.1"
+        },
+        {
+          "status": "passed",
+          "species_id": "d_rerio"
+        },
+        {
+          "status": "passed",
+          "species_id": "m_musculus"
+        }
+      ]
+    },
+    {
+      "path": "results/scanner_pilot_v001/preflight_v002/manifest.json",
+      "sha256": "13508ed02776082204a7e1a4ab59d53a0f4000306f873195b0fdc7174975c82c",
+      "status": "failed",
+      "command": [
+        "python",
+        "scripts/preflight_references.py",
+        "--table",
+        "species_references_v001.csv",
+        "--output-dir",
+        "results/scanner_pilot_v001/preflight_v002"
+      ],
+      "base_commit": "11c5348e948e4386ad591f170050fe13ea16c20f",
+      "code_sha256": {
+        "scripts/audit_training.py": "d5090cb6aaba8f5f49c1f12093f31bdb49dd0dd508e1cc5d002d918c08eeb86e",
+        "scripts/build_dataset.py": "e81fa72a9aab372d47d5d6666a430aa93c609689f6c35178016883bb29b1007e",
+        "scripts/build_features.py": "d702f94e86ad7b40ae15b1a816fbbf088ed0e3a99631e17a1fe63d681be82f4e",
+        "scripts/build_model.py": "3f4ad12ddd49add4308e1cc7dc45661966b8c21385814845799c03375b73f256",
+        "scripts/compare_architectures.py": "24b109163cd65d289118abd88a651d7d538f981dd7190cfdf26fed024da634be",
+        "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+        "scripts/preflight_references.py": "16d4ab627c9a4406b0f2c0bcce469710ed9d6012b5bf4ed411ae0c8f167c0681",
+        "scripts/prepare_scan_reference.py": "ff38c02175f51fc183c6ce9c32d681ec88415cb1bc01c7f8269812b3041ded53",
+        "scripts/run_scanner_pilot.py": "2209dfcfd756f12110d96f08c9c7549127e2085b8c1a9b3d026745d81ba7bed8",
+        "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+        "scripts/train_cnn.py": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6",
+        "scripts/train_multi.py": "bae2caf4db5e4caa4ef4251beab1ff337814c5b3aa76a299db296e20aa739b21"
+      },
+      "species_status": [
+        {
+          "status": "passed",
+          "species_id": "c_elegans"
+        },
+        {
+          "status": "passed",
+          "species_id": "c_briggsae"
+        },
+        {
+          "status": "failed",
+          "species_id": "d_melanogaster",
+          "error": "ValueError: Unknown transcript strand: rna-NM_176521.1"
+        },
+        {
+          "status": "passed",
+          "species_id": "d_rerio"
+        },
+        {
+          "status": "passed",
+          "species_id": "m_musculus"
+        }
+      ]
+    },
+    {
+      "path": "results/scanner_pilot_v001/plant_preflight/manifest.json",
+      "sha256": "2322ab4450d3867ca38636be91b8d3f13354da55d1ff4b9c2e6133f84ab50fa9",
+      "status": "passed",
+      "command": [
+        "python",
+        "scripts/preflight_references.py",
+        "--table",
+        "plant_reference_v001.csv",
+        "--output-dir",
+        "results/scanner_pilot_v001/plant_preflight"
+      ],
+      "base_commit": "11c5348e948e4386ad591f170050fe13ea16c20f",
+      "code_sha256": {
+        "scripts/audit_training.py": "d5090cb6aaba8f5f49c1f12093f31bdb49dd0dd508e1cc5d002d918c08eeb86e",
+        "scripts/build_dataset.py": "e81fa72a9aab372d47d5d6666a430aa93c609689f6c35178016883bb29b1007e",
+        "scripts/build_features.py": "d702f94e86ad7b40ae15b1a816fbbf088ed0e3a99631e17a1fe63d681be82f4e",
+        "scripts/build_model.py": "3f4ad12ddd49add4308e1cc7dc45661966b8c21385814845799c03375b73f256",
+        "scripts/compare_architectures.py": "24b109163cd65d289118abd88a651d7d538f981dd7190cfdf26fed024da634be",
+        "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+        "scripts/preflight_references.py": "16d4ab627c9a4406b0f2c0bcce469710ed9d6012b5bf4ed411ae0c8f167c0681",
+        "scripts/prepare_scan_reference.py": "ff38c02175f51fc183c6ce9c32d681ec88415cb1bc01c7f8269812b3041ded53",
+        "scripts/run_scanner_pilot.py": "2209dfcfd756f12110d96f08c9c7549127e2085b8c1a9b3d026745d81ba7bed8",
+        "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+        "scripts/train_cnn.py": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6",
+        "scripts/train_multi.py": "bae2caf4db5e4caa4ef4251beab1ff337814c5b3aa76a299db296e20aa739b21"
+      },
+      "species_status": [
+        {
+          "status": "passed",
+          "species_id": "a_thaliana"
+        }
+      ]
+    }
+  ],
+  "completed_models": [
+    {
+      "architecture": "cnn",
+      "radius": 40,
+      "seed": 42,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/cnn_w40_s42",
+      "selection": "results/scanner_pilot_v001/within/validation_cnn_w40_s42",
+      "validation_score": 0.6419386745796241
+    },
+    {
+      "architecture": "residual",
+      "radius": 160,
+      "seed": 42,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+      "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s42",
+      "validation_score": 0.7817233640718038
+    },
+    {
+      "architecture": "residual",
+      "radius": 160,
+      "seed": 73,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73",
+      "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s73",
+      "validation_score": 0.7347762683245069
+    },
+    {
+      "architecture": "residual",
+      "radius": 160,
+      "seed": 101,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s101",
+      "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s101",
+      "validation_score": 0.7678679883433908
+    }
+  ],
+  "within_manifest": "evidence/within_manifest.json",
+  "pooled_attempts": [
+    {
+      "status": "failed",
+      "error": "RuntimeError: c_elegans: DB and independent reference truth differ",
+      "seconds": 85.0911686670006,
+      "manifest": "evidence/pooled_attempt_v001_failed_manifest.json"
+    },
+    {
+      "status": "failed",
+      "error": "RuntimeError: audit_m_musculus_w40 failed; see results/scanner_pilot_v001/pooled_v002/audit_m_musculus_w40.log",
+      "seconds": 523.5477696249982,
+      "manifest": "evidence/pooled_attempt_v002_failed_manifest.json"
+    }
+  ],
+  "pooled_models_trained": 0,
+  "d_rerio_model_test_predictions_generated": false,
+  "c_elegans_old_test_status": "development-only, not independent",
+  "selection_integrity": "within model/configuration/seed/thresholds selected on X only; frozen before V; later CPU smoke reused opened V without selection; pooled stopped before fit",
+  "pilot_workflow_seconds": {
+    "within": 2163.614984208998,
+    "pooled_attempt_v001": 85.0911686670006,
+    "pooled_attempt_v002": 523.5477696249982,
+    "sum": 2772.253922500997
+  },
+  "resources": {
+    "max_sampled_child_process_rss_bytes": 4425170944,
+    "generated_artifact_bytes_indexed": 8566777026,
+    "observed_system_swap_mib": 13.69,
+    "limits": "environment.json",
+    "no_paid_compute": true,
+    "no_push_hosted_release_or_upload": true
+  },
+  "tests": {
+    "baseline": {
+      "passed": 129,
+      "subtests_passed": 2,
+      "preexisting_failures": 0,
+      "pytest_seconds": 101.75,
+      "log": "results/scanner_pilot_v001/baseline_tests.log",
+      "log_sha256": "f0a2ce7393401a5f4e23f4e70e2ee3d78828f1a36383ce933a27d9caa48a30fc"
+    },
+    "final": {
+      "passed": 146,
+      "subtests_passed": 2,
+      "warnings": 130,
+      "pytest_seconds": 99.97,
+      "peak_rss_bytes": 805961728,
+      "log": "results/scanner_pilot_v001/final_tests.log",
+      "log_sha256": "d1b78a0a9458e5329456cff8ef2e3d1e6151a34a33ba46c99754a2433e0f2694"
+    },
+    "all_documented_help_checks": "passed"
+  },
+  "final_code_checks": {
+    "arbitrary_fasta_cpu_mps": "evidence/final_smoke_completed.json",
+    "full_cpu_attempt": "evidence/final_smoke_attempt_v001_failed.json",
+    "byte_identical_final_preparations": "evidence/final_preparation_reproduction.json"
+  },
+  "artifact_index": "evidence/artifact_index.json",
+  "metrics": "evidence/aggregate_metrics.csv",
+  "compact_csv_encoding": "Derived compact CSV copies use LF line endings; values/rows are unchanged. Original local artifact hashes in artifact_index.json retain the original CSV bytes.",
+  "report": "report.md",
+  "model_distribution": "none; selected local external bundle/model/metadata/policy hashes recorded in compact evidence; policies are not interchangeable"
+}

@@ -1,0 +1,41 @@
+{
+  "rule": "largest same validation metric among seeds 42,73,101 of winning candidate; ties lower seed",
+  "validation_results": [
+    {
+      "architecture": "residual",
+      "radius": 160,
+      "seed": 42,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+      "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s42",
+      "validation_score": 0.7817233640718038
+    },
+    {
+      "architecture": "residual",
+      "radius": 160,
+      "seed": 73,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73",
+      "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s73",
+      "validation_score": 0.7347762683245069
+    },
+    {
+      "architecture": "residual",
+      "radius": 160,
+      "seed": 101,
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s101",
+      "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s101",
+      "validation_score": 0.7678679883433908
+    }
+  ],
+  "selected": {
+    "architecture": "residual",
+    "radius": 160,
+    "seed": 42,
+    "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+    "selection": "results/scanner_pilot_v001/within/validation_residual_w160_s42",
+    "validation_score": 0.7817233640718038
+  },
+  "model_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+  "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+  "policy_sha256": "6bcf8062a28150c580c46e6feea0dd39771caa811a3f93cd1746afd82188b0b0",
+  "test_evaluated": false
+}
