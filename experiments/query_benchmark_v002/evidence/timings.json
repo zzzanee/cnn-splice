@@ -1,0 +1,905 @@
+{
+  "cnn_w40_s42/cpu": {
+    "cold_load_seconds": 0.025728125001478475,
+    "peak_rss_mib": 659.140625,
+    "timings": [
+      {
+        "query": "dense_1000",
+        "seconds": [
+          0.17494316699594492,
+          0.17470399999729125,
+          0.17460400000709342
+        ],
+        "median_seconds": 0.17470399999729125,
+        "min_seconds": 0.17460400000709342,
+        "max_seconds": 0.17494316699594492,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 921,
+          "-:sequence_end": 79,
+          "-:scored": 921
+        },
+        "genomic_bases_per_second": 5723.96739637046,
+        "windows_per_second": 10543.547944114387,
+        "peak_rss_mib": 635.5,
+        "cli_wall_seconds": 2.336982166998496,
+        "cli_score_max_difference": 0.0,
+        "cli_summary": {
+          "strategy": "exhaustive",
+          "requested_genomic_bases": 1000,
+          "requested_strand_bases": 2000,
+          "scorable_strand_bases": 1842,
+          "model_windows": 1842,
+          "sequence_end": 158,
+          "ambiguous": 0,
+          "screened_out": 0,
+          "fraction_scorable_sent_to_cnn": 1.0,
+          "scan_seconds": 0.17919866599550005,
+          "peak_process_rss_mib": 411.5625,
+          "peak_cuda_allocated_mib": null,
+          "windows_per_second": 10279.09437699863,
+          "scan_output_bytes": 158938
+        },
+        "cli_runtime": {
+          "end_to_end_seconds": 0.2037129169984837,
+          "peak_process_rss_mib": 411.5625
+        },
+        "command": [
+          "/opt/anaconda3/bin/python3",
+          "scripts/scan_cnn.py",
+          "--bundle",
+          "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/cnn_w40_s42",
+          "--fasta",
+          "results/query_benchmark_v001/dense_1000.fa",
+          "--thresholds",
+          "results/scanner_pilot_v001/within/validation_cnn_w40_s42/thresholds.json",
+          "--profile",
+          "balanced",
+          "--device",
+          "cpu",
+          "--batch-size",
+          "128",
+          "--output-dir",
+          "results/query_benchmark_v001/cli_cnn_w40_s42_cpu_dense_1000"
+        ]
+      },
+      {
+        "query": "dense_10000",
+        "seconds": [
+          1.9052086669980781,
+          1.9051430839972454,
+          1.8946161670028232
+        ],
+        "median_seconds": 1.9051430839972454,
+        "min_seconds": 1.8946161670028232,
+        "max_seconds": 1.9052086669980781,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 9921,
+          "-:sequence_end": 79,
+          "-:scored": 9921
+        },
+        "genomic_bases_per_second": 5248.949584940707,
+        "windows_per_second": 10414.96576643935,
+        "peak_rss_mib": 643.703125
+      },
+      {
+        "query": "dense_50000",
+        "seconds": [
+          9.514751333001186,
+          9.530863042004057,
+          9.510702290994232
+        ],
+        "median_seconds": 9.514751333001186,
+        "min_seconds": 9.510702290994232,
+        "max_seconds": 9.530863042004057,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 49921,
+          "-:sequence_end": 79,
+          "-:scored": 49921
+        },
+        "genomic_bases_per_second": 5254.998081408479,
+        "windows_per_second": 10493.390368879707,
+        "peak_rss_mib": 648.1875
+      },
+      {
+        "query": "dense_100000",
+        "seconds": [
+          19.060129500001494,
+          19.18296033400111,
+          19.078020458000537
+        ],
+        "median_seconds": 19.078020458000537,
+        "min_seconds": 19.060129500001494,
+        "max_seconds": 19.18296033400111,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 99921,
+          "-:sequence_end": 79,
+          "-:scored": 99921
+        },
+        "genomic_bases_per_second": 5241.633964076399,
+        "windows_per_second": 10474.986146489558,
+        "peak_rss_mib": 654.421875
+      },
+      {
+        "query": "median_1000",
+        "seconds": [
+          0.17519412499677856,
+          0.17472179199830862,
+          0.17488337500253692
+        ],
+        "median_seconds": 0.17488337500253692,
+        "min_seconds": 0.17472179199830862,
+        "max_seconds": 0.17519412499677856,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 921,
+          "-:sequence_end": 79,
+          "-:scored": 921
+        },
+        "genomic_bases_per_second": 5718.096417029313,
+        "windows_per_second": 10532.733600167994,
+        "peak_rss_mib": 654.46875
+      },
+      {
+        "query": "median_10000",
+        "seconds": [
+          1.8876921250048326,
+          1.8975084999983665,
+          1.896203707998211
+        ],
+        "median_seconds": 1.896203707998211,
+        "min_seconds": 1.8876921250048326,
+        "max_seconds": 1.8975084999983665,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 9921,
+          "-:sequence_end": 79,
+          "-:scored": 9921
+        },
+        "genomic_bases_per_second": 5273.694992695076,
+        "windows_per_second": 10464.065604505568,
+        "peak_rss_mib": 654.484375
+      },
+      {
+        "query": "median_50000",
+        "seconds": [
+          9.529202249999798,
+          9.60331333400245,
+          9.537434833000589
+        ],
+        "median_seconds": 9.537434833000589,
+        "min_seconds": 9.529202249999798,
+        "max_seconds": 9.60331333400245,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 49921,
+          "-:sequence_end": 79,
+          "-:scored": 49921
+        },
+        "genomic_bases_per_second": 5242.499778556224,
+        "windows_per_second": 10468.43325781221,
+        "peak_rss_mib": 656.375
+      },
+      {
+        "query": "median_100000",
+        "seconds": [
+          19.152816624999105,
+          19.07116691700503,
+          19.041267041000538
+        ],
+        "median_seconds": 19.07116691700503,
+        "min_seconds": 19.041267041000538,
+        "max_seconds": 19.152816624999105,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 99921,
+          "-:sequence_end": 79,
+          "-:scored": 99921
+        },
+        "genomic_bases_per_second": 5243.517632412615,
+        "windows_per_second": 10478.750506966018,
+        "peak_rss_mib": 658.390625,
+        "cli_wall_seconds": 22.298823208002432,
+        "cli_score_max_difference": 0.0,
+        "cli_summary": {
+          "strategy": "exhaustive",
+          "requested_genomic_bases": 100000,
+          "requested_strand_bases": 200000,
+          "scorable_strand_bases": 199842,
+          "model_windows": 199842,
+          "sequence_end": 158,
+          "ambiguous": 0,
+          "screened_out": 0,
+          "fraction_scorable_sent_to_cnn": 1.0,
+          "scan_seconds": 19.493780000004335,
+          "peak_process_rss_mib": 424.578125,
+          "peak_cuda_allocated_mib": null,
+          "windows_per_second": 10251.577682725236,
+          "scan_output_bytes": 17607915
+        },
+        "cli_runtime": {
+          "end_to_end_seconds": 19.841309791998356,
+          "peak_process_rss_mib": 424.578125
+        },
+        "command": [
+          "/opt/anaconda3/bin/python3",
+          "scripts/scan_cnn.py",
+          "--bundle",
+          "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/cnn_w40_s42",
+          "--fasta",
+          "results/query_benchmark_v001/median_100000.fa",
+          "--thresholds",
+          "results/scanner_pilot_v001/within/validation_cnn_w40_s42/thresholds.json",
+          "--profile",
+          "balanced",
+          "--device",
+          "cpu",
+          "--batch-size",
+          "128",
+          "--output-dir",
+          "results/query_benchmark_v001/cli_cnn_w40_s42_cpu_median_100000"
+        ]
+      }
+    ]
+  },
+  "cnn_w40_s42/mps": {
+    "cold_load_seconds": 0.09097066599497339,
+    "peak_rss_mib": 782.015625,
+    "timings": [
+      {
+        "query": "dense_1000",
+        "seconds": [
+          0.02184641700296197,
+          0.018998374995135237,
+          0.017303290995187126
+        ],
+        "median_seconds": 0.018998374995135237,
+        "min_seconds": 0.017303290995187126,
+        "max_seconds": 0.02184641700296197,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 921,
+          "-:sequence_end": 79,
+          "-:scored": 921
+        },
+        "genomic_bases_per_second": 52636.08073090789,
+        "windows_per_second": 96955.66070633232,
+        "peak_rss_mib": 767.625,
+        "cli_wall_seconds": 2.7190093750032247,
+        "cli_score_max_difference": 0.0,
+        "cli_summary": {
+          "strategy": "exhaustive",
+          "requested_genomic_bases": 1000,
+          "requested_strand_bases": 2000,
+          "scorable_strand_bases": 1842,
+          "model_windows": 1842,
+          "sequence_end": 158,
+          "ambiguous": 0,
+          "screened_out": 0,
+          "fraction_scorable_sent_to_cnn": 1.0,
+          "scan_seconds": 0.3327809589973185,
+          "peak_process_rss_mib": 548.4375,
+          "peak_cuda_allocated_mib": null,
+          "windows_per_second": 5535.172461639677,
+          "scan_output_bytes": 158950
+        },
+        "cli_runtime": {
+          "end_to_end_seconds": 0.4896783329968457,
+          "peak_process_rss_mib": 548.4375
+        },
+        "command": [
+          "/opt/anaconda3/bin/python3",
+          "scripts/scan_cnn.py",
+          "--bundle",
+          "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/cnn_w40_s42",
+          "--fasta",
+          "results/query_benchmark_v001/dense_1000.fa",
+          "--thresholds",
+          "results/scanner_pilot_v001/within/validation_cnn_w40_s42/thresholds.json",
+          "--profile",
+          "balanced",
+          "--device",
+          "mps",
+          "--batch-size",
+          "128",
+          "--output-dir",
+          "results/query_benchmark_v001/cli_cnn_w40_s42_mps_dense_1000"
+        ]
+      },
+      {
+        "query": "dense_10000",
+        "seconds": [
+          0.19968745799997123,
+          0.18206245799956378,
+          0.18038350000279024
+        ],
+        "median_seconds": 0.18206245799956378,
+        "min_seconds": 0.18038350000279024,
+        "max_seconds": 0.19968745799997123,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 9921,
+          "-:sequence_end": 79,
+          "-:scored": 9921
+        },
+        "genomic_bases_per_second": 54926.2055993112,
+        "windows_per_second": 108984.57715015329,
+        "peak_rss_mib": 777.25
+      },
+      {
+        "query": "dense_50000",
+        "seconds": [
+          0.9170166670010076,
+          0.916452625002421,
+          0.9196358749977662
+        ],
+        "median_seconds": 0.9170166670010076,
+        "min_seconds": 0.916452625002421,
+        "max_seconds": 0.9196358749977662,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 49921,
+          "-:sequence_end": 79,
+          "-:scored": 49921
+        },
+        "genomic_bases_per_second": 54524.63602817489,
+        "windows_per_second": 108876.97420650076,
+        "peak_rss_mib": 777.25
+      },
+      {
+        "query": "dense_100000",
+        "seconds": [
+          1.8522395420004614,
+          1.8407672079993063,
+          1.8425027499979478
+        ],
+        "median_seconds": 1.8425027499979478,
+        "min_seconds": 1.8407672079993063,
+        "max_seconds": 1.8522395420004614,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 99921,
+          "-:sequence_end": 79,
+          "-:scored": 99921
+        },
+        "genomic_bases_per_second": 54274.003118916036,
+        "windows_per_second": 108462.2533129042,
+        "peak_rss_mib": 779.1875
+      },
+      {
+        "query": "median_1000",
+        "seconds": [
+          0.01745070800097892,
+          0.01724583299801452,
+          0.017032666997693013
+        ],
+        "median_seconds": 0.01724583299801452,
+        "min_seconds": 0.017032666997693013,
+        "max_seconds": 0.01745070800097892,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 921,
+          "-:sequence_end": 79,
+          "-:scored": 921
+        },
+        "genomic_bases_per_second": 57985.02166379137,
+        "windows_per_second": 106808.4099047037,
+        "peak_rss_mib": 779.25
+      },
+      {
+        "query": "median_10000",
+        "seconds": [
+          0.18407187499542488,
+          0.18300695800280664,
+          0.18431429199699778
+        ],
+        "median_seconds": 0.18407187499542488,
+        "min_seconds": 0.18300695800280664,
+        "max_seconds": 0.18431429199699778,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 9921,
+          "-:sequence_end": 79,
+          "-:scored": 9921
+        },
+        "genomic_bases_per_second": 54326.60475832362,
+        "windows_per_second": 107794.84916146573,
+        "peak_rss_mib": 779.265625
+      },
+      {
+        "query": "median_50000",
+        "seconds": [
+          0.9259342500008643,
+          0.9986425419992884,
+          0.9269099590019323
+        ],
+        "median_seconds": 0.9269099590019323,
+        "min_seconds": 0.9259342500008643,
+        "max_seconds": 0.9986425419992884,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 49921,
+          "-:sequence_end": 79,
+          "-:scored": 49921
+        },
+        "genomic_bases_per_second": 53942.67211654349,
+        "windows_per_second": 107714.8853891987,
+        "peak_rss_mib": 779.28125
+      },
+      {
+        "query": "median_100000",
+        "seconds": [
+          1.8501554999966174,
+          1.850774749997072,
+          1.8556784169995808
+        ],
+        "median_seconds": 1.850774749997072,
+        "min_seconds": 1.8501554999966174,
+        "max_seconds": 1.8556784169995808,
+        "coverage": {
+          "+:sequence_end": 79,
+          "+:scored": 99921,
+          "-:sequence_end": 79,
+          "-:scored": 99921
+        },
+        "genomic_bases_per_second": 54031.426568877825,
+        "windows_per_second": 107977.48348377681,
+        "peak_rss_mib": 781.296875,
+        "cli_wall_seconds": 5.069926708005369,
+        "cli_score_max_difference": 0.0,
+        "cli_summary": {
+          "strategy": "exhaustive",
+          "requested_genomic_bases": 100000,
+          "requested_strand_bases": 200000,
+          "scorable_strand_bases": 199842,
+          "model_windows": 199842,
+          "sequence_end": 158,
+          "ambiguous": 0,
+          "screened_out": 0,
+          "fraction_scorable_sent_to_cnn": 1.0,
+          "scan_seconds": 2.4430110000030254,
+          "peak_process_rss_mib": 541.578125,
+          "peak_cuda_allocated_mib": null,
+          "windows_per_second": 81801.51460625946,
+          "scan_output_bytes": 17606696
+        },
+        "cli_runtime": {
+          "end_to_end_seconds": 2.8762595000007423,
+          "peak_process_rss_mib": 541.65625
+        },
+        "command": [
+          "/opt/anaconda3/bin/python3",
+          "scripts/scan_cnn.py",
+          "--bundle",
+          "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/cnn_w40_s42",
+          "--fasta",
+          "results/query_benchmark_v001/median_100000.fa",
+          "--thresholds",
+          "results/scanner_pilot_v001/within/validation_cnn_w40_s42/thresholds.json",
+          "--profile",
+          "balanced",
+          "--device",
+          "mps",
+          "--batch-size",
+          "128",
+          "--output-dir",
+          "results/query_benchmark_v001/cli_cnn_w40_s42_mps_median_100000"
+        ]
+      }
+    ]
+  },
+  "residual_w160_s42/mps": {
+    "cold_load_seconds": 0.10408633299812209,
+    "peak_rss_mib": 779.421875,
+    "timings": [
+      {
+        "query": "dense_1000",
+        "seconds": [
+          0.07831949999672361,
+          0.07526004200190073,
+          0.0751901249968796
+        ],
+        "median_seconds": 0.07526004200190073,
+        "min_seconds": 0.0751901249968796,
+        "max_seconds": 0.07831949999672361,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 681,
+          "-:sequence_end": 319,
+          "-:scored": 681
+        },
+        "genomic_bases_per_second": 13287.263379081618,
+        "windows_per_second": 18097.252722309164,
+        "peak_rss_mib": 768.5625,
+        "cli_wall_seconds": 2.661097374999372,
+        "cli_score_max_difference": 0.0,
+        "cli_summary": {
+          "strategy": "exhaustive",
+          "requested_genomic_bases": 1000,
+          "requested_strand_bases": 2000,
+          "scorable_strand_bases": 1362,
+          "model_windows": 1362,
+          "sequence_end": 638,
+          "ambiguous": 0,
+          "screened_out": 0,
+          "fraction_scorable_sent_to_cnn": 1.0,
+          "scan_seconds": 0.14549520899890922,
+          "peak_process_rss_mib": 543.796875,
+          "peak_cuda_allocated_mib": null,
+          "windows_per_second": 9361.132984181018,
+          "scan_output_bytes": 117760
+        },
+        "cli_runtime": {
+          "end_to_end_seconds": 0.4298309169971617,
+          "peak_process_rss_mib": 543.796875
+        },
+        "command": [
+          "/opt/anaconda3/bin/python3",
+          "scripts/scan_cnn.py",
+          "--bundle",
+          "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+          "--fasta",
+          "results/query_benchmark_v002/dense_1000.fa",
+          "--thresholds",
+          "results/scanner_pilot_v001/within/validation_residual_w160_s42/thresholds.json",
+          "--profile",
+          "balanced",
+          "--device",
+          "mps",
+          "--batch-size",
+          "128",
+          "--output-dir",
+          "results/query_benchmark_v002/cli_residual_w160_s42_mps_dense_1000"
+        ]
+      },
+      {
+        "query": "dense_10000",
+        "seconds": [
+          1.0588153329954366,
+          1.0587508749958943,
+          1.0620765000057872
+        ],
+        "median_seconds": 1.0588153329954366,
+        "min_seconds": 1.0587508749958943,
+        "max_seconds": 1.0620765000057872,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 9681,
+          "-:sequence_end": 319,
+          "-:scored": 9681
+        },
+        "genomic_bases_per_second": 9444.517555020238,
+        "windows_per_second": 18286.474890030186,
+        "peak_rss_mib": 768.796875
+      },
+      {
+        "query": "dense_50000",
+        "seconds": [
+          5.556505916996684,
+          5.598688041995047,
+          5.562846249995346
+        ],
+        "median_seconds": 5.562846249995346,
+        "min_seconds": 5.556505916996684,
+        "max_seconds": 5.598688041995047,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 49681,
+          "-:sequence_end": 319,
+          "-:scored": 49681
+        },
+        "genomic_bases_per_second": 8988.20455446559,
+        "windows_per_second": 17861.7196188162,
+        "peak_rss_mib": 770.09375
+      },
+      {
+        "query": "dense_100000",
+        "seconds": [
+          11.185321541997837,
+          11.166642500000307,
+          11.221873333000985
+        ],
+        "median_seconds": 11.185321541997837,
+        "min_seconds": 11.166642500000307,
+        "max_seconds": 11.221873333000985,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 99681,
+          "-:sequence_end": 319,
+          "-:scored": 99681
+        },
+        "genomic_bases_per_second": 8940.288361360666,
+        "windows_per_second": 17823.53768297585,
+        "peak_rss_mib": 771.484375
+      },
+      {
+        "query": "median_1000",
+        "seconds": [
+          0.07535166700108675,
+          0.0793672920044628,
+          0.0759200829998008
+        ],
+        "median_seconds": 0.0759200829998008,
+        "min_seconds": 0.07535166700108675,
+        "max_seconds": 0.0793672920044628,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 681,
+          "-:sequence_end": 319,
+          "-:scored": 681
+        },
+        "genomic_bases_per_second": 13171.745347046364,
+        "windows_per_second": 17939.91716267715,
+        "peak_rss_mib": 771.578125
+      },
+      {
+        "query": "median_10000",
+        "seconds": [
+          1.0917016249950393,
+          1.0857415829959791,
+          1.089504208001017
+        ],
+        "median_seconds": 1.089504208001017,
+        "min_seconds": 1.0857415829959791,
+        "max_seconds": 1.0917016249950393,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 9681,
+          "-:sequence_end": 319,
+          "-:scored": 9681
+        },
+        "genomic_bases_per_second": 9178.486807634858,
+        "windows_per_second": 17771.38615694261,
+        "peak_rss_mib": 771.59375
+      },
+      {
+        "query": "median_50000",
+        "seconds": [
+          5.54441645800398,
+          5.600424415999441,
+          5.606456125002296
+        ],
+        "median_seconds": 5.600424415999441,
+        "min_seconds": 5.54441645800398,
+        "max_seconds": 5.606456125002296,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 49681,
+          "-:sequence_end": 319,
+          "-:scored": 49681
+        },
+        "genomic_bases_per_second": 8927.894796179851,
+        "windows_per_second": 17741.86965476045,
+        "peak_rss_mib": 771.640625
+      },
+      {
+        "query": "median_100000",
+        "seconds": [
+          11.259628375002649,
+          13.596230999995896,
+          11.44452525000088
+        ],
+        "median_seconds": 11.44452525000088,
+        "min_seconds": 11.259628375002649,
+        "max_seconds": 13.596230999995896,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 99681,
+          "-:sequence_end": 319,
+          "-:scored": 99681
+        },
+        "genomic_bases_per_second": 8737.802382846097,
+        "windows_per_second": 17419.857586489634,
+        "peak_rss_mib": 779.421875,
+        "cli_wall_seconds": 14.600530083000194,
+        "cli_score_max_difference": 0.0,
+        "cli_summary": {
+          "strategy": "exhaustive",
+          "requested_genomic_bases": 100000,
+          "requested_strand_bases": 200000,
+          "scorable_strand_bases": 199362,
+          "model_windows": 199362,
+          "sequence_end": 638,
+          "ambiguous": 0,
+          "screened_out": 0,
+          "fraction_scorable_sent_to_cnn": 1.0,
+          "scan_seconds": 11.452906000005896,
+          "peak_process_rss_mib": 547.046875,
+          "peak_cuda_allocated_mib": null,
+          "windows_per_second": 17407.110474834717,
+          "scan_output_bytes": 17564305
+        },
+        "cli_runtime": {
+          "end_to_end_seconds": 11.922691250001662,
+          "peak_process_rss_mib": 547.109375
+        },
+        "command": [
+          "/opt/anaconda3/bin/python3",
+          "scripts/scan_cnn.py",
+          "--bundle",
+          "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+          "--fasta",
+          "results/query_benchmark_v002/median_100000.fa",
+          "--thresholds",
+          "results/scanner_pilot_v001/within/validation_residual_w160_s42/thresholds.json",
+          "--profile",
+          "balanced",
+          "--device",
+          "mps",
+          "--batch-size",
+          "128",
+          "--output-dir",
+          "results/query_benchmark_v002/cli_residual_w160_s42_mps_median_100000"
+        ]
+      }
+    ]
+  },
+  "residual_w160_s42/cpu": {
+    "status": "partial, timed out; cold/quality not persisted",
+    "timings": [
+      {
+        "query": "dense_1000",
+        "seconds": [
+          1.8609886249978445,
+          1.8587205829971936,
+          1.8602555420002318
+        ],
+        "median_seconds": 1.8602555420002318,
+        "min_seconds": 1.8587205829971936,
+        "max_seconds": 1.8609886249978445,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 681,
+          "-:sequence_end": 319,
+          "-:scored": 681
+        },
+        "genomic_bases_per_second": 537.5605541401878,
+        "windows_per_second": 732.1574747389358,
+        "peak_rss_mib": 654.09375,
+        "cli_wall_seconds": 4.023980749996554,
+        "cli_score_max_difference": 0.0,
+        "cli_summary": {
+          "strategy": "exhaustive",
+          "requested_genomic_bases": 1000,
+          "requested_strand_bases": 2000,
+          "scorable_strand_bases": 1362,
+          "model_windows": 1362,
+          "sequence_end": 638,
+          "ambiguous": 0,
+          "screened_out": 0,
+          "fraction_scorable_sent_to_cnn": 1.0,
+          "scan_seconds": 1.8375858329964103,
+          "peak_process_rss_mib": 423.265625,
+          "peak_cuda_allocated_mib": null,
+          "windows_per_second": 741.1898674572883,
+          "scan_output_bytes": 117702
+        },
+        "cli_runtime": {
+          "end_to_end_seconds": 1.8698047500001849,
+          "peak_process_rss_mib": 423.265625
+        },
+        "command": [
+          "/opt/anaconda3/bin/python3",
+          "scripts/scan_cnn.py",
+          "--bundle",
+          "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+          "--fasta",
+          "results/query_benchmark_v001/dense_1000.fa",
+          "--thresholds",
+          "results/scanner_pilot_v001/within/validation_residual_w160_s42/thresholds.json",
+          "--profile",
+          "balanced",
+          "--device",
+          "cpu",
+          "--batch-size",
+          "128",
+          "--output-dir",
+          "results/query_benchmark_v001/cli_residual_w160_s42_cpu_dense_1000"
+        ]
+      },
+      {
+        "query": "dense_10000",
+        "seconds": [
+          26.675376207997033,
+          26.668873832997633,
+          26.67287366600067
+        ],
+        "median_seconds": 26.67287366600067,
+        "min_seconds": 26.668873832997633,
+        "max_seconds": 26.675376207997033,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 9681,
+          "-:sequence_end": 319,
+          "-:scored": 9681
+        },
+        "genomic_bases_per_second": 374.91273438402635,
+        "windows_per_second": 725.9060363143518,
+        "peak_rss_mib": 711.078125
+      },
+      {
+        "query": "dense_50000",
+        "seconds": [
+          136.8205909169992,
+          136.5531098329957,
+          136.4656976250044
+        ],
+        "median_seconds": 136.5531098329957,
+        "min_seconds": 136.4656976250044,
+        "max_seconds": 136.8205909169992,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 49681,
+          "-:sequence_end": 319,
+          "-:scored": 49681
+        },
+        "genomic_bases_per_second": 366.15790047659806,
+        "windows_per_second": 727.6436261431147,
+        "peak_rss_mib": 711.578125
+      },
+      {
+        "query": "dense_100000",
+        "seconds": [
+          273.9933260409962,
+          277.81933433299855,
+          275.6286635830038
+        ],
+        "median_seconds": 275.6286635830038,
+        "min_seconds": 273.9933260409962,
+        "max_seconds": 277.81933433299855,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 99681,
+          "-:sequence_end": 319,
+          "-:scored": 99681
+        },
+        "genomic_bases_per_second": 362.8069689852327,
+        "windows_per_second": 723.2992295083396,
+        "peak_rss_mib": 732.890625
+      },
+      {
+        "query": "median_1000",
+        "seconds": [
+          1.868098042003112,
+          1.8772748329938622,
+          1.8650045409958693
+        ],
+        "median_seconds": 1.868098042003112,
+        "min_seconds": 1.8650045409958693,
+        "max_seconds": 1.8772748329938622,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 681,
+          "-:sequence_end": 319,
+          "-:scored": 681
+        },
+        "genomic_bases_per_second": 535.3038103544751,
+        "windows_per_second": 729.083789702795,
+        "peak_rss_mib": 732.890625
+      },
+      {
+        "query": "median_10000",
+        "seconds": [
+          26.82847037499596,
+          26.871088375002728,
+          26.939538959006313
+        ],
+        "median_seconds": 26.871088375002728,
+        "min_seconds": 26.82847037499596,
+        "max_seconds": 26.939538959006313,
+        "coverage": {
+          "+:sequence_end": 319,
+          "+:scored": 9681,
+          "-:sequence_end": 319,
+          "-:scored": 9681
+        },
+        "genomic_bases_per_second": 372.1471888463835,
+        "windows_per_second": 720.5513870443677,
+        "peak_rss_mib": 732.890625
+      }
+    ]
+  }
+}

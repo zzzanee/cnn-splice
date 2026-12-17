@@ -1,0 +1,1431 @@
+{
+  "status": "prepared",
+  "queries": [
+    {
+      "name": "dense_1000",
+      "chrom": "X",
+      "start": 250001,
+      "end": 251000,
+      "length": 1000,
+      "sha256": "e25345f97d8ca65591c506e4b9469b0929b11b8e4a4460864454c119a0fdc781",
+      "gc_fraction": 0.362,
+      "ambiguous": 0,
+      "sites": 3,
+      "sites_per_kb": 3.0,
+      "gene_midpoints": 0
+    },
+    {
+      "name": "dense_10000",
+      "chrom": "X",
+      "start": 252001,
+      "end": 262000,
+      "length": 10000,
+      "sha256": "3eb7f1fad41446aa8f3b7ceee9d4a9854cd89c7f97c6a4feadbf06b54f8610c9",
+      "gc_fraction": 0.3657,
+      "ambiguous": 0,
+      "sites": 45,
+      "sites_per_kb": 4.5,
+      "gene_midpoints": 3
+    },
+    {
+      "name": "dense_50000",
+      "chrom": "X",
+      "start": 263001,
+      "end": 313000,
+      "length": 50000,
+      "sha256": "57df3f32672a1c079a7434f0afeab6412571011b695e6101564db0fd15e9a620",
+      "gc_fraction": 0.36026,
+      "ambiguous": 0,
+      "sites": 137,
+      "sites_per_kb": 2.74,
+      "gene_midpoints": 8
+    },
+    {
+      "name": "dense_100000",
+      "chrom": "X",
+      "start": 314001,
+      "end": 414000,
+      "length": 100000,
+      "sha256": "aac3f75326f399901015f836a89a619179cebc2f91830a76505d199c1b2002b2",
+      "gc_fraction": 0.38058,
+      "ambiguous": 0,
+      "sites": 414,
+      "sites_per_kb": 4.14,
+      "gene_midpoints": 23
+    },
+    {
+      "name": "median_1000",
+      "chrom": "X",
+      "start": 14250001,
+      "end": 14251000,
+      "length": 1000,
+      "sha256": "f61f99ac4f5789f07e41de6d362eb05ce2abb8a90764c9c9cf39c2b2616abb38",
+      "gc_fraction": 0.316,
+      "ambiguous": 0,
+      "sites": 0,
+      "sites_per_kb": 0.0,
+      "gene_midpoints": 0
+    },
+    {
+      "name": "median_10000",
+      "chrom": "X",
+      "start": 14252001,
+      "end": 14262000,
+      "length": 10000,
+      "sha256": "411c70c97e00fc557ec9e4a39255295ef75cbfd6df8cccbf4a4ac2ed61485d0f",
+      "gc_fraction": 0.391,
+      "ambiguous": 0,
+      "sites": 25,
+      "sites_per_kb": 2.5,
+      "gene_midpoints": 3
+    },
+    {
+      "name": "median_50000",
+      "chrom": "X",
+      "start": 14263001,
+      "end": 14313000,
+      "length": 50000,
+      "sha256": "8636eb3eeec7e5422c473ff717b6b80ff51a1967b59b266d6fe903d3da75b907",
+      "gc_fraction": 0.39164,
+      "ambiguous": 0,
+      "sites": 109,
+      "sites_per_kb": 2.18,
+      "gene_midpoints": 9
+    },
+    {
+      "name": "median_100000",
+      "chrom": "X",
+      "start": 14314001,
+      "end": 14414000,
+      "length": 100000,
+      "sha256": "cc1e5856d447995b11569cd12c69f883ea7e4ff411430e7d99f2cc42e691f92c",
+      "gc_fraction": 0.37126,
+      "ambiguous": 0,
+      "sites": 226,
+      "sites_per_kb": 2.26,
+      "gene_midpoints": 14
+    }
+  ],
+  "inventory": [
+    {
+      "bundle": "artifacts/c_elegans/WBcel235/cnn_poc_v001",
+      "sampling_policy": "historical negatives; original sampling seed/provenance incomplete; comparison reuses matched anchors, does not resample",
+      "preparation": null,
+      "metadata_sha256": "17b1c4b0781b24591f3961ff10924c00c1346493da0e9891b986018f337f334f",
+      "model_sha256": "6985dfc5e72fcbd7acda9dcdef372a4a5a87d74d9e32d2116798228dd4c06d3f",
+      "weights_sha256": "5cf84adb79fa66123037295ee376e3f21afa62686da26b8a191daf12463eb489",
+      "history_sha256": "a334ee37ffe507b8ee8086b487ac9318342803fba57036db67e754937669f3c6",
+      "history": "epoch,train_loss,validation_macro_f1,seconds\n1,0.141158039515335,0.9645477659640921,21.597091125091538\n2,0.10702067196292217,0.9643500916174044,20.89224737510085\n3,0.0985422972649647,0.9631793227136122,25.285794290946797\n4,0.09215789366212628,0.9637652729867664,30.249855333007872\n5,0.08694579357519686,0.9649397999576218,20.57007779099513\n6,0.0820043319500163,0.9632586371040829,21.016021125018597\n7,0.07719408258727911,0.9642790668096041,20.909333124989644\n8,0.07274274160242995,0.9618882508864758,20.627524250070564\n9,0.06813791235829035,0.9621708234222676,20.737864583032206\n",
+      "metadata": {
+        "schema_version": 1,
+        "genome_id": "c_elegans",
+        "species_name": "Caenorhabditis elegans",
+        "assembly_id": "WBcel235",
+        "model_version": "cnn_poc_v001",
+        "created_utc": "2026-11-25T08:14:53.441978+00:00",
+        "artifact": "model.ts",
+        "artifact_sha256": "6985dfc5e72fcbd7acda9dcdef372a4a5a87d74d9e32d2116798228dd4c06d3f",
+        "format": "torchscript",
+        "torch_version": "2.15.0",
+        "weights": "weights.pt",
+        "weights_sha256": "5cf84adb79fa66123037295ee376e3f21afa62686da26b8a191daf12463eb489",
+        "architecture": "Sequential(\n  (0): Conv1d(4, 16, kernel_size=(7,), stride=(1,), padding=(3,))\n  (1): ReLU()\n  (2): Conv1d(16, 32, kernel_size=(5,), stride=(1,), padding=(2,))\n  (3): ReLU()\n  (4): Flatten(start_dim=1, end_dim=-1)\n  (5): Linear(in_features=2560, out_features=64, bias=True)\n  (6): ReLU()\n  (7): Dropout(p=0.2, inplace=False)\n  (8): Linear(in_features=64, out_features=3, bias=True)\n)",
+        "input": {
+          "layout": "NCL",
+          "dtype": "float32",
+          "channels": [
+            "A",
+            "C",
+            "G",
+            "T"
+          ],
+          "sequence_length": 80,
+          "window": 40,
+          "alphabet": "ACGT",
+          "orientation": "transcript",
+          "ambiguous_bases": "reject",
+          "padding": "none"
+        },
+        "output": {
+          "type": "logits",
+          "label_order": [
+            "none",
+            "donor",
+            "acceptor"
+          ],
+          "score_transform": "softmax",
+          "calibrated": false
+        },
+        "coordinates": "1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base",
+        "dataset": {
+          "path": "data/c_elegans/features.csv",
+          "sha256": "da06adf40c33b33989fd4418afd8e2ea0baa8416dae660e65dd513bc1ed41f15",
+          "class_counts": {
+            "none": 223643,
+            "donor": 111917,
+            "acceptor": 111726
+          }
+        },
+        "training": {
+          "seed": 42,
+          "max_epochs": 20,
+          "patience": 4,
+          "batch_size": 64,
+          "learning_rate": 0.001,
+          "torch_cpu_threads": 1,
+          "best_validation_macro_f1": 0.9649397999576218,
+          "train_chromosomes": [
+            "NC_003279.8",
+            "NC_003280.10",
+            "NC_003281.10",
+            "NC_003282.8"
+          ],
+          "validation_chromosomes": [
+            "NC_003284.9"
+          ],
+          "test_chromosomes": [
+            "NC_003283.11"
+          ],
+          "rows": {
+            "train": 272639,
+            "validation": 78187,
+            "test": 96328
+          }
+        },
+        "test_metrics": {
+          "model": "c_elegans/cnn_poc_v001",
+          "accuracy": 0.9566169753342746,
+          "macro_f1": 0.9570564094941755
+        },
+        "limitations": [
+          "Within-genome evaluation only; not a cross-species model.",
+          "Sampled negatives do not reflect genome-wide splice-site prevalence.",
+          "Sliding-window website predictions require separate scanning validation."
+        ]
+      }
+    },
+    {
+      "bundle": "results/architecture_comparison_v001/models/c_elegans/WBcel235/finalist_cnn_w40_s73",
+      "sampling_policy": "historical negatives; original sampling seed/provenance incomplete; comparison reuses matched anchors, does not resample",
+      "preparation": null,
+      "metadata_sha256": "aeac195edce12db61f8f1e15094b6eace0e84abbeba2848a0b193d554ebd317f",
+      "model_sha256": "aec80cc5eb2956e959b3dbeb12c91f7f8859ba81d2824cfdca8ad949f3eab0a3",
+      "weights_sha256": "8cb8b29b3dd919e0e506993067cd230ad3bb0dde20dd7a71d0fbb8c23bb0b52f",
+      "history_sha256": "82d74f7a927033806d3bcbdf44622d830d997ee823dd80d159787ee468e6d70b",
+      "history": "epoch,train_loss,validation_macro_f1,seconds\n1,0.1517581893220595,0.962963541151089,15.081924624973908\n2,0.10960057551019414,0.9652807048034916,14.998210750054568\n3,0.10081234161311127,0.9640078826815213,14.728101916145533\n4,0.0954434957384916,0.9664660580987975,15.158358125016093\n5,0.09075007058341485,0.9663945284530581,15.122462749946862\n6,0.08656317080647034,0.9636691972300016,15.032478916924447\n7,0.08286986106496347,0.964995765935088,14.343871125020087\n",
+      "metadata": {
+        "schema_version": 1,
+        "genome_id": "c_elegans",
+        "species_name": "Caenorhabditis elegans",
+        "assembly_id": "WBcel235",
+        "model_version": "finalist_cnn_w40_s73",
+        "created_utc": "2026-12-16T01:49:12.611860+00:00",
+        "artifact": "model.ts",
+        "artifact_sha256": "aec80cc5eb2956e959b3dbeb12c91f7f8859ba81d2824cfdca8ad949f3eab0a3",
+        "format": "torchscript",
+        "torch_version": "2.15.0",
+        "weights": "weights.pt",
+        "weights_sha256": "8cb8b29b3dd919e0e506993067cd230ad3bb0dde20dd7a71d0fbb8c23bb0b52f",
+        "architecture": "Sequential(\n  (0): Conv1d(4, 16, kernel_size=(7,), stride=(1,), padding=(3,))\n  (1): ReLU()\n  (2): Conv1d(16, 32, kernel_size=(5,), stride=(1,), padding=(2,))\n  (3): ReLU()\n  (4): Flatten(start_dim=1, end_dim=-1)\n  (5): Linear(in_features=2560, out_features=64, bias=True)\n  (6): ReLU()\n  (7): Dropout(p=0.2, inplace=False)\n  (8): Linear(in_features=64, out_features=3, bias=True)\n)",
+        "model_construction": {
+          "name": "cnn",
+          "preset_version": 1,
+          "sequence_length": 80,
+          "settings": {
+            "channels": [
+              16,
+              32
+            ],
+            "kernels": [
+              7,
+              5
+            ],
+            "hidden": 64,
+            "readout": "flatten",
+            "dropout": 0.2,
+            "classes": 3
+          }
+        },
+        "parameter_count": 167155,
+        "input": {
+          "layout": "NCL",
+          "dtype": "float32",
+          "channels": [
+            "A",
+            "C",
+            "G",
+            "T"
+          ],
+          "sequence_length": 80,
+          "window": 40,
+          "alphabet": "ACGT",
+          "orientation": "transcript",
+          "ambiguous_bases": "reject",
+          "padding": "none"
+        },
+        "output": {
+          "type": "logits",
+          "label_order": [
+            "none",
+            "donor",
+            "acceptor"
+          ],
+          "score_transform": "softmax",
+          "calibrated": false
+        },
+        "coordinates": "1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base",
+        "dataset": {
+          "path": "results/architecture_comparison_v001/windows_w40.csv",
+          "sha256": "0e4ffdc151927e70685986fd3a918418b0140e8c2976dcb174f79e1bc879b36f",
+          "class_counts": {
+            "none": 223491,
+            "donor": 111752,
+            "acceptor": 111560
+          }
+        },
+        "training": {
+          "seed": 73,
+          "max_epochs": 12,
+          "patience": 3,
+          "batch_size": 128,
+          "learning_rate": 0.001,
+          "torch_cpu_threads": 1,
+          "best_validation_macro_f1": 0.9664660580987975,
+          "train_chromosomes": [
+            "NC_003279.8",
+            "NC_003280.10",
+            "NC_003281.10",
+            "NC_003282.8"
+          ],
+          "validation_chromosomes": [
+            "NC_003284.9"
+          ],
+          "test_chromosomes": [
+            "NC_003283.11"
+          ],
+          "rows": {
+            "train": 272344,
+            "validation": 78133,
+            "test": 96326
+          }
+        },
+        "test_metrics": {
+          "model": "finalist_cnn_w40_s73",
+          "accuracy": 0.9574569690426261,
+          "macro_f1_present": 0.9578499914851593,
+          "macro_f1_all": 0.9578499914851593,
+          "per_class": [
+            {
+              "class": "none",
+              "precision": 0.9464232520532788,
+              "recall": 0.965885648520119,
+              "f1": 0.9560554116648218,
+              "support": 46051,
+              "average_precision": 0.987457026324017
+            },
+            {
+              "class": "donor",
+              "precision": 0.9695939023890505,
+              "recall": 0.9402718168812589,
+              "f1": 0.954707769281982,
+              "support": 25164,
+              "average_precision": 0.989118262534017
+            },
+            {
+              "class": "acceptor",
+              "precision": 0.9663791374122367,
+              "recall": 0.9592210585002588,
+              "f1": 0.9627867935086738,
+              "support": 25111,
+              "average_precision": 0.9906925866170466
+            }
+          ],
+          "test_status": "previously used development holdout, not independent"
+        },
+        "limitations": [
+          "Within-genome evaluation only; not a cross-species model.",
+          "Sampled negatives do not reflect genome-wide splice-site prevalence.",
+          "Sliding-window website predictions require separate scanning validation."
+        ]
+      }
+    },
+    {
+      "bundle": "results/architecture_comparison_v001/models/c_elegans/WBcel235/finalist_residual_w160_s42",
+      "sampling_policy": "historical negatives; original sampling seed/provenance incomplete; comparison reuses matched anchors, does not resample",
+      "preparation": null,
+      "metadata_sha256": "a051e2b386c107958b8fb9f6b411cf085c8110c5d05de9b6c4af473bbbf116b1",
+      "model_sha256": "eef8d21b87b24313a8ff88d4b9c49a4b5cc6ec036f730db47e6b021a9a3fbd7e",
+      "weights_sha256": "2d4dd8234f01862fad8f301a84f2e006a3f659b3f4e88fd07690d59e4765186c",
+      "history_sha256": "827927efb9d2f95273581b537b1f3787d875bbd2f72df665567b8d2dea616f03",
+      "history": "epoch,train_loss,validation_macro_f1,seconds\n1,0.13397850443662707,0.967493163971251,53.91583937499672\n2,0.085801715722912,0.9735569593971745,55.439306791871786\n3,0.07005169822057787,0.9809319443814933,51.02423429186456\n4,0.061433606511569275,0.9813973568830606,52.14374920912087\n5,0.05607765152719072,0.9823500785669559,51.021492291009054\n6,0.05226640595548358,0.9833359234608853,49.66970029193908\n7,0.04951822272261224,0.9833064066054146,48.13064550003037\n8,0.04650489898881155,0.9838838123212496,47.093164291931316\n9,0.045133456673583754,0.9857911918060321,53.183782083913684\n10,0.04295485836395711,0.9835312592991988,52.31010354217142\n11,0.04063384393248957,0.9838564442763417,51.31096350005828\n12,0.03869070670284114,0.9827941228493703,49.91509620798752\n",
+      "metadata": {
+        "schema_version": 1,
+        "genome_id": "c_elegans",
+        "species_name": "Caenorhabditis elegans",
+        "assembly_id": "WBcel235",
+        "model_version": "finalist_residual_w160_s42",
+        "created_utc": "2026-12-16T01:49:09.628157+00:00",
+        "artifact": "model.ts",
+        "artifact_sha256": "eef8d21b87b24313a8ff88d4b9c49a4b5cc6ec036f730db47e6b021a9a3fbd7e",
+        "format": "torchscript",
+        "torch_version": "2.15.0",
+        "weights": "weights.pt",
+        "weights_sha256": "2d4dd8234f01862fad8f301a84f2e006a3f659b3f4e88fd07690d59e4765186c",
+        "architecture": "ResidualCNN(\n  (features): Sequential(\n    (0): Conv1d(4, 32, kernel_size=(7,), stride=(1,), padding=(3,))\n    (1): ReLU()\n    (2): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n      )\n    )\n    (3): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n      )\n    )\n    (4): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n      )\n    )\n    (5): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n      )\n    )\n    (6): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n      )\n    )\n    (7): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n      )\n    )\n  )\n  (head): Sequential(\n    (0): Linear(in_features=64, out_features=64, bias=True)\n    (1): ReLU()\n    (2): Dropout(p=0.2, inplace=False)\n    (3): Linear(in_features=64, out_features=3, bias=True)\n  )\n)",
+        "model_construction": {
+          "name": "residual",
+          "preset_version": 1,
+          "sequence_length": 320,
+          "settings": {
+            "channels": 32,
+            "stem_kernel": 7,
+            "block_kernel": 3,
+            "dilations": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ],
+            "convolutions_per_block": 2,
+            "hidden": 64,
+            "readout": "anchor_and_mean",
+            "dropout": 0.2,
+            "classes": 3
+          }
+        },
+        "parameter_count": 42531,
+        "input": {
+          "layout": "NCL",
+          "dtype": "float32",
+          "channels": [
+            "A",
+            "C",
+            "G",
+            "T"
+          ],
+          "sequence_length": 320,
+          "window": 160,
+          "alphabet": "ACGT",
+          "orientation": "transcript",
+          "ambiguous_bases": "reject",
+          "padding": "none"
+        },
+        "output": {
+          "type": "logits",
+          "label_order": [
+            "none",
+            "donor",
+            "acceptor"
+          ],
+          "score_transform": "softmax",
+          "calibrated": false
+        },
+        "coordinates": "1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base",
+        "dataset": {
+          "path": "results/architecture_comparison_v001/windows_w160.csv",
+          "sha256": "56fe543d02dffe4b9d3df97ede0df94c0dad3777ebc716f657f159bbe6aa02f3",
+          "class_counts": {
+            "none": 223491,
+            "donor": 111752,
+            "acceptor": 111560
+          }
+        },
+        "training": {
+          "seed": 42,
+          "max_epochs": 12,
+          "patience": 3,
+          "batch_size": 128,
+          "learning_rate": 0.001,
+          "torch_cpu_threads": 1,
+          "best_validation_macro_f1": 0.9857911918060321,
+          "train_chromosomes": [
+            "NC_003279.8",
+            "NC_003280.10",
+            "NC_003281.10",
+            "NC_003282.8"
+          ],
+          "validation_chromosomes": [
+            "NC_003284.9"
+          ],
+          "test_chromosomes": [
+            "NC_003283.11"
+          ],
+          "rows": {
+            "train": 272344,
+            "validation": 78133,
+            "test": 96326
+          }
+        },
+        "test_metrics": {
+          "model": "finalist_residual_w160_s42",
+          "accuracy": 0.9774515707078048,
+          "macro_f1_present": 0.9776821433046542,
+          "macro_f1_all": 0.9776821433046542,
+          "per_class": [
+            {
+              "class": "none",
+              "precision": 0.9676841746248295,
+              "recall": 0.9857766389437798,
+              "f1": 0.9766466228499511,
+              "support": 46051,
+              "average_precision": 0.9952986323555714
+            },
+            {
+              "class": "donor",
+              "precision": 0.9880076425870971,
+              "recall": 0.9658241932920044,
+              "f1": 0.9767899845266563,
+              "support": 25164,
+              "average_precision": 0.9962220656483483
+            },
+            {
+              "class": "acceptor",
+              "precision": 0.985452347370542,
+              "recall": 0.97383616741667,
+              "f1": 0.9796098225373553,
+              "support": 25111,
+              "average_precision": 0.9965187960677053
+            }
+          ],
+          "test_status": "previously used development holdout, not independent"
+        },
+        "limitations": [
+          "Within-genome evaluation only; not a cross-species model.",
+          "Sampled negatives do not reflect genome-wide splice-site prevalence.",
+          "Sliding-window website predictions require separate scanning validation."
+        ]
+      }
+    },
+    {
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/cnn_w40_s42",
+      "sampling_policy": "legacy: 50% background/25% GT/25% AG; excludes within radius of truth",
+      "preparation": {
+        "species_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_pilot_v001_w40/c_briggsae/CGC2/windows.csv",
+        "sha256": "f021ff29b51978b0551ee8c8f566702d0c18b7f0de0b9ec87e62803c551bd2ce",
+        "preparation": {
+          "status": "prepared",
+          "created_utc": "2026-12-16T23:41:11.133179+00:00",
+          "species": {
+            "fasta_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "annotation_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "species_id": "c_briggsae",
+            "assembly_id": "CGC2",
+            "species_name": "Caenorhabditis briggsae",
+            "exclude_chroms": [],
+            "transcript_feature": "mRNA"
+          },
+          "table_sha256": "e4be854c0570ed31cc56f1650f6659f6bf21fdb0542e191363c0c4049938f478",
+          "inputs": {
+            "fasta": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+              "sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0"
+            },
+            "annotation": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+              "sha256": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890"
+            }
+          },
+          "settings": {
+            "window": 40,
+            "seed": 42,
+            "hard_negative_fraction": 0.5,
+            "transcript_feature": "mRNA"
+          },
+          "mitochondrial_exclusions": {
+            "method": "explicit_only",
+            "record_ids": []
+          },
+          "command": [
+            "build_dataset.py",
+            "--genome",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "--annotation",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "--output",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_pilot_v001_w40/c_briggsae/CGC2/windows.csv",
+            "--window",
+            "40",
+            "--seed",
+            "42",
+            "--hard-negative-fraction",
+            "0.5",
+            "--transcript-feature",
+            "mRNA",
+            "--species-id",
+            "c_briggsae",
+            "--assembly-id",
+            "CGC2"
+          ],
+          "dataset_sha256": "f021ff29b51978b0551ee8c8f566702d0c18b7f0de0b9ec87e62803c551bd2ce"
+        }
+      },
+      "metadata_sha256": "82d022fe31adf53c9f5465477904ea995d1afaae092bc96e12ed9a44ba49a63a",
+      "model_sha256": "59ae167370c05cb3062f26d375ec01eb2d366f2ed15a3c70319ac861178d505d",
+      "weights_sha256": "d8881e41842e52467535c2b9b7f320072f6892ec626d03218d77be7a80eee3c3",
+      "history_sha256": "be5280d4e4ddbdd8efc0969b1afcc9b1f47f93a2d140cb858366d5a780176211",
+      "history": "epoch,train_loss,validation_macro_f1,seconds\n1,0.16454589722858007,0.957181655518558,5.9829764169990085\n2,0.1138371251574387,0.9603652656081675,5.312839375001204\n3,0.10532049791457262,0.96147290085973,5.3279126250017725\n4,0.09916867458518298,0.9620733529462778,5.3262638749984035\n5,0.09356865423797535,0.960737568598001,5.354561249998369\n6,0.08946384124051951,0.9616624128636815,5.360601832999237\n7,0.0846825798979646,0.9597819530163806,5.332756874999177\n8,0.08085726139235093,0.9595894294583219,5.351191375000781\n",
+      "metadata": {
+        "schema_version": 1,
+        "genome_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "model_version": "cnn_w40_s42",
+        "created_utc": "2026-12-16T23:42:53.855344+00:00",
+        "artifact": "model.ts",
+        "artifact_sha256": "59ae167370c05cb3062f26d375ec01eb2d366f2ed15a3c70319ac861178d505d",
+        "format": "torchscript",
+        "torch_version": "2.15.0",
+        "weights": "weights.pt",
+        "weights_sha256": "d8881e41842e52467535c2b9b7f320072f6892ec626d03218d77be7a80eee3c3",
+        "architecture": "Sequential(\n  (0): Conv1d(4, 16, kernel_size=(7,), stride=(1,), padding=(3,))\n  (1): ReLU()\n  (2): Conv1d(16, 32, kernel_size=(5,), stride=(1,), padding=(2,))\n  (3): ReLU()\n  (4): Flatten(start_dim=1, end_dim=-1)\n  (5): Linear(in_features=2560, out_features=64, bias=True)\n  (6): ReLU()\n  (7): Dropout(p=0.2, inplace=False)\n  (8): Linear(in_features=64, out_features=3, bias=True)\n)",
+        "model_construction": {
+          "name": "cnn",
+          "preset_version": 1,
+          "sequence_length": 80,
+          "settings": {
+            "channels": [
+              16,
+              32
+            ],
+            "kernels": [
+              7,
+              5
+            ],
+            "hidden": 64,
+            "readout": "flatten",
+            "dropout": 0.2,
+            "classes": 3
+          }
+        },
+        "parameter_count": 167155,
+        "input": {
+          "layout": "NCL",
+          "dtype": "float32",
+          "channels": [
+            "A",
+            "C",
+            "G",
+            "T"
+          ],
+          "sequence_length": 80,
+          "window": 40,
+          "alphabet": "ACGT",
+          "orientation": "transcript",
+          "ambiguous_bases": "reject",
+          "padding": "none"
+        },
+        "output": {
+          "type": "logits",
+          "label_order": [
+            "none",
+            "donor",
+            "acceptor"
+          ],
+          "score_transform": "softmax",
+          "calibrated": false
+        },
+        "coordinates": "1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base",
+        "dataset": {
+          "path": "data/prepared/scanner_pilot_v001_w40/c_briggsae/CGC2/windows.csv",
+          "sha256": "f021ff29b51978b0551ee8c8f566702d0c18b7f0de0b9ec87e62803c551bd2ce",
+          "class_counts": {
+            "none": 198904,
+            "acceptor": 99666,
+            "donor": 99238
+          }
+        },
+        "training": {
+          "seed": 42,
+          "max_epochs": 20,
+          "patience": 4,
+          "batch_size": 128,
+          "learning_rate": 0.001,
+          "torch_cpu_threads": 1,
+          "best_validation_macro_f1": 0.9620733529462778,
+          "train_chromosomes": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "validation_chromosomes": [
+            "X"
+          ],
+          "test_chromosomes": [
+            "V"
+          ],
+          "rows": {
+            "train": 237752,
+            "validation": 83323,
+            "test": 76205
+          }
+        },
+        "test_metrics": {
+          "test_evaluated": false
+        },
+        "limitations": [
+          "Within-genome evaluation only; not a cross-species model.",
+          "Sampled negatives do not reflect genome-wide splice-site prevalence.",
+          "Sliding-window website predictions require separate scanning validation."
+        ]
+      }
+    },
+    {
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s101",
+      "sampling_policy": "legacy: 50% background/25% GT/25% AG; excludes within radius of truth",
+      "preparation": {
+        "species_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+        "sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+        "preparation": {
+          "status": "prepared",
+          "created_utc": "2026-12-16T23:43:13.745755+00:00",
+          "species": {
+            "fasta_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "annotation_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "exclude_chroms": [],
+            "species_name": "Caenorhabditis briggsae",
+            "species_id": "c_briggsae",
+            "assembly_id": "CGC2",
+            "transcript_feature": "mRNA"
+          },
+          "table_sha256": "e4be854c0570ed31cc56f1650f6659f6bf21fdb0542e191363c0c4049938f478",
+          "inputs": {
+            "fasta": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+              "sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0"
+            },
+            "annotation": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+              "sha256": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890"
+            }
+          },
+          "settings": {
+            "window": 160,
+            "seed": 42,
+            "hard_negative_fraction": 0.5,
+            "transcript_feature": "mRNA"
+          },
+          "mitochondrial_exclusions": {
+            "method": "explicit_only",
+            "record_ids": []
+          },
+          "command": [
+            "build_dataset.py",
+            "--genome",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "--annotation",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "--output",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+            "--window",
+            "160",
+            "--seed",
+            "42",
+            "--hard-negative-fraction",
+            "0.5",
+            "--transcript-feature",
+            "mRNA",
+            "--species-id",
+            "c_briggsae",
+            "--assembly-id",
+            "CGC2"
+          ],
+          "dataset_sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af"
+        }
+      },
+      "metadata_sha256": "c8df663272e5f10b1b73eaf9bb5ce7f38511d48a0108d39e7970307d2771f8f6",
+      "model_sha256": "e33832f5c265f520f95dcbdbf1d97c2e7366d7f425f379bb97f1b6f52ef6d5a0",
+      "weights_sha256": "b2274b09540933e903bee1739a9e41d9763c57f0b89d6935dbda1bf138a91062",
+      "history_sha256": "bc14c918121c4251199b861755057b756c93d4d8a3b8c999788173539f4ac81f",
+      "history": "epoch,train_loss,validation_macro_f1,seconds\n1,0.13864650998932515,0.9650304548021241,48.027017458000046\n2,0.08247453748342921,0.97249410578929,47.67056425000192\n3,0.0643517432151104,0.9748462124607141,47.28510979200291\n4,0.05674573172292125,0.9772183387737946,47.3891204169995\n5,0.05213909538302335,0.9751867865027499,47.37872262500241\n6,0.04817749053240201,0.9797343606396316,47.782585416000074\n7,0.045246581719740706,0.9795355542688434,47.81379391699738\n8,0.04255591402612025,0.9783902026459136,47.97035666699958\n9,0.03984000941670512,0.9794442554292138,47.96450166600334\n10,0.0381856319003586,0.9798537128848692,48.36002145800012\n11,0.035542269295111034,0.9799444126966338,48.332844167001895\n12,0.03445316186339841,0.980463186335573,48.36168920900309\n13,0.032188181088339984,0.9789758107722744,48.51746133300185\n14,0.031071400445616983,0.9790280666602232,48.342216459001065\n15,0.029844529403418966,0.9777375374797802,48.42850541699954\n16,0.028313705363756384,0.9786890413714437,48.38200212499942\n",
+      "metadata": {
+        "schema_version": 1,
+        "genome_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "model_version": "residual_w160_s101",
+        "created_utc": "2026-12-17T00:15:13.136205+00:00",
+        "artifact": "model.ts",
+        "artifact_sha256": "e33832f5c265f520f95dcbdbf1d97c2e7366d7f425f379bb97f1b6f52ef6d5a0",
+        "format": "torchscript",
+        "torch_version": "2.15.0",
+        "weights": "weights.pt",
+        "weights_sha256": "b2274b09540933e903bee1739a9e41d9763c57f0b89d6935dbda1bf138a91062",
+        "architecture": "ResidualCNN(\n  (features): Sequential(\n    (0): Conv1d(4, 32, kernel_size=(7,), stride=(1,), padding=(3,))\n    (1): ReLU()\n    (2): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n      )\n    )\n    (3): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n      )\n    )\n    (4): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n      )\n    )\n    (5): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n      )\n    )\n    (6): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n      )\n    )\n    (7): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n      )\n    )\n  )\n  (head): Sequential(\n    (0): Linear(in_features=64, out_features=64, bias=True)\n    (1): ReLU()\n    (2): Dropout(p=0.2, inplace=False)\n    (3): Linear(in_features=64, out_features=3, bias=True)\n  )\n)",
+        "model_construction": {
+          "name": "residual",
+          "preset_version": 1,
+          "sequence_length": 320,
+          "settings": {
+            "channels": 32,
+            "stem_kernel": 7,
+            "block_kernel": 3,
+            "dilations": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ],
+            "convolutions_per_block": 2,
+            "hidden": 64,
+            "readout": "anchor_and_mean",
+            "dropout": 0.2,
+            "classes": 3
+          }
+        },
+        "parameter_count": 42531,
+        "input": {
+          "layout": "NCL",
+          "dtype": "float32",
+          "channels": [
+            "A",
+            "C",
+            "G",
+            "T"
+          ],
+          "sequence_length": 320,
+          "window": 160,
+          "alphabet": "ACGT",
+          "orientation": "transcript",
+          "ambiguous_bases": "reject",
+          "padding": "none"
+        },
+        "output": {
+          "type": "logits",
+          "label_order": [
+            "none",
+            "donor",
+            "acceptor"
+          ],
+          "score_transform": "softmax",
+          "calibrated": false
+        },
+        "coordinates": "1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base",
+        "dataset": {
+          "path": "data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+          "sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+          "class_counts": {
+            "none": 198904,
+            "acceptor": 99666,
+            "donor": 99238
+          }
+        },
+        "training": {
+          "seed": 101,
+          "max_epochs": 20,
+          "patience": 4,
+          "batch_size": 128,
+          "learning_rate": 0.001,
+          "torch_cpu_threads": 1,
+          "best_validation_macro_f1": 0.980463186335573,
+          "train_chromosomes": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "validation_chromosomes": [
+            "X"
+          ],
+          "test_chromosomes": [
+            "V"
+          ],
+          "rows": {
+            "train": 236234,
+            "validation": 85302,
+            "test": 76051
+          }
+        },
+        "test_metrics": {
+          "test_evaluated": false
+        },
+        "limitations": [
+          "Within-genome evaluation only; not a cross-species model.",
+          "Sampled negatives do not reflect genome-wide splice-site prevalence.",
+          "Sliding-window website predictions require separate scanning validation."
+        ]
+      }
+    },
+    {
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+      "sampling_policy": "legacy: 50% background/25% GT/25% AG; excludes within radius of truth",
+      "preparation": {
+        "species_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+        "sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+        "preparation": {
+          "status": "prepared",
+          "created_utc": "2026-12-16T23:43:13.745755+00:00",
+          "species": {
+            "fasta_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "annotation_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "exclude_chroms": [],
+            "species_name": "Caenorhabditis briggsae",
+            "species_id": "c_briggsae",
+            "assembly_id": "CGC2",
+            "transcript_feature": "mRNA"
+          },
+          "table_sha256": "e4be854c0570ed31cc56f1650f6659f6bf21fdb0542e191363c0c4049938f478",
+          "inputs": {
+            "fasta": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+              "sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0"
+            },
+            "annotation": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+              "sha256": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890"
+            }
+          },
+          "settings": {
+            "window": 160,
+            "seed": 42,
+            "hard_negative_fraction": 0.5,
+            "transcript_feature": "mRNA"
+          },
+          "mitochondrial_exclusions": {
+            "method": "explicit_only",
+            "record_ids": []
+          },
+          "command": [
+            "build_dataset.py",
+            "--genome",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "--annotation",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "--output",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+            "--window",
+            "160",
+            "--seed",
+            "42",
+            "--hard-negative-fraction",
+            "0.5",
+            "--transcript-feature",
+            "mRNA",
+            "--species-id",
+            "c_briggsae",
+            "--assembly-id",
+            "CGC2"
+          ],
+          "dataset_sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af"
+        }
+      },
+      "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+      "model_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+      "weights_sha256": "259f40326ed8e18377d637be7d960e0c29cf7605183dc5316a19e77308b735d0",
+      "history_sha256": "7fe46c30c84bdc159d14d8c1a5927c422ba7eb13ad2bc305e54dcfe308af9aeb",
+      "history": "epoch,train_loss,validation_macro_f1,seconds\n1,0.14063482250264284,0.964776328248521,48.27734004100057\n2,0.08536461000650986,0.9724817954475963,48.783921124999324\n3,0.06638350870992303,0.9770940184997606,47.64645829100118\n4,0.05880820945930803,0.9771686597799606,47.861208250000345\n5,0.052028357727295874,0.9794854312312977,47.8968115409989\n6,0.048475679960170125,0.9782207218271743,48.30310054200163\n7,0.045076873739915535,0.981179671633793,47.998442874999455\n8,0.04282088988448009,0.9754417270453196,49.96414816700053\n9,0.039738736845547185,0.9808626330764492,47.70401862500148\n10,0.03758635648382166,0.9800209006462385,47.73740366600032\n11,0.035817574578230905,0.9798657762370139,47.598337707997416\n",
+      "metadata": {
+        "schema_version": 1,
+        "genome_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "model_version": "residual_w160_s42",
+        "created_utc": "2026-12-16T23:53:39.512323+00:00",
+        "artifact": "model.ts",
+        "artifact_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+        "format": "torchscript",
+        "torch_version": "2.15.0",
+        "weights": "weights.pt",
+        "weights_sha256": "259f40326ed8e18377d637be7d960e0c29cf7605183dc5316a19e77308b735d0",
+        "architecture": "ResidualCNN(\n  (features): Sequential(\n    (0): Conv1d(4, 32, kernel_size=(7,), stride=(1,), padding=(3,))\n    (1): ReLU()\n    (2): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n      )\n    )\n    (3): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n      )\n    )\n    (4): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n      )\n    )\n    (5): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n      )\n    )\n    (6): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n      )\n    )\n    (7): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n      )\n    )\n  )\n  (head): Sequential(\n    (0): Linear(in_features=64, out_features=64, bias=True)\n    (1): ReLU()\n    (2): Dropout(p=0.2, inplace=False)\n    (3): Linear(in_features=64, out_features=3, bias=True)\n  )\n)",
+        "model_construction": {
+          "name": "residual",
+          "preset_version": 1,
+          "sequence_length": 320,
+          "settings": {
+            "channels": 32,
+            "stem_kernel": 7,
+            "block_kernel": 3,
+            "dilations": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ],
+            "convolutions_per_block": 2,
+            "hidden": 64,
+            "readout": "anchor_and_mean",
+            "dropout": 0.2,
+            "classes": 3
+          }
+        },
+        "parameter_count": 42531,
+        "input": {
+          "layout": "NCL",
+          "dtype": "float32",
+          "channels": [
+            "A",
+            "C",
+            "G",
+            "T"
+          ],
+          "sequence_length": 320,
+          "window": 160,
+          "alphabet": "ACGT",
+          "orientation": "transcript",
+          "ambiguous_bases": "reject",
+          "padding": "none"
+        },
+        "output": {
+          "type": "logits",
+          "label_order": [
+            "none",
+            "donor",
+            "acceptor"
+          ],
+          "score_transform": "softmax",
+          "calibrated": false
+        },
+        "coordinates": "1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base",
+        "dataset": {
+          "path": "data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+          "sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+          "class_counts": {
+            "none": 198904,
+            "acceptor": 99666,
+            "donor": 99238
+          }
+        },
+        "training": {
+          "seed": 42,
+          "max_epochs": 20,
+          "patience": 4,
+          "batch_size": 128,
+          "learning_rate": 0.001,
+          "torch_cpu_threads": 1,
+          "best_validation_macro_f1": 0.981179671633793,
+          "train_chromosomes": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "validation_chromosomes": [
+            "X"
+          ],
+          "test_chromosomes": [
+            "V"
+          ],
+          "rows": {
+            "train": 236234,
+            "validation": 85302,
+            "test": 76051
+          }
+        },
+        "test_metrics": {
+          "test_evaluated": false
+        },
+        "limitations": [
+          "Within-genome evaluation only; not a cross-species model.",
+          "Sampled negatives do not reflect genome-wide splice-site prevalence.",
+          "Sliding-window website predictions require separate scanning validation."
+        ]
+      }
+    },
+    {
+      "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73",
+      "sampling_policy": "legacy: 50% background/25% GT/25% AG; excludes within radius of truth",
+      "preparation": {
+        "species_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+        "sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+        "preparation": {
+          "status": "prepared",
+          "created_utc": "2026-12-16T23:43:13.745755+00:00",
+          "species": {
+            "fasta_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "annotation_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "exclude_chroms": [],
+            "species_name": "Caenorhabditis briggsae",
+            "species_id": "c_briggsae",
+            "assembly_id": "CGC2",
+            "transcript_feature": "mRNA"
+          },
+          "table_sha256": "e4be854c0570ed31cc56f1650f6659f6bf21fdb0542e191363c0c4049938f478",
+          "inputs": {
+            "fasta": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+              "sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0"
+            },
+            "annotation": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+              "sha256": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890"
+            }
+          },
+          "settings": {
+            "window": 160,
+            "seed": 42,
+            "hard_negative_fraction": 0.5,
+            "transcript_feature": "mRNA"
+          },
+          "mitochondrial_exclusions": {
+            "method": "explicit_only",
+            "record_ids": []
+          },
+          "command": [
+            "build_dataset.py",
+            "--genome",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "--annotation",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "--output",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+            "--window",
+            "160",
+            "--seed",
+            "42",
+            "--hard-negative-fraction",
+            "0.5",
+            "--transcript-feature",
+            "mRNA",
+            "--species-id",
+            "c_briggsae",
+            "--assembly-id",
+            "CGC2"
+          ],
+          "dataset_sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af"
+        }
+      },
+      "metadata_sha256": "b42c74a157f5c6b9fab02f0ef510e4524f6387b2c44f93393b39546368d60105",
+      "model_sha256": "98ec8569747e413e24c9ec8bf5cb1a7c64af8fb6771cf2c0f1be31fb4fe23845",
+      "weights_sha256": "705c406c8e465262c3a8a35beca60fc001458a4ef6eb36c44d928cda0f218bf2",
+      "history_sha256": "065955e4678900ac18905933bd07044c53bed00262959dd24c88afdf22220831",
+      "history": "epoch,train_loss,validation_macro_f1,seconds\n1,0.1408083609565432,0.9666389291253052,47.755395500000304\n2,0.08612556974464312,0.9716250114421565,47.697763332998875\n3,0.06856259431215032,0.9722994178894471,47.526736749998236\n4,0.05786427166289121,0.9763130285897401,47.667152374997386\n5,0.05294704887675144,0.9801368615676536,47.60336641700269\n6,0.04955356126041346,0.9753302852847083,47.56550891699953\n7,0.046764482867536886,0.9801210079087351,47.46657475000029\n8,0.04409915079566219,0.9794616066134972,47.540998790998856\n9,0.04164402579581401,0.9765967239860128,47.43680287499956\n",
+      "metadata": {
+        "schema_version": 1,
+        "genome_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "model_version": "residual_w160_s73",
+        "created_utc": "2026-12-17T00:01:36.780841+00:00",
+        "artifact": "model.ts",
+        "artifact_sha256": "98ec8569747e413e24c9ec8bf5cb1a7c64af8fb6771cf2c0f1be31fb4fe23845",
+        "format": "torchscript",
+        "torch_version": "2.15.0",
+        "weights": "weights.pt",
+        "weights_sha256": "705c406c8e465262c3a8a35beca60fc001458a4ef6eb36c44d928cda0f218bf2",
+        "architecture": "ResidualCNN(\n  (features): Sequential(\n    (0): Conv1d(4, 32, kernel_size=(7,), stride=(1,), padding=(3,))\n    (1): ReLU()\n    (2): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n      )\n    )\n    (3): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n      )\n    )\n    (4): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n      )\n    )\n    (5): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n      )\n    )\n    (6): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n      )\n    )\n    (7): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n      )\n    )\n  )\n  (head): Sequential(\n    (0): Linear(in_features=64, out_features=64, bias=True)\n    (1): ReLU()\n    (2): Dropout(p=0.2, inplace=False)\n    (3): Linear(in_features=64, out_features=3, bias=True)\n  )\n)",
+        "model_construction": {
+          "name": "residual",
+          "preset_version": 1,
+          "sequence_length": 320,
+          "settings": {
+            "channels": 32,
+            "stem_kernel": 7,
+            "block_kernel": 3,
+            "dilations": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ],
+            "convolutions_per_block": 2,
+            "hidden": 64,
+            "readout": "anchor_and_mean",
+            "dropout": 0.2,
+            "classes": 3
+          }
+        },
+        "parameter_count": 42531,
+        "input": {
+          "layout": "NCL",
+          "dtype": "float32",
+          "channels": [
+            "A",
+            "C",
+            "G",
+            "T"
+          ],
+          "sequence_length": 320,
+          "window": 160,
+          "alphabet": "ACGT",
+          "orientation": "transcript",
+          "ambiguous_bases": "reject",
+          "padding": "none"
+        },
+        "output": {
+          "type": "logits",
+          "label_order": [
+            "none",
+            "donor",
+            "acceptor"
+          ],
+          "score_transform": "softmax",
+          "calibrated": false
+        },
+        "coordinates": "1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base",
+        "dataset": {
+          "path": "data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+          "sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+          "class_counts": {
+            "none": 198904,
+            "acceptor": 99666,
+            "donor": 99238
+          }
+        },
+        "training": {
+          "seed": 73,
+          "max_epochs": 20,
+          "patience": 4,
+          "batch_size": 128,
+          "learning_rate": 0.001,
+          "torch_cpu_threads": 1,
+          "best_validation_macro_f1": 0.9801368615676536,
+          "train_chromosomes": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "validation_chromosomes": [
+            "X"
+          ],
+          "test_chromosomes": [
+            "V"
+          ],
+          "rows": {
+            "train": 236234,
+            "validation": 85302,
+            "test": 76051
+          }
+        },
+        "test_metrics": {
+          "test_evaluated": false
+        },
+        "limitations": [
+          "Within-genome evaluation only; not a cross-species model.",
+          "Sampled negatives do not reflect genome-wide splice-site prevalence.",
+          "Sliding-window website predictions require separate scanning validation."
+        ]
+      }
+    },
+    {
+      "bundle": "results/scanner_sampling_v002/models/c_briggsae/CGC2/residual_w160_s42_near",
+      "sampling_policy": "near-boundary: 25% background/25% GT/25% AG/25% offsets 1..160",
+      "preparation": {
+        "species_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/windows.csv",
+        "sha256": "aad2682db5cab92de93ae32d13d1a49d1932bd6a2b2df4203f543118bbec2acd",
+        "preparation": {
+          "status": "prepared",
+          "created_utc": "2026-12-17T01:27:49.040992+00:00",
+          "species": {
+            "species_id": "c_briggsae",
+            "exclude_chroms": [],
+            "fasta_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "annotation_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "species_name": "Caenorhabditis briggsae",
+            "assembly_id": "CGC2",
+            "transcript_feature": "mRNA"
+          },
+          "table_sha256": "e4be854c0570ed31cc56f1650f6659f6bf21fdb0542e191363c0c4049938f478",
+          "inputs": {
+            "fasta": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+              "sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0"
+            },
+            "annotation": {
+              "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+              "sha256": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890"
+            }
+          },
+          "settings": {
+            "window": 160,
+            "seed": 42,
+            "hard_negative_fraction": 0.5,
+            "negative_policy": "near-boundary",
+            "near_boundary_distance": 160,
+            "transcript_feature": "mRNA"
+          },
+          "mitochondrial_exclusions": {
+            "method": "explicit_only",
+            "record_ids": []
+          },
+          "command": [
+            "build_dataset.py",
+            "--genome",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+            "--annotation",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+            "--output",
+            "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/windows.csv",
+            "--window",
+            "160",
+            "--seed",
+            "42",
+            "--hard-negative-fraction",
+            "0.5",
+            "--negative-policy",
+            "near-boundary",
+            "--near-boundary-distance",
+            "160",
+            "--transcript-feature",
+            "mRNA",
+            "--species-id",
+            "c_briggsae",
+            "--assembly-id",
+            "CGC2"
+          ],
+          "dataset_sha256": "aad2682db5cab92de93ae32d13d1a49d1932bd6a2b2df4203f543118bbec2acd"
+        }
+      },
+      "metadata_sha256": "8087711812981b7293546dab5039b9b9ef51284882a660e8504cc0d507af5cc5",
+      "model_sha256": "47e1b6c086b99fe57f4f541fb591658f74c0047e8af1199c8a1891c88fa46dbb",
+      "weights_sha256": "d27ddc88768db6021ab43a1a689fdaf2bea381fefdb69a7524b15ab29f5bcd2e",
+      "history_sha256": "5ffff7e84447f12e44ce24b4b4e55865128d91d6fb9e5efb2fcdf093294c2019",
+      "history": "epoch,train_loss,validation_macro_f1,seconds\n1,0.1449571773622931,0.9653980660474354,48.23016354200081\n2,0.09203552274917248,0.967389411812905,48.07949120900594\n3,0.0767313270607948,0.9743381790681797,48.13421758399636\n4,0.06735531040533971,0.9745809172688144,48.09933479200117\n5,0.0625906282294478,0.9765001912033292,48.15729562500201\n6,0.057518721817748523,0.97573468885964,48.13968941699568\n7,0.05418968422480485,0.9783527682861176,48.05464445799589\n8,0.051231653677623064,0.9778645001512353,48.076252749997366\n9,0.04883634285370891,0.9766288579492398,48.120800042001065\n10,0.04663230113106629,0.9748893530857607,48.0849810419968\n11,0.04461048116642834,0.9773827101358411,48.23674758400011\n",
+      "metadata": {
+        "schema_version": 1,
+        "genome_id": "c_briggsae",
+        "species_name": "Caenorhabditis briggsae",
+        "assembly_id": "CGC2",
+        "model_version": "residual_w160_s42_near",
+        "created_utc": "2026-12-17T01:38:52.846889+00:00",
+        "artifact": "model.ts",
+        "artifact_sha256": "47e1b6c086b99fe57f4f541fb591658f74c0047e8af1199c8a1891c88fa46dbb",
+        "format": "torchscript",
+        "torch_version": "2.15.0",
+        "weights": "weights.pt",
+        "weights_sha256": "d27ddc88768db6021ab43a1a689fdaf2bea381fefdb69a7524b15ab29f5bcd2e",
+        "architecture": "ResidualCNN(\n  (features): Sequential(\n    (0): Conv1d(4, 32, kernel_size=(7,), stride=(1,), padding=(3,))\n    (1): ReLU()\n    (2): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(1,))\n      )\n    )\n    (3): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(2,), dilation=(2,))\n      )\n    )\n    (4): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(4,), dilation=(4,))\n      )\n    )\n    (5): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(8,), dilation=(8,))\n      )\n    )\n    (6): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(16,), dilation=(16,))\n      )\n    )\n    (7): ResidualBlock(\n      (layers): Sequential(\n        (0): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n        (1): ReLU()\n        (2): Conv1d(32, 32, kernel_size=(3,), stride=(1,), padding=(32,), dilation=(32,))\n      )\n    )\n  )\n  (head): Sequential(\n    (0): Linear(in_features=64, out_features=64, bias=True)\n    (1): ReLU()\n    (2): Dropout(p=0.2, inplace=False)\n    (3): Linear(in_features=64, out_features=3, bias=True)\n  )\n)",
+        "model_construction": {
+          "name": "residual",
+          "preset_version": 1,
+          "sequence_length": 320,
+          "settings": {
+            "channels": 32,
+            "stem_kernel": 7,
+            "block_kernel": 3,
+            "dilations": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ],
+            "convolutions_per_block": 2,
+            "hidden": 64,
+            "readout": "anchor_and_mean",
+            "dropout": 0.2,
+            "classes": 3
+          }
+        },
+        "parameter_count": 42531,
+        "input": {
+          "layout": "NCL",
+          "dtype": "float32",
+          "channels": [
+            "A",
+            "C",
+            "G",
+            "T"
+          ],
+          "sequence_length": 320,
+          "window": 160,
+          "alphabet": "ACGT",
+          "orientation": "transcript",
+          "ambiguous_bases": "reject",
+          "padding": "none"
+        },
+        "output": {
+          "type": "logits",
+          "label_order": [
+            "none",
+            "donor",
+            "acceptor"
+          ],
+          "score_transform": "softmax",
+          "calibrated": false
+        },
+        "coordinates": "1-based anchor in submitted sequence; donor first intronic base, acceptor last intronic base",
+        "dataset": {
+          "path": "data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/windows.csv",
+          "sha256": "aad2682db5cab92de93ae32d13d1a49d1932bd6a2b2df4203f543118bbec2acd",
+          "class_counts": {
+            "none": 198904,
+            "acceptor": 99666,
+            "donor": 99238
+          }
+        },
+        "training": {
+          "seed": 42,
+          "max_epochs": 20,
+          "patience": 4,
+          "batch_size": 128,
+          "learning_rate": 0.001,
+          "torch_cpu_threads": 1,
+          "best_validation_macro_f1": 0.9783527682861176,
+          "train_chromosomes": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "validation_chromosomes": [
+            "X"
+          ],
+          "test_chromosomes": [
+            "V"
+          ],
+          "rows": {
+            "train": 237761,
+            "validation": 83128,
+            "test": 76698
+          }
+        },
+        "test_metrics": {
+          "test_evaluated": false
+        },
+        "limitations": [
+          "Within-genome evaluation only; not a cross-species model.",
+          "Sampled negatives do not reflect genome-wide splice-site prevalence.",
+          "Sliding-window website predictions require separate scanning validation."
+        ]
+      }
+    }
+  ],
+  "inputs": {
+    "data/c_briggsae/genome.fna": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+    "data/c_briggsae/annotation.gff3": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890",
+    "results/scanner_pilot_v001/within/reference_w160/sites.csv": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a"
+  },
+  "code": {
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/scripts/benchmark_queries.py": "59b97480c604d052edb68d8137b3d96df91fb2c77c1ec7301a989c525ba22808",
+    "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+    "scripts/train_cnn.py": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6",
+    "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+    "experiments/query_benchmark_v001/plan.md": "21f4e22a149ea24bec35307127395efa49a48dda8a51392131b9ecb68d48af23"
+  },
+  "policies": {
+    "cnn_w40_s42": "ec90b2fcc433f6b626dff8733840be6edf169f50e965536e6a907791bc739481",
+    "residual_w160_s42": "6bcf8062a28150c580c46e6feea0dd39771caa811a3f93cd1746afd82188b0b0"
+  },
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "torch": "2.15.0",
+  "devices": [
+    "cpu",
+    "mps"
+  ]
+}

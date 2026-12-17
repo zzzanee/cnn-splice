@@ -405,6 +405,17 @@ finalists. **The test chromosome, NC_003283.11, was used in earlier development;
 it is not a fresh independent evaluation.** No settings were changed using its
 new test scores.
 
+### Exploratory pasted-query benchmark
+
+The [bounded query benchmark](experiments/query_benchmark_v002/report.md) compares
+existing C. briggsae 80-base CNN and 320-base residual bundles on identical cropped
+1/10/50/100 kb validation sequences, including end losses, complete warm requests,
+CLI overhead and continuous-sequence quality. Residual MPS requests took roughly
+0.08/1.1/5.6/11.4 seconds; the CPU residual matrix is explicitly partial after its
+45-minute limit. Hosting, latency, concurrency, organisms and maximum length remain
+undecided, so no automatic switching cutoff or deployment guarantee is proposed.
+No website or restrictions on large-genome CLI scanning were added.
+
 ### Historical proof-of-concept baseline
 
 An initial *Caenorhabditis elegans* WBcel235 run achieved **95.71% macro F1** and **95.66% accuracy** on 96,328 sampled windows from a held-out chromosome. These are results from one experiment, not a reproducibility guarantee or a genome-scanning accuracy estimate. The original annotation/build provenance is incomplete, and the result has not been independently reproduced.
@@ -444,6 +455,7 @@ scripts/
   prepare_scan_reference.py # Complete supported annotation sites (not filtered windows)
   evaluate_intervals.py     # Validation selection / frozen test scanning
   scan_cnn.py               # Experimental arbitrary-FASTA scanner
+  benchmark_queries.py      # Bounded local pasted-query timing and quality experiment
   run_scanner_pilot.py      # Sequential resource-bounded within-species pilot
   run_pooled_scanner_pilot.py # Audited pooled extension; current data blockers are reported
 tests/               # Synthetic dataset and training-workflow tests

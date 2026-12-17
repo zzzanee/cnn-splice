@@ -1,0 +1,271 @@
+[
+  {
+    "status": "failed",
+    "queries": [
+      {
+        "name": "dense_1000",
+        "chrom": "X",
+        "start": 250001,
+        "end": 251000,
+        "length": 1000,
+        "sha256": "e25345f97d8ca65591c506e4b9469b0929b11b8e4a4460864454c119a0fdc781",
+        "gc_fraction": 0.362,
+        "ambiguous": 0,
+        "sites": 3,
+        "sites_per_kb": 3.0,
+        "gene_midpoints": 0
+      },
+      {
+        "name": "dense_10000",
+        "chrom": "X",
+        "start": 252001,
+        "end": 262000,
+        "length": 10000,
+        "sha256": "3eb7f1fad41446aa8f3b7ceee9d4a9854cd89c7f97c6a4feadbf06b54f8610c9",
+        "gc_fraction": 0.3657,
+        "ambiguous": 0,
+        "sites": 45,
+        "sites_per_kb": 4.5,
+        "gene_midpoints": 3
+      },
+      {
+        "name": "dense_50000",
+        "chrom": "X",
+        "start": 263001,
+        "end": 313000,
+        "length": 50000,
+        "sha256": "57df3f32672a1c079a7434f0afeab6412571011b695e6101564db0fd15e9a620",
+        "gc_fraction": 0.36026,
+        "ambiguous": 0,
+        "sites": 137,
+        "sites_per_kb": 2.74,
+        "gene_midpoints": 8
+      },
+      {
+        "name": "dense_100000",
+        "chrom": "X",
+        "start": 314001,
+        "end": 414000,
+        "length": 100000,
+        "sha256": "aac3f75326f399901015f836a89a619179cebc2f91830a76505d199c1b2002b2",
+        "gc_fraction": 0.38058,
+        "ambiguous": 0,
+        "sites": 414,
+        "sites_per_kb": 4.14,
+        "gene_midpoints": 23
+      },
+      {
+        "name": "median_1000",
+        "chrom": "X",
+        "start": 14250001,
+        "end": 14251000,
+        "length": 1000,
+        "sha256": "f61f99ac4f5789f07e41de6d362eb05ce2abb8a90764c9c9cf39c2b2616abb38",
+        "gc_fraction": 0.316,
+        "ambiguous": 0,
+        "sites": 0,
+        "sites_per_kb": 0.0,
+        "gene_midpoints": 0
+      },
+      {
+        "name": "median_10000",
+        "chrom": "X",
+        "start": 14252001,
+        "end": 14262000,
+        "length": 10000,
+        "sha256": "411c70c97e00fc557ec9e4a39255295ef75cbfd6df8cccbf4a4ac2ed61485d0f",
+        "gc_fraction": 0.391,
+        "ambiguous": 0,
+        "sites": 25,
+        "sites_per_kb": 2.5,
+        "gene_midpoints": 3
+      },
+      {
+        "name": "median_50000",
+        "chrom": "X",
+        "start": 14263001,
+        "end": 14313000,
+        "length": 50000,
+        "sha256": "8636eb3eeec7e5422c473ff717b6b80ff51a1967b59b266d6fe903d3da75b907",
+        "gc_fraction": 0.39164,
+        "ambiguous": 0,
+        "sites": 109,
+        "sites_per_kb": 2.18,
+        "gene_midpoints": 9
+      },
+      {
+        "name": "median_100000",
+        "chrom": "X",
+        "start": 14314001,
+        "end": 14414000,
+        "length": 100000,
+        "sha256": "cc1e5856d447995b11569cd12c69f883ea7e4ff411430e7d99f2cc42e691f92c",
+        "gc_fraction": 0.37126,
+        "ambiguous": 0,
+        "sites": 226,
+        "sites_per_kb": 2.26,
+        "gene_midpoints": 14
+      }
+    ],
+    "inputs": {
+      "data/c_briggsae/genome.fna": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+      "data/c_briggsae/annotation.gff3": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890",
+      "results/scanner_pilot_v001/within/reference_w160/sites.csv": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a"
+    },
+    "code": {
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/scripts/benchmark_queries.py": "59b97480c604d052edb68d8137b3d96df91fb2c77c1ec7301a989c525ba22808",
+      "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+      "scripts/train_cnn.py": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6",
+      "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+      "experiments/query_benchmark_v001/plan.md": "21f4e22a149ea24bec35307127395efa49a48dda8a51392131b9ecb68d48af23"
+    },
+    "policies": {
+      "cnn_w40_s42": "ec90b2fcc433f6b626dff8733840be6edf169f50e965536e6a907791bc739481",
+      "residual_w160_s42": "6bcf8062a28150c580c46e6feea0dd39771caa811a3f93cd1746afd82188b0b0"
+    },
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "torch": "2.15.0",
+    "devices": [
+      "cpu",
+      "mps"
+    ],
+    "error": "TimeoutError('45 minute budget exhausted')",
+    "wall_seconds": 2700.358046416004
+  },
+  {
+    "status": "completed",
+    "queries": [
+      {
+        "name": "dense_1000",
+        "chrom": "X",
+        "start": 250001,
+        "end": 251000,
+        "length": 1000,
+        "sha256": "e25345f97d8ca65591c506e4b9469b0929b11b8e4a4460864454c119a0fdc781",
+        "gc_fraction": 0.362,
+        "ambiguous": 0,
+        "sites": 3,
+        "sites_per_kb": 3.0,
+        "gene_midpoints": 0
+      },
+      {
+        "name": "dense_10000",
+        "chrom": "X",
+        "start": 252001,
+        "end": 262000,
+        "length": 10000,
+        "sha256": "3eb7f1fad41446aa8f3b7ceee9d4a9854cd89c7f97c6a4feadbf06b54f8610c9",
+        "gc_fraction": 0.3657,
+        "ambiguous": 0,
+        "sites": 45,
+        "sites_per_kb": 4.5,
+        "gene_midpoints": 3
+      },
+      {
+        "name": "dense_50000",
+        "chrom": "X",
+        "start": 263001,
+        "end": 313000,
+        "length": 50000,
+        "sha256": "57df3f32672a1c079a7434f0afeab6412571011b695e6101564db0fd15e9a620",
+        "gc_fraction": 0.36026,
+        "ambiguous": 0,
+        "sites": 137,
+        "sites_per_kb": 2.74,
+        "gene_midpoints": 8
+      },
+      {
+        "name": "dense_100000",
+        "chrom": "X",
+        "start": 314001,
+        "end": 414000,
+        "length": 100000,
+        "sha256": "aac3f75326f399901015f836a89a619179cebc2f91830a76505d199c1b2002b2",
+        "gc_fraction": 0.38058,
+        "ambiguous": 0,
+        "sites": 414,
+        "sites_per_kb": 4.14,
+        "gene_midpoints": 23
+      },
+      {
+        "name": "median_1000",
+        "chrom": "X",
+        "start": 14250001,
+        "end": 14251000,
+        "length": 1000,
+        "sha256": "f61f99ac4f5789f07e41de6d362eb05ce2abb8a90764c9c9cf39c2b2616abb38",
+        "gc_fraction": 0.316,
+        "ambiguous": 0,
+        "sites": 0,
+        "sites_per_kb": 0.0,
+        "gene_midpoints": 0
+      },
+      {
+        "name": "median_10000",
+        "chrom": "X",
+        "start": 14252001,
+        "end": 14262000,
+        "length": 10000,
+        "sha256": "411c70c97e00fc557ec9e4a39255295ef75cbfd6df8cccbf4a4ac2ed61485d0f",
+        "gc_fraction": 0.391,
+        "ambiguous": 0,
+        "sites": 25,
+        "sites_per_kb": 2.5,
+        "gene_midpoints": 3
+      },
+      {
+        "name": "median_50000",
+        "chrom": "X",
+        "start": 14263001,
+        "end": 14313000,
+        "length": 50000,
+        "sha256": "8636eb3eeec7e5422c473ff717b6b80ff51a1967b59b266d6fe903d3da75b907",
+        "gc_fraction": 0.39164,
+        "ambiguous": 0,
+        "sites": 109,
+        "sites_per_kb": 2.18,
+        "gene_midpoints": 9
+      },
+      {
+        "name": "median_100000",
+        "chrom": "X",
+        "start": 14314001,
+        "end": 14414000,
+        "length": 100000,
+        "sha256": "cc1e5856d447995b11569cd12c69f883ea7e4ff411430e7d99f2cc42e691f92c",
+        "gc_fraction": 0.37126,
+        "ambiguous": 0,
+        "sites": 226,
+        "sites_per_kb": 2.26,
+        "gene_midpoints": 14
+      }
+    ],
+    "inputs": {
+      "data/c_briggsae/genome.fna": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+      "data/c_briggsae/annotation.gff3": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890",
+      "results/scanner_pilot_v001/within/reference_w160/sites.csv": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a"
+    },
+    "code": {
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/scripts/benchmark_queries.py": "59b97480c604d052edb68d8137b3d96df91fb2c77c1ec7301a989c525ba22808",
+      "scripts/scan_cnn.py": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+      "scripts/train_cnn.py": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6",
+      "scripts/evaluate_intervals.py": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+      "experiments/query_benchmark_v001/plan.md": "21f4e22a149ea24bec35307127395efa49a48dda8a51392131b9ecb68d48af23",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/query_benchmark_v002/run.py": "d08c7c738f89e460e1fe7de88e14ae2ad856b228ed786086b6fb122bef02c99a",
+      "experiments/query_benchmark_v002/plan.md": "ba8bbb7166c174e073597fb18ab343b59a949147c88a37e42bb3aeed89d546ad"
+    },
+    "policies": {
+      "cnn_w40_s42": "ec90b2fcc433f6b626dff8733840be6edf169f50e965536e6a907791bc739481",
+      "residual_w160_s42": "6bcf8062a28150c580c46e6feea0dd39771caa811a3f93cd1746afd82188b0b0"
+    },
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "torch": "2.15.0",
+    "devices": [
+      "mps"
+    ],
+    "models": [
+      "residual_w160_s42"
+    ],
+    "wall_seconds": 169.06165179199888
+  }
+]
