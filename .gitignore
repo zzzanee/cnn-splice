@@ -31,6 +31,7 @@ env/
 *.swo
 
 # In development
+/docs/plans/
 /scripts/train_multi.sh
 /genomes_table.csv
 
@@ -65,3 +66,14 @@ env/
 features.csv
 splice_dataset.csv
 *.log
+
+# Verbose local research bookkeeping; retain compact results and provenance
+/experiments/*/artifact_index.json
+/experiments/*/evidence/artifact_index.json
+/experiments/model_comparison_v005/inventory.json
+/experiments/model_comparison_v005/progress.json
+/experiments/model_comparison_v005/splicebert_api.json
+/experiments/model_comparison_v005/splicebert_search.json
+/experiments/model_comparison_v005/splicebert_zenodo.json
+/experiments/residual_replication_v004/evidence/head_train_cnn.py
+/experiments/standard_methodology_v006/manifest.json
