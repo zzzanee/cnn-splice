@@ -1,0 +1,41 @@
+{
+  "focal_s42": {
+    "mean_f1_gain": -0.03232959712327255,
+    "passes": false,
+    "failures": [
+      "donor: F1 loss >.005",
+      "donor: recall loss >.01",
+      "acceptor: F1 loss >.005",
+      "acceptor: recall loss >.01",
+      "mean F1 gain below required minimum",
+      "('250001', 'donor'): regional F1 loss >.03",
+      "('14250001', 'donor'): regional F1 loss >.03"
+    ]
+  },
+  "quota_s42": {
+    "mean_f1_gain": 0.042076595876980594,
+    "passes": true,
+    "failures": []
+  },
+  "focal_scan_s42": {
+    "mean_f1_gain": -0.04005023981792871,
+    "passes": false,
+    "failures": [
+      "donor: F1 loss >.005",
+      "donor: recall loss >.01",
+      "acceptor: F1 loss >.005",
+      "acceptor: recall loss >.01",
+      "mean F1 gain below required minimum",
+      "('250001', 'donor'): regional F1 loss >.03",
+      "('250001', 'acceptor'): regional F1 loss >.03",
+      "('14250001', 'acceptor'): regional F1 loss >.03"
+    ]
+  },
+  "focal_scan_s73": {
+    "mean_f1_gain": 0.050086392415627234,
+    "passes": false,
+    "failures": [
+      "donor: unmatched/Mb increase >10%"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "scripts/train_cnn.py": "1b29ff7b040513f5ef0d6873b154d9496ac60d6011be84821776bf8272f0ec0b",
+  "scripts/build_dataset.py": "5c8c0a1e01a60fe2bb2b605b08b89a8eba626f2b1efa994158e3153cb4a68b3f",
+  "scripts/train_multi.py": "47a6b41b499d8f5a076ffb651f0e902388a0720803603c13d1c98d095ca4247c",
+  "experiments/residual_improvements_v003/run.py": "c3cafe84f21250cb1de0e695a434e02041ea2862170c315d4b684478f43e0d7a",
+  "experiments/residual_improvements_v003/plan.md": "d984324e7a3d5682687479c6cd07dffab3a538fc960aff026a5b37b2305f5871"
+}

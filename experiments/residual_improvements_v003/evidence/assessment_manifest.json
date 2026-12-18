@@ -1,0 +1,45 @@
+[
+  {
+    "kind": "baseline",
+    "seed": 42,
+    "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+    "thresholds": "results/residual_improvements_v003/scans/baseline_s42/tune/thresholds.json",
+    "mean_f1": 0.6420370915513689
+  },
+  {
+    "kind": "focal",
+    "seed": 42,
+    "bundle": "results/residual_improvements_v003/models/c_briggsae/CGC2/focal_s42",
+    "thresholds": "results/residual_improvements_v003/scans/focal_s42/tune/thresholds.json",
+    "mean_f1": 0.6037974683544304
+  },
+  {
+    "kind": "quota",
+    "seed": 42,
+    "bundle": "results/residual_improvements_v003/models/c_briggsae/CGC2/quota_s42",
+    "thresholds": "results/residual_improvements_v003/scans/quota_s42/tune/thresholds.json",
+    "mean_f1": 0.6382113821138211
+  },
+  {
+    "epoch": 8,
+    "mean_f1": 0.6598049837486457,
+    "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_008",
+    "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_008/tune/thresholds.json",
+    "kind": "focal_scan",
+    "seed": 42
+  },
+  {
+    "epoch": 6,
+    "mean_f1": 0.6580330330330331,
+    "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s73/epoch_006",
+    "thresholds": "results/residual_improvements_v003/scans/focal_s73/epoch_006/tune/thresholds.json",
+    "kind": "focal_scan",
+    "seed": 73
+  },
+  {
+    "kind": "baseline",
+    "seed": 73,
+    "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73",
+    "thresholds": "results/residual_improvements_v003/scans/baseline_s73/tune/thresholds.json"
+  }
+]

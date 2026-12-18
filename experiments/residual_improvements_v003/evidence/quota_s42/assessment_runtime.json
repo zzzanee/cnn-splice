@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "strategy": "exhaustive",
+    "requested_genomic_bases": 200000,
+    "requested_strand_bases": 400000,
+    "scorable_strand_bases": 400000,
+    "model_windows": 400000,
+    "sequence_end": 0,
+    "ambiguous": 0,
+    "screened_out": 0,
+    "fraction_scorable_sent_to_cnn": 1.0,
+    "scan_seconds": 23.801182458002586,
+    "peak_process_rss_mib": 1381.984375,
+    "peak_cuda_allocated_mib": null,
+    "windows_per_second": 16805.88772031826,
+    "scan_output_bytes": 34583477
+  },
+  "annotation_counts": {
+    "input_rows": 198904,
+    "outside_intervals": 198409,
+    "unique_sites_in_intervals": 495
+  }
+}

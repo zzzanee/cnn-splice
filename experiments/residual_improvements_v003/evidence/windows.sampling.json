@@ -1,0 +1,766 @@
+{
+  "policy": "near-boundary",
+  "near_boundary_distance": 160,
+  "truth_anchors": 198904,
+  "interpretation": "Annotation-relative negatives; annotations are not assumed complete.",
+  "counts": [
+    {
+      "category": "acceptor",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 7968
+    },
+    {
+      "category": "acceptor",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 7449
+    },
+    {
+      "category": "acceptor",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 7846
+    },
+    {
+      "category": "acceptor",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 7142
+    },
+    {
+      "category": "acceptor",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 7279
+    },
+    {
+      "category": "acceptor",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 7132
+    },
+    {
+      "category": "acceptor",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 7211
+    },
+    {
+      "category": "acceptor",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 7746
+    },
+    {
+      "category": "acceptor",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 9905
+    },
+    {
+      "category": "acceptor",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 9542
+    },
+    {
+      "category": "acceptor",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 10025
+    },
+    {
+      "category": "acceptor",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 10421
+    },
+    {
+      "category": "background",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 946
+    },
+    {
+      "category": "background",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 4408
+    },
+    {
+      "category": "background",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 901
+    },
+    {
+      "category": "background",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 4469
+    },
+    {
+      "category": "background",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 943
+    },
+    {
+      "category": "background",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 4676
+    },
+    {
+      "category": "background",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 931
+    },
+    {
+      "category": "background",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 4964
+    },
+    {
+      "category": "background",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 899
+    },
+    {
+      "category": "background",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 4299
+    },
+    {
+      "category": "background",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 840
+    },
+    {
+      "category": "background",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 4238
+    },
+    {
+      "category": "background",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 919
+    },
+    {
+      "category": "background",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 5307
+    },
+    {
+      "category": "background",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 951
+    },
+    {
+      "category": "background",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 5263
+    },
+    {
+      "category": "background",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 1145
+    },
+    {
+      "category": "background",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 5824
+    },
+    {
+      "category": "background",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 1105
+    },
+    {
+      "category": "background",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 5932
+    },
+    {
+      "category": "background",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 1071
+    },
+    {
+      "category": "background",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 6829
+    },
+    {
+      "category": "background",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 1093
+    },
+    {
+      "category": "background",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 6636
+    },
+    {
+      "category": "donor",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 7890
+    },
+    {
+      "category": "donor",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 7409
+    },
+    {
+      "category": "donor",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 7789
+    },
+    {
+      "category": "donor",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 7098
+    },
+    {
+      "category": "donor",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 7200
+    },
+    {
+      "category": "donor",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 7103
+    },
+    {
+      "category": "donor",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 7160
+    },
+    {
+      "category": "donor",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 7713
+    },
+    {
+      "category": "donor",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 9898
+    },
+    {
+      "category": "donor",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 9513
+    },
+    {
+      "category": "donor",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": "0",
+      "count": 10034
+    },
+    {
+      "category": "donor",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": "0",
+      "count": 10431
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 666
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 2922
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 621
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 3009
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 647
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 3234
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 574
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 3368
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 644
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 2929
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 580
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 2863
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 569
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 3336
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 642
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 3398
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 739
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 3900
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 713
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 3958
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 703
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 4484
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 774
+    },
+    {
+      "category": "hard_acceptor_ag",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 4453
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 606
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 2810
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 622
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 2880
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 615
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 3156
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 535
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 3099
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 577
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 2771
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 552
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 2787
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 599
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 3521
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 619
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 3378
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 756
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 3973
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 762
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 3982
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 741
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": ">160",
+      "count": 4806
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 797
+    },
+    {
+      "category": "hard_donor_gt",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": ">160",
+      "count": 4782
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "I",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 2052
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "I",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 1833
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "II",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 1930
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "II",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 1803
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "III",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 1799
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "III",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 1787
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "IV",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 1802
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "IV",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 1984
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "V",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 2405
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "V",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 2352
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "X",
+      "strand": "+",
+      "distance_to_truth": "1..160",
+      "count": 2483
+    },
+    {
+      "category": "near_boundary",
+      "chrom": "X",
+      "strand": "-",
+      "distance_to_truth": "1..160",
+      "count": 2633
+    }
+  ],
+  "near_boundary_fraction": 0.125,
+  "hard_negative_fraction": 0.5
+}

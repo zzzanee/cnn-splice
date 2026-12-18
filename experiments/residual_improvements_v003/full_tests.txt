@@ -1,0 +1,26 @@
+........................................................................ [ 39%]
+.............................................................................................................                                  [100%]
+=============================== warnings summary ===============================
+tests/test_architectures.py: 16 warnings
+tests/test_build_model.py: 1 warning
+tests/test_comparison.py: 2 warnings
+tests/test_multi.py: 14 warnings
+tests/test_prediction.py: 21 warnings
+tests/test_query_benchmark.py: 3 warnings
+tests/test_trainer.py: 8 warnings
+  /opt/anaconda3/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_architectures.py: 16 warnings
+tests/test_build_model.py: 2 warnings
+tests/test_comparison.py: 3 warnings
+tests/test_multi.py: 28 warnings
+tests/test_prediction.py: 16 warnings
+tests/test_query_benchmark.py: 3 warnings
+tests/test_standalone.py: 3 warnings
+tests/test_trainer.py: 4 warnings
+  /opt/anaconda3/lib/python3.14/site-packages/torch/jit/_serialization.py:170: FutureWarning: `torch.jit.load` is not supported in Python 3.14+ and may break. Please switch to `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+181 passed, 140 warnings, 2 subtests passed in 101.42s (0:01:41)

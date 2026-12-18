@@ -1,0 +1,8 @@
+{
+  "device": "cpu",
+  "windows": 4,
+  "bit_identical_logits_and_scores": true,
+  "old_trainer_sha256": "2ec8f843c61d08a4a8e466a52fd8f5fd72ad4d339ff65766ee4b57e47b52ada6",
+  "new_trainer_sha256": "1b29ff7b040513f5ef0d6873b154d9496ac60d6011be84821776bf8272f0ec0b",
+  "model_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d"
+}

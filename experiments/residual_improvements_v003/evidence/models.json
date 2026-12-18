@@ -1,0 +1,69 @@
+[
+  {
+    "kind": "baseline",
+    "seed": 42,
+    "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+    "thresholds": "results/residual_improvements_v003/scans/baseline_s42/tune/thresholds.json",
+    "mean_f1": 0.6420370915513689,
+    "metadata": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/metadata.json",
+    "model_sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+    "metadata_sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+    "threshold_sha256": "fb6e7b84e99f82d2c935605c736a79b57fa47627dddfe5b5da79568537306c87"
+  },
+  {
+    "kind": "focal",
+    "seed": 42,
+    "bundle": "results/residual_improvements_v003/models/c_briggsae/CGC2/focal_s42",
+    "thresholds": "results/residual_improvements_v003/scans/focal_s42/tune/thresholds.json",
+    "mean_f1": 0.6037974683544304,
+    "metadata": "results/residual_improvements_v003/models/c_briggsae/CGC2/focal_s42/metadata.json",
+    "model_sha256": "d6f526c22dec8f3cb67370c73b3a7229d0f5fdaf4f800f7afab72b639521245c",
+    "metadata_sha256": "27347953c76bbff72fe24579a99b1245c3c0418b5eb271c6256f05398303a0d9",
+    "threshold_sha256": "90001c4de786fbfa6440e56c37fc56c94d56801c9f264a7e933653c7dcfd8865"
+  },
+  {
+    "kind": "quota",
+    "seed": 42,
+    "bundle": "results/residual_improvements_v003/models/c_briggsae/CGC2/quota_s42",
+    "thresholds": "results/residual_improvements_v003/scans/quota_s42/tune/thresholds.json",
+    "mean_f1": 0.6382113821138211,
+    "metadata": "results/residual_improvements_v003/models/c_briggsae/CGC2/quota_s42/metadata.json",
+    "model_sha256": "9d1c8dade19ed2068f3019136a20bb307caedc6059a7d00432de058ae063c5b6",
+    "metadata_sha256": "c0496543a1030c1014b7e356bf6883dabbd6464705d0f99013258c10bcf3942a",
+    "threshold_sha256": "e08a1e32b48285dac8e2a1ba88fb338957fd92ae05950f28c903be2bc60b7ceb"
+  },
+  {
+    "epoch": 8,
+    "mean_f1": 0.6598049837486457,
+    "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_008",
+    "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_008/tune/thresholds.json",
+    "kind": "focal_scan",
+    "seed": 42,
+    "metadata": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_008/metadata.json",
+    "model_sha256": "548359e2b8c77d035379310c33ec9e4b84603a0349d42294dcd7130a25f13b06",
+    "metadata_sha256": "26fc20e2a4691d60c680bb841022cc8a7d4efddefa5b93b2e2d6845ea3452c78",
+    "threshold_sha256": "d9d50bbda5395fa534b1ec7f12376796f7d64d1afd0fa1916c2a9296d1d3362e"
+  },
+  {
+    "epoch": 6,
+    "mean_f1": 0.6580330330330331,
+    "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s73/epoch_006",
+    "thresholds": "results/residual_improvements_v003/scans/focal_s73/epoch_006/tune/thresholds.json",
+    "kind": "focal_scan",
+    "seed": 73,
+    "metadata": "results/residual_improvements_v003/epoch_bundles/focal_s73/epoch_006/metadata.json",
+    "model_sha256": "b4a47ec28cbcd17b2d63f6ef8cf8065d579b23a0181b9206b63635e5199448a9",
+    "metadata_sha256": "d0f3ede571b9932ca2e551fae2f5aa2369bcefa4381a046cf6b6aec743c81ab3",
+    "threshold_sha256": "f5d24038ecf11dc9879863a6a74f548db91f529d56f8883dbdf2d1ff1f195466"
+  },
+  {
+    "kind": "baseline",
+    "seed": 73,
+    "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73",
+    "thresholds": "results/residual_improvements_v003/scans/baseline_s73/tune/thresholds.json",
+    "metadata": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/metadata.json",
+    "model_sha256": "98ec8569747e413e24c9ec8bf5cb1a7c64af8fb6771cf2c0f1be31fb4fe23845",
+    "metadata_sha256": "b42c74a157f5c6b9fab02f0ef510e4524f6387b2c44f93393b39546368d60105",
+    "threshold_sha256": "8879dff81157dcde022aebc51e09dcc6e6d01164938237c3cd36bddd912d4e6e"
+  }
+]

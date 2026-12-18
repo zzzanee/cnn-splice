@@ -1,0 +1,7 @@
+{
+  "frozen_inputs_unchanged": true,
+  "selection_frozen_before_all_assessments": true,
+  "repeat_epoch_choice_before_repeat_assessment": true,
+  "all_bundles_test_unevaluated": true,
+  "fixed_architecture_context_optimizer_and_other_settings": true
+}

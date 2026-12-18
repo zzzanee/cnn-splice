@@ -1,0 +1,100 @@
+{
+  "candidates": [
+    {
+      "epoch": 1,
+      "mean_f1": 0.4380952380952381,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_001",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_001/tune/thresholds.json"
+    },
+    {
+      "epoch": 2,
+      "mean_f1": 0.5492530345471522,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_002",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_002/tune/thresholds.json"
+    },
+    {
+      "epoch": 3,
+      "mean_f1": 0.5891079812206572,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_003",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_003/tune/thresholds.json"
+    },
+    {
+      "epoch": 4,
+      "mean_f1": 0.6164383561643836,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_004",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_004/tune/thresholds.json"
+    },
+    {
+      "epoch": 5,
+      "mean_f1": 0.6162974683544304,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_005",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_005/tune/thresholds.json"
+    },
+    {
+      "epoch": 6,
+      "mean_f1": 0.6435837245696401,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_006",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_006/tune/thresholds.json"
+    },
+    {
+      "epoch": 7,
+      "mean_f1": 0.6243102888672509,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_007",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_007/tune/thresholds.json"
+    },
+    {
+      "epoch": 8,
+      "mean_f1": 0.6598049837486457,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_008",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_008/tune/thresholds.json"
+    },
+    {
+      "epoch": 9,
+      "mean_f1": 0.6407843137254903,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_009",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_009/tune/thresholds.json"
+    },
+    {
+      "epoch": 10,
+      "mean_f1": 0.6114897760467382,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_010",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_010/tune/thresholds.json"
+    },
+    {
+      "epoch": 11,
+      "mean_f1": 0.6037974683544304,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_011",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_011/tune/thresholds.json"
+    },
+    {
+      "epoch": 12,
+      "mean_f1": 0.6305114638447972,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_012",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_012/tune/thresholds.json"
+    },
+    {
+      "epoch": 13,
+      "mean_f1": 0.6374090985963132,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_013",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_013/tune/thresholds.json"
+    },
+    {
+      "epoch": 14,
+      "mean_f1": 0.6168647425014149,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_014",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_014/tune/thresholds.json"
+    },
+    {
+      "epoch": 15,
+      "mean_f1": 0.6154601571268238,
+      "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_015",
+      "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_015/tune/thresholds.json"
+    }
+  ],
+  "selected": {
+    "epoch": 8,
+    "mean_f1": 0.6598049837486457,
+    "bundle": "results/residual_improvements_v003/epoch_bundles/focal_s42/epoch_008",
+    "thresholds": "results/residual_improvements_v003/scans/focal_s42/epoch_008/tune/thresholds.json"
+  }
+}

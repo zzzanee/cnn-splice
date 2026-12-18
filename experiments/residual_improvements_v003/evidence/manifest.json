@@ -1,0 +1,65 @@
+{
+  "status": "prepared",
+  "created_utc": "2026-12-17T03:59:19.730790+00:00",
+  "species": {
+    "annotation_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+    "species_name": "Caenorhabditis briggsae",
+    "exclude_chroms": [],
+    "assembly_id": "CGC2",
+    "species_id": "c_briggsae",
+    "fasta_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+    "transcript_feature": "mRNA"
+  },
+  "table_sha256": "e4be854c0570ed31cc56f1650f6659f6bf21fdb0542e191363c0c4049938f478",
+  "inputs": {
+    "fasta": {
+      "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+      "sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0"
+    },
+    "annotation": {
+      "path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+      "sha256": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890"
+    }
+  },
+  "settings": {
+    "window": 160,
+    "seed": 42,
+    "hard_negative_fraction": 0.5,
+    "negative_policy": "near-boundary",
+    "near_boundary_distance": 160,
+    "near_boundary_fraction": 0.125,
+    "transcript_feature": "mRNA"
+  },
+  "mitochondrial_exclusions": {
+    "method": "explicit_only",
+    "record_ids": []
+  },
+  "command": [
+    "build_dataset.py",
+    "--genome",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/genome.fna",
+    "--annotation",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/data/c_briggsae/annotation.gff3",
+    "--output",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/residual_improvements_v003/prepared/c_briggsae/CGC2/windows.csv",
+    "--window",
+    "160",
+    "--seed",
+    "42",
+    "--hard-negative-fraction",
+    "0.5",
+    "--negative-policy",
+    "near-boundary",
+    "--near-boundary-distance",
+    "160",
+    "--near-boundary-fraction",
+    "0.125",
+    "--transcript-feature",
+    "mRNA",
+    "--species-id",
+    "c_briggsae",
+    "--assembly-id",
+    "CGC2"
+  ],
+  "dataset_sha256": "eac4ab6f8d065307f641aae9cec2eb938781fcf2ebdfbb4fc83ff4376a5c594d"
+}

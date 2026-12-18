@@ -1,0 +1,27 @@
+{
+  "identical_positives": true,
+  "negative_categories": {
+    "background": 74589,
+    "hard_donor_gt": 49726,
+    "hard_acceptor_ag": 49726,
+    "near_boundary": 24863
+  },
+  "rows": {
+    "train": {
+      "legacy": 236234,
+      "quota": 238004,
+      "positive": 118931
+    },
+    "validation": {
+      "legacy": 85302,
+      "quota": 83179,
+      "positive": 40894
+    },
+    "test": {
+      "legacy": 76051,
+      "quota": 76404,
+      "positive": 38858
+    }
+  },
+  "dataset_sha256": "eac4ab6f8d065307f641aae9cec2eb938781fcf2ebdfbb4fc83ff4376a5c594d"
+}

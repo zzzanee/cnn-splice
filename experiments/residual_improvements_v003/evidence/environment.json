@@ -1,0 +1,8 @@
+{
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:32:16) [Clang 20.1.8 ]",
+  "torch": "2.15.0",
+  "mps": true,
+  "git_head": "25730f6ca7a1efc9fdf942e033f3b78eb16a5116",
+  "monitor_interval_seconds": 1
+}
