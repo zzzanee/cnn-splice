@@ -52,3 +52,26 @@ def test_cli_defaults_and_multi_plumbing():
     training = multi.training_args(args,'x','X','X')
     assert training.loss == 'focal' and training.focal_gamma == 0
     assert training.save_epoch_weights and training.withhold_test
+
+
+@pytest.mark.parametrize('count,near,hard', [(80,.125,.5), (3,.5,.5), (7,0,.5), (7,1,0)])
+def test_smaller_quota_reproducibility_and_truth_exclusion(count, near, hard):
+    rng = random.Random(3)
+    genome = {'X': SeqRecord(Seq(''.join(rng.choices('ACGT', k=5000))), id='X')}
+    # Both classes/strands, including anchors whose context cannot be positive.
+    truth = {('X',strand,p) for strand in ('+','-') for p in (1,100,110,2000,4999)}
+    def sample():
+        return d.generate_negative_examples(genome,set(),truth,count,8,random.Random(42),
+                    hard_negative_fraction=hard,negative_policy='near-boundary',near_boundary_fraction=near)
+    rows = sample()
+    assert rows == sample() and len(rows) == count
+    n_hard=round(count*hard); n_near=min(count-n_hard,round(count*near))
+    assert sum(r['negative_type']=='near_boundary' for r in rows)==n_near
+    assert sum(r['negative_type']=='background' for r in rows)==count-n_hard-n_near
+    assert not {(r['chrom'],r['strand'],r['position']) for r in rows} & truth
+    assert all(len(r['sequence'])==16 and set(r['sequence'])<=set('ACGT') for r in rows)
+
+
+@pytest.mark.parametrize('near', [-.1, 1.1, float('nan'), float('inf')])
+def test_invalid_quota(near):
+    with pytest.raises(ValueError): d.validate_sampling_quota('near-boundary',.5,near)

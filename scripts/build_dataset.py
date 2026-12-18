@@ -110,6 +110,8 @@ def parse_args(argv=None):
     )
     parser.add_argument('--negative-policy', choices=('legacy', 'near-boundary'), default='legacy',
                         help='legacy preserves old cohorts; near-boundary enables annotation-relative nearby negatives.')
+    parser.add_argument('--near-boundary-fraction', type=float, default=0.25,
+                        help='Near category quota; remaining quota goes to background, motifs unchanged.')
     parser.add_argument('--near-boundary-distance', type=int, default=160,
                         help='Sampling distance in bases, independent of input context radius.')
     parser.add_argument(
@@ -167,8 +169,8 @@ def validate_args(args):
         raise FileExistsError(f'Sampling audit already exists: {args.output.with_suffix(".sampling.json")}')
     if args.near_boundary_distance < 1:
         raise ValueError('--near-boundary-distance must be positive')
-    if args.negative_policy == 'near-boundary' and args.hard_negative_fraction > 0.75:
-        raise ValueError('near-boundary reserves 25% of negatives; hard fraction must be <= 0.75')
+    validate_sampling_quota(args.negative_policy, args.hard_negative_fraction,
+                            args.near_boundary_fraction)
     if args.window <= 0:
         raise ValueError("--window must be greater than zero")
     if args.seed < 0:
@@ -548,6 +550,16 @@ def extract_positive_examples(
     return rows, used_positions
 
 
+def validate_sampling_quota(policy, hard_fraction, near_fraction):
+    """Reject nonfinite/overcommitted quotas before sampling or creating outputs."""
+    if not 0 <= near_fraction <= 1:
+        raise ValueError('Near-boundary fraction must be finite and in [0, 1]')
+    if policy == 'legacy' and near_fraction != 0.25:
+        raise ValueError('Near-boundary fraction requires near-boundary policy')
+    if policy == 'near-boundary' and hard_fraction + near_fraction > 1:
+        raise ValueError('Near-boundary and hard fractions must sum to <= 1')
+
+
 def generate_negative_examples(
     genome,
     excluded_chroms,
@@ -559,6 +571,7 @@ def generate_negative_examples(
     used_sequences=None,
     negative_policy='legacy',
     near_boundary_distance=160,
+    near_boundary_fraction=0.25,
 ):
     """
     Generates background and motif-centered genomic negative examples.
@@ -567,7 +580,8 @@ def generate_negative_examples(
     centered donor-like GT or acceptor-like AG motif after strand orientation.
     All negatives avoid actual same-strand annotated anchors and positive
     sequences. Legacy additionally excludes the radius band on either strand.
-    Near-boundary reserves 25% for offsets 1..near_boundary_distance from truth;
+    Near-boundary reserves the configured fraction (default 25%) for offsets
+    1..near_boundary_distance from truth;
     the remaining background/motif draws may also land near boundaries.
 
     PARAMETERS
@@ -592,7 +606,9 @@ def generate_negative_examples(
     negative_policy : str
         legacy radius-band exclusion, or near-boundary annotation-relative sampling
     near_boundary_distance : int
-        maximum offset for the reserved 25% near-boundary quota, independent of window
+        maximum offset for the near-boundary quota, independent of window
+    near_boundary_fraction : float
+        fraction reserved for near-boundary draws; background receives the remainder
 
     RETURNS
     -------
@@ -612,8 +628,7 @@ def generate_negative_examples(
         raise ValueError('Unknown negative policy')
     if not 0 <= hard_negative_fraction <= 1 or near_boundary_distance < 1:
         raise ValueError('Invalid sampling fraction or distance')
-    if negative_policy == 'near-boundary' and hard_negative_fraction > 0.75:
-        raise ValueError('near-boundary hard fraction must be <= 0.75')
+    validate_sampling_quota(negative_policy, hard_negative_fraction, near_boundary_fraction)
     if any(len(site) != 3 for site in used_positions):
         raise ValueError('Truth must contain (chrom, strand, 1-based anchor) triples')
     legacy_positions = {(chrom, position) for chrom, strand, position in used_positions}
@@ -647,7 +662,7 @@ def generate_negative_examples(
     hard_count = round(count * hard_negative_fraction)
     hard_donor_count = hard_count // 2
     hard_acceptor_count = hard_count - hard_donor_count
-    near_count = round(count * 0.25) if negative_policy == 'near-boundary' else 0
+    near_count = min(count - hard_count, round(count * near_boundary_fraction)) if negative_policy == 'near-boundary' else 0
     background_count = count - hard_count - near_count
 
     sampling_targets = [
@@ -896,11 +911,15 @@ def main(args):
         used_sequences={row["sequence"] for row in positive_rows},
         negative_policy=args.negative_policy,
         near_boundary_distance=args.near_boundary_distance,
+        near_boundary_fraction=args.near_boundary_fraction,
     )
     audit_path = args.output.with_suffix('.sampling.json')
     with audit_path.open('x') as handle:
-        json.dump(sampling_audit(positive_rows + negative_rows, used_positions,
-                                 args.negative_policy, args.near_boundary_distance), handle, indent=2)
+        audit = sampling_audit(positive_rows + negative_rows, used_positions,
+                               args.negative_policy, args.near_boundary_distance)
+        audit['near_boundary_fraction'] = args.near_boundary_fraction if args.negative_policy == 'near-boundary' else 0
+        audit['hard_negative_fraction'] = args.hard_negative_fraction
+        json.dump(audit, handle, indent=2)
         handle.write('\n')
 
     all_rows = positive_rows + negative_rows
