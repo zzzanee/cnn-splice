@@ -1,0 +1,10 @@
+{
+  "experiments/model_comparison_v005/pretrained.py": "4c4b7a4975e338963983aacb7011ce2d71415c105451c7e46aa2b5a1543e6045",
+  "experiments/model_comparison_v005/scanner.py": "ee29132f521af946899c0607a795e857ab1c2f224f743d5deb9a330ef26c77d6",
+  "experiments/model_comparison_v005/models.py": "b951fee8b078ef3e21b6829bedbee35f88a36790b143b8cbcb1035b9e871f168",
+  "experiments/model_comparison_v005/test_experiment.py": "1fbc02d12936a6e93a5d7b5d971fedf8bc1cc320a0430e2adb1e9f99fe079355",
+  "experiments/model_comparison_v005/train.py": "f0080909f0c848150bf489ac435d25e114970626c33a692d498af61211a84d0f",
+  "experiments/model_comparison_v005/evaluate.py": "9ece8e9200af5719792ac8dab5886738e2dbbca5ac2b22551f3a63f14f9c2b4f",
+  "experiments/model_comparison_v005/supervise.py": "fed3c1778e4932cf4b541819199494ed00e728f75042d14e0df63cab71f6c155",
+  "experiments/model_comparison_v005/prepare.py": "33272d7af1fc843e22a8ac76509547c04bce82886d2d5fa56bb07072df723bb4"
+}

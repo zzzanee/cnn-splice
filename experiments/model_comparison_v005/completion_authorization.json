@@ -1,0 +1,9 @@
+{
+  "original_deadline_utc": "2026-12-17T19:40:39Z",
+  "authorized_completion_ceiling_utc": "2026-12-17T23:40:39Z",
+  "authorization": "User explicitly allowed extending time until the task is finished, not to consume more tokens; pause until 2:34 local usage reset if needed.",
+  "reason": "Power-log-confirmed host sleep interrupted the matched full attention fit and deferred long CPU benchmarks.",
+  "scope": "One exact-recipe attention recovery fit, its frozen evaluation, saved artifact verification, and missing CPU request timings; no new architecture, loss, sampling, context or species sweep.",
+  "protocol": "experiments/model_comparison_v005/extension.md",
+  "recovery_script": "results/model_comparison_v005/completion_recovery.sh"
+}

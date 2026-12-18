@@ -1,0 +1,44 @@
+{
+  "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:32:16) [Clang 20.1.8 ]",
+  "executable": "/opt/anaconda3/bin/python3",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "sklearn": "1.9.1",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M3",
+  "mps_available": true,
+  "cuda_available": false,
+  "memory": {
+    "total": 17179869184,
+    "available": 5260509184,
+    "percent": 69.4,
+    "used": 6760349696,
+    "free": 1830862848,
+    "active": 3439329280,
+    "inactive": 3346006016,
+    "wired": 3321020416
+  },
+  "swap": {
+    "total": 1073741824,
+    "used": 14352384,
+    "free": 1059389440,
+    "percent": 1.3,
+    "sin": 232327299072,
+    "sout": 1113604096
+  },
+  "disk": {
+    "total": 494384795648,
+    "used": 202122571776,
+    "free": 292262223872,
+    "percent": 40.9
+  },
+  "threads": 1,
+  "coordinator": "single agent; serial accelerator jobs",
+  "acquisition_pids": [
+    43548,
+    43549
+  ],
+  "initial_prepare_pid": 44510,
+  "screen_supervisor_pid": 45134
+}
