@@ -1,0 +1,9 @@
+{
+  "experiments/residual_replication_v004/run.py": "59654c9a40691dc8cc631c6766d8d16abebd6c057caf30cf6c541fb944850e62",
+  "experiments/residual_replication_v004/supervise.py": "4505eff172e3a71bd4b0a54cda1ad39659207acc156f68562a740b2dde16f159",
+  "experiments/residual_replication_v004/test_experiment.py": "f7586cb82dbe43ecd3cf28fa11a4f587e40b02e160a31add38c90b403f5ba906",
+  "experiments/residual_replication_v004/plan.md": "cf081b0ff3bdfa015e7f5c126094020bdbc2161f1fd60c993b34bd5497728d78",
+  "experiments/residual_replication_v004/tune.csv": "9ecab3a8feb65f4562786d2144808e87a975952861948ced85104b6c56079c92",
+  "experiments/residual_replication_v004/assess.csv": "543c9e5366bc2a36d92985cac5c82f578a783044532f7a996d9236b8e77746e8",
+  "experiments/residual_replication_v004/broader.csv": "064ebce9c3e33bee2bf8a48395f7471558e512561c4837bdf6305f7a6603921d"
+}

@@ -1,0 +1,146 @@
+{
+  "data/prepared/scanner_sampling_v002_legacy/c_briggsae/CGC2/windows.csv": {
+    "sha256": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+    "bytes": 149047977
+  },
+  "data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/windows.csv": {
+    "sha256": "aad2682db5cab92de93ae32d13d1a49d1932bd6a2b2df4203f543118bbec2acd",
+    "bytes": 149194230
+  },
+  "results/scanner_pilot_v001/within/splits.json": {
+    "sha256": "cd089b6061111106d37196c0f285e25f2ec83161e3cffc0f039b88d67ecf8a30",
+    "bytes": 59
+  },
+  "data/c_briggsae/genome.fna": {
+    "sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+    "bytes": 108560654
+  },
+  "data/c_briggsae/annotation.gff3": {
+    "sha256": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890",
+    "bytes": 66521866
+  },
+  "results/scanner_pilot_v001/within/reference_w160/sites.csv": {
+    "sha256": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a",
+    "bytes": 4263696
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/model.ts": {
+    "sha256": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+    "bytes": 212237
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/metadata.json": {
+    "sha256": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+    "bytes": 4540
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/weights.pt": {
+    "sha256": "259f40326ed8e18377d637be7d960e0c29cf7605183dc5316a19e77308b735d0",
+    "bytes": 181001
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/training_history.csv": {
+    "sha256": "7fe46c30c84bdc159d14d8c1a5927c422ba7eb13ad2bc305e54dcfe308af9aeb",
+    "bytes": 702
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/model.ts": {
+    "sha256": "98ec8569747e413e24c9ec8bf5cb1a7c64af8fb6771cf2c0f1be31fb4fe23845",
+    "bytes": 212237
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/metadata.json": {
+    "sha256": "b42c74a157f5c6b9fab02f0ef510e4524f6387b2c44f93393b39546368d60105",
+    "bytes": 4541
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/weights.pt": {
+    "sha256": "705c406c8e465262c3a8a35beca60fc001458a4ef6eb36c44d928cda0f218bf2",
+    "bytes": 181001
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/training_history.csv": {
+    "sha256": "065955e4678900ac18905933bd07044c53bed00262959dd24c88afdf22220831",
+    "bytes": 581
+  },
+  "results/residual_improvements_v003/prepared/c_briggsae/CGC2/windows.csv": {
+    "sha256": "eac4ab6f8d065307f641aae9cec2eb938781fcf2ebdfbb4fc83ff4376a5c594d",
+    "bytes": 149120716
+  },
+  "results/residual_improvements_v003/prepared/c_briggsae/CGC2/manifest.json": {
+    "sha256": "860f54ae0568f6805ffde1d24bcec76dc611fec37d301059c9e81f9beb7c7f70",
+    "bytes": 2090
+  },
+  "results/residual_improvements_v003/prepared/c_briggsae/CGC2/windows.sampling.json": {
+    "sha256": "660438cb687e833bcf96d92b17ca2bf00e41a5bbfcd08dd28c474582650c8152",
+    "bytes": 15734
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s101/model.ts": {
+    "sha256": "e33832f5c265f520f95dcbdbf1d97c2e7366d7f425f379bb97f1b6f52ef6d5a0",
+    "bytes": 212237
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s101/metadata.json": {
+    "sha256": "c8df663272e5f10b1b73eaf9bb5ce7f38511d48a0108d39e7970307d2771f8f6",
+    "bytes": 4542
+  },
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s101/weights.pt": {
+    "sha256": "b2274b09540933e903bee1739a9e41d9763c57f0b89d6935dbda1bf138a91062",
+    "bytes": 181001
+  },
+  "scripts/evaluate_intervals.py": {
+    "sha256": "fe31020af06a503b8a1304097fd53045bf2d7fd48ffa24f64de4c5775b022014",
+    "bytes": 29508
+  },
+  "scripts/preflight_references.py": {
+    "sha256": "08ea3526ab0e1033104631cd565ad9294b4e60acf4fd18b22abcb365335b4f4d",
+    "bytes": 12531
+  },
+  "scripts/run_pooled_scanner_pilot.py": {
+    "sha256": "1321372ef3139f9dac9334ba1128fa34c90b3e27e7a05e0dcbcd637debc98f88",
+    "bytes": 15856
+  },
+  "scripts/build_features.py": {
+    "sha256": "d702f94e86ad7b40ae15b1a816fbbf088ed0e3a99631e17a1fe63d681be82f4e",
+    "bytes": 9438
+  },
+  "scripts/benchmark_queries.py": {
+    "sha256": "59b97480c604d052edb68d8137b3d96df91fb2c77c1ec7301a989c525ba22808",
+    "bytes": 18125
+  },
+  "scripts/audit_training.py": {
+    "sha256": "d5090cb6aaba8f5f49c1f12093f31bdb49dd0dd508e1cc5d002d918c08eeb86e",
+    "bytes": 10110
+  },
+  "scripts/compare_architectures.py": {
+    "sha256": "24b109163cd65d289118abd88a651d7d538f981dd7190cfdf26fed024da634be",
+    "bytes": 26908
+  },
+  "scripts/scan_cnn.py": {
+    "sha256": "94cbbf42149cc03f15acd8266bb970cdf44358a3668466a1ef4aa319e33ee024",
+    "bytes": 24540
+  },
+  "scripts/prepare_scan_reference.py": {
+    "sha256": "ff38c02175f51fc183c6ce9c32d681ec88415cb1bc01c7f8269812b3041ded53",
+    "bytes": 8233
+  },
+  "scripts/build_model.py": {
+    "sha256": "3f4ad12ddd49add4308e1cc7dc45661966b8c21385814845799c03375b73f256",
+    "bytes": 6929
+  },
+  "scripts/build_dataset.py": {
+    "sha256": "5c8c0a1e01a60fe2bb2b605b08b89a8eba626f2b1efa994158e3153cb4a68b3f",
+    "bytes": 30085
+  },
+  "scripts/run_scanner_pilot.py": {
+    "sha256": "2209dfcfd756f12110d96f08c9c7549127e2085b8c1a9b3d026745d81ba7bed8",
+    "bytes": 13614
+  },
+  "scripts/train_multi.py": {
+    "sha256": "47a6b41b499d8f5a076ffb651f0e902388a0720803603c13d1c98d095ca4247c",
+    "bytes": 22319
+  },
+  "scripts/train_cnn.py": {
+    "sha256": "1b29ff7b040513f5ef0d6873b154d9496ac60d6011be84821776bf8272f0ec0b",
+    "bytes": 62072
+  },
+  "experiments/residual_improvements_v003/run.py": {
+    "sha256": "c3cafe84f21250cb1de0e695a434e02041ea2862170c315d4b684478f43e0d7a",
+    "bytes": 16834
+  },
+  "experiments/residual_improvements_v003/summarize.py": {
+    "sha256": "a1687a6cdf4aa556a1d8cfbfc0c2a3ac3582dea25d8c67dd32fe1a2939fbeadd",
+    "bytes": 6488
+  }
+}

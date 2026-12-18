@@ -1,0 +1,50 @@
+[
+  {
+    "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73",
+    "parameters": 42531,
+    "reload_parity_max_abs": 0.0,
+    "old_loader_bit_identical": true,
+    "normal_threshold_loader_passed": true,
+    "test_evaluated": false
+  },
+  {
+    "bundle": "results/residual_replication_v004/repeat/models/c_briggsae/CGC2/quota_s73",
+    "parameters": 42531,
+    "reload_parity_max_abs": 0.0,
+    "old_loader_bit_identical": false,
+    "normal_threshold_loader_passed": true,
+    "test_evaluated": false
+  },
+  {
+    "bundle": "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42",
+    "parameters": 42531,
+    "reload_parity_max_abs": 0.0,
+    "old_loader_bit_identical": true,
+    "normal_threshold_loader_passed": true,
+    "test_evaluated": false
+  },
+  {
+    "bundle": "results/residual_replication_v004/controls/models/c_briggsae/CGC2/controlled_legacy_s73",
+    "parameters": 42531,
+    "reload_parity_max_abs": 0.0,
+    "old_loader_bit_identical": false,
+    "normal_threshold_loader_passed": true,
+    "test_evaluated": false
+  },
+  {
+    "bundle": "results/residual_replication_v004/controls/models/c_briggsae/CGC2/controlled_quota125_s73",
+    "parameters": 42531,
+    "reload_parity_max_abs": 0.0,
+    "old_loader_bit_identical": false,
+    "normal_threshold_loader_passed": true,
+    "test_evaluated": false
+  },
+  {
+    "bundle": "results/residual_replication_v004/controls/models/c_briggsae/CGC2/controlled_quota25_s73",
+    "parameters": 42531,
+    "reload_parity_max_abs": 0.0,
+    "old_loader_bit_identical": false,
+    "normal_threshold_loader_passed": true,
+    "test_evaluated": false
+  }
+]

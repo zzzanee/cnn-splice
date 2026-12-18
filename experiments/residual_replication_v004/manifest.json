@@ -1,0 +1,691 @@
+{
+  "started_utc": "2026-12-17T05:20:44Z",
+  "deadline_utc": "2026-12-17T15:20:44Z",
+  "finalization_cutoff_utc": "2026-12-17T14:20:44Z",
+  "phase": "completed",
+  "fits_started": 4,
+  "owned_jobs": [],
+  "identities": "identities.json",
+  "historical_inputs_verified": true,
+  "baseline_seeds_verified": [
+    42,
+    73,
+    101
+  ],
+  "resources": {
+    "host_ram_gib": 16,
+    "cpu_count": 8,
+    "mps": true,
+    "disk_available_gib": 270,
+    "memory_free_percent": 54
+  },
+  "initial_git_status": " M docs/scanner_pilot.md\n M scripts/build_dataset.py\n M scripts/train_cnn.py\n M scripts/train_multi.py\n M tests/test_architectures.py\n?? experiments/residual_improvements_v003/\n?? experiments/residual_replication_v004/\n?? tests/test_residual_improvements.py\n",
+  "commands": [
+    [
+      "/opt/anaconda3/bin/python3",
+      "-u",
+      "-c",
+      "import subprocess,time,signal; signal.signal(signal.SIGTERM,signal.SIG_IGN); p=subprocess.Popen(['sleep','60']); print('child',p.pid,flush=True); time.sleep(60)"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-c",
+      "print(42)"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-c",
+      "raise SystemExit(7)"
+    ],
+    [
+      "python3",
+      "experiments/residual_replication_v004/run.py",
+      "--stage",
+      "repeat"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-u",
+      "-c",
+      "import subprocess,time,signal; signal.signal(signal.SIGTERM,signal.SIG_IGN); p=subprocess.Popen(['sleep','60']); print('child',p.pid,flush=True); time.sleep(60)"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-c",
+      "print(42)"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-c",
+      "raise SystemExit(7)"
+    ],
+    [
+      "python3",
+      "experiments/residual_replication_v004/run.py",
+      "--stage",
+      "controls"
+    ],
+    [
+      "python3",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-u",
+      "-c",
+      "import subprocess,time,signal; signal.signal(signal.SIGTERM,signal.SIG_IGN); p=subprocess.Popen(['sleep','60']); print('child',p.pid,flush=True); time.sleep(60)"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-c",
+      "print(42)"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-c",
+      "raise SystemExit(7)"
+    ],
+    [
+      "python3",
+      "experiments/residual_replication_v004/finalize.py"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-u",
+      "-c",
+      "import subprocess,time,signal; signal.signal(signal.SIGTERM,signal.SIG_IGN); p=subprocess.Popen(['sleep','60']); print('child',p.pid,flush=True); time.sleep(60)"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-c",
+      "print(42)"
+    ],
+    [
+      "/opt/anaconda3/bin/python3",
+      "-c",
+      "raise SystemExit(7)"
+    ],
+    [
+      "python3",
+      "-m",
+      "pytest",
+      "-q"
+    ]
+  ],
+  "completed_jobs": [
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-u",
+        "-c",
+        "import subprocess,time,signal; signal.signal(signal.SIGTERM,signal.SIG_IGN); p=subprocess.Popen(['sleep','60']); print('child',p.pid,flush=True); time.sleep(60)"
+      ],
+      "started_utc": "2026-12-17T05:25:30.863043+00:00",
+      "status": "limited",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 0.5,
+      "owned_pgid": 99508,
+      "peak_sampled_aggregate_rss_bytes": 13697024,
+      "sampled_pids": [
+        99508,
+        99510
+      ],
+      "pid": 99508,
+      "seconds": 5.633948082999268,
+      "artifact_bytes": 52519,
+      "free_disk_bytes": 290354753536,
+      "returncode": -9,
+      "stop_reason": "timeout",
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-20/test_timeout_children_partial_0/timeout/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "print(42)"
+      ],
+      "started_utc": "2026-12-17T05:25:36.540194+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 10,
+      "owned_pgid": 99567,
+      "peak_sampled_aggregate_rss_bytes": 10371072,
+      "sampled_pids": [
+        99567
+      ],
+      "pid": 99567,
+      "seconds": 0.03523791699990397,
+      "artifact_bytes": 53401,
+      "free_disk_bytes": 290354704384,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-20/test_completion_failure_and_no0/ok/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "raise SystemExit(7)"
+      ],
+      "started_utc": "2026-12-17T05:25:36.599250+00:00",
+      "status": "failed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 10,
+      "owned_pgid": 99570,
+      "peak_sampled_aggregate_rss_bytes": 10174464,
+      "sampled_pids": [
+        99570
+      ],
+      "pid": 99570,
+      "seconds": 0.029470541994669475,
+      "artifact_bytes": 54260,
+      "free_disk_bytes": 290354688000,
+      "returncode": 7,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-20/test_completion_failure_and_no0/bad/state.json"
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/residual_replication_v004/run.py",
+        "--stage",
+        "repeat"
+      ],
+      "started_utc": "2026-12-17T05:25:57.575874+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 3000.0,
+      "owned_pgid": 99658,
+      "peak_sampled_aggregate_rss_bytes": 1557512192,
+      "sampled_pids": [
+        99658,
+        99670
+      ],
+      "pid": 99658,
+      "seconds": 785.8945258329986,
+      "artifact_bytes": 186280038,
+      "free_disk_bytes": 290077843456,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "results/residual_replication_v004/jobs/repeat/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-u",
+        "-c",
+        "import subprocess,time,signal; signal.signal(signal.SIGTERM,signal.SIG_IGN); p=subprocess.Popen(['sleep','60']); print('child',p.pid,flush=True); time.sleep(60)"
+      ],
+      "started_utc": "2026-12-17T05:39:54.994323+00:00",
+      "status": "limited",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 0.5,
+      "owned_pgid": 3857,
+      "peak_sampled_aggregate_rss_bytes": 13697024,
+      "sampled_pids": [
+        3857,
+        3859
+      ],
+      "pid": 3857,
+      "seconds": 5.642154875000415,
+      "artifact_bytes": 234580936,
+      "free_disk_bytes": 290029432832,
+      "returncode": -9,
+      "stop_reason": "timeout",
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-21/test_timeout_children_partial_0/timeout/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "print(42)"
+      ],
+      "started_utc": "2026-12-17T05:40:00.675547+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 10,
+      "owned_pgid": 3924,
+      "peak_sampled_aggregate_rss_bytes": 7323648,
+      "sampled_pids": [
+        3924
+      ],
+      "pid": 3924,
+      "seconds": 0.025240499999199528,
+      "artifact_bytes": 234581792,
+      "free_disk_bytes": 290029412352,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-21/test_completion_failure_and_no0/ok/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "raise SystemExit(7)"
+      ],
+      "started_utc": "2026-12-17T05:40:00.716917+00:00",
+      "status": "failed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 10,
+      "owned_pgid": 3927,
+      "peak_sampled_aggregate_rss_bytes": 7421952,
+      "sampled_pids": [
+        3927
+      ],
+      "pid": 3927,
+      "seconds": 0.019398665994231123,
+      "artifact_bytes": 234582652,
+      "free_disk_bytes": 290029400064,
+      "returncode": 7,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-21/test_completion_failure_and_no0/bad/state.json"
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/residual_replication_v004/run.py",
+        "--stage",
+        "controls"
+      ],
+      "started_utc": "2026-12-17T05:40:03.289140+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 6600.0,
+      "owned_pgid": 3942,
+      "peak_sampled_aggregate_rss_bytes": 3064119296,
+      "sampled_pids": [
+        3942,
+        4045,
+        5919,
+        9353
+      ],
+      "pid": 3942,
+      "seconds": 2100.696779416001,
+      "artifact_bytes": 1024923892,
+      "free_disk_bytes": 289083703296,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "results/residual_replication_v004/jobs/controls/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-u",
+        "-c",
+        "import subprocess,time,signal; signal.signal(signal.SIGTERM,signal.SIG_IGN); p=subprocess.Popen(['sleep','60']); print('child',p.pid,flush=True); time.sleep(60)"
+      ],
+      "started_utc": "2026-12-17T06:15:26.285313+00:00",
+      "status": "limited",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 0.5,
+      "owned_pgid": 13126,
+      "peak_sampled_aggregate_rss_bytes": 13697024,
+      "sampled_pids": [
+        13126,
+        13128
+      ],
+      "pid": 13126,
+      "seconds": 5.62112225000601,
+      "artifact_bytes": 1024963763,
+      "free_disk_bytes": 289083240448,
+      "returncode": -9,
+      "stop_reason": "timeout",
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-22/test_timeout_children_partial_0/timeout/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "print(42)"
+      ],
+      "started_utc": "2026-12-17T06:15:31.948552+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 10,
+      "owned_pgid": 13195,
+      "peak_sampled_aggregate_rss_bytes": 10027008,
+      "sampled_pids": [
+        13195
+      ],
+      "pid": 13195,
+      "seconds": 0.0348430419981014,
+      "artifact_bytes": 1024964633,
+      "free_disk_bytes": 289087459328,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-22/test_completion_failure_and_no0/ok/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "raise SystemExit(7)"
+      ],
+      "started_utc": "2026-12-17T06:15:32.004881+00:00",
+      "status": "failed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 10,
+      "owned_pgid": 13198,
+      "peak_sampled_aggregate_rss_bytes": 10354688,
+      "sampled_pids": [
+        13198
+      ],
+      "pid": 13198,
+      "seconds": 0.03140250000433298,
+      "artifact_bytes": 1024965496,
+      "free_disk_bytes": 289087455232,
+      "returncode": 7,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-22/test_completion_failure_and_no0/bad/state.json"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "started_utc": "2026-12-17T06:15:23.222579+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 600.0,
+      "owned_pgid": 13115,
+      "peak_sampled_aggregate_rss_bytes": 1369784320,
+      "sampled_pids": [
+        13115,
+        13189,
+        13210,
+        13230,
+        13234,
+        13265,
+        13268,
+        13324,
+        13334,
+        13345,
+        13355,
+        13365,
+        13368,
+        13424,
+        13434,
+        13444,
+        13454,
+        13464,
+        13467,
+        13523,
+        13534,
+        13544,
+        13554,
+        13564,
+        13567,
+        13623,
+        13633,
+        13643,
+        13654
+      ],
+      "pid": 13115,
+      "seconds": 109.36179424999864,
+      "artifact_bytes": 1024966133,
+      "free_disk_bytes": 289050660864,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "results/residual_replication_v004/jobs/full_tests/state.json"
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/residual_replication_v004/finalize.py"
+      ],
+      "started_utc": "2026-12-17T06:18:39.275286+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 300.0,
+      "owned_pgid": 14036,
+      "peak_sampled_aggregate_rss_bytes": 454737920,
+      "sampled_pids": [
+        14036
+      ],
+      "pid": 14036,
+      "seconds": 4.096050000000105,
+      "artifact_bytes": 1024976291,
+      "free_disk_bytes": 289089937408,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "results/residual_replication_v004/jobs/verification/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-u",
+        "-c",
+        "import subprocess,time,signal; signal.signal(signal.SIGTERM,signal.SIG_IGN); p=subprocess.Popen(['sleep','60']); print('child',p.pid,flush=True); time.sleep(60)"
+      ],
+      "started_utc": "2026-12-17T06:18:44.031592+00:00",
+      "status": "limited",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 0.5,
+      "owned_pgid": 14064,
+      "peak_sampled_aggregate_rss_bytes": 13697024,
+      "sampled_pids": [
+        14064,
+        14066
+      ],
+      "pid": 14064,
+      "seconds": 5.623308290996647,
+      "artifact_bytes": 1025207975,
+      "free_disk_bytes": 289089581056,
+      "returncode": -9,
+      "stop_reason": "timeout",
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-23/test_timeout_children_partial_0/timeout/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "print(42)"
+      ],
+      "started_utc": "2026-12-17T06:18:49.691927+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 10,
+      "owned_pgid": 14131,
+      "peak_sampled_aggregate_rss_bytes": 7471104,
+      "sampled_pids": [
+        14131
+      ],
+      "pid": 14131,
+      "seconds": 0.026196708000497892,
+      "artifact_bytes": 1025208836,
+      "free_disk_bytes": 289089511424,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-23/test_completion_failure_and_no0/ok/state.json"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "raise SystemExit(7)"
+      ],
+      "started_utc": "2026-12-17T06:18:49.733519+00:00",
+      "status": "failed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 10,
+      "owned_pgid": 14134,
+      "peak_sampled_aggregate_rss_bytes": 7323648,
+      "sampled_pids": [
+        14134
+      ],
+      "pid": 14134,
+      "seconds": 0.01992491599958157,
+      "artifact_bytes": 1025209700,
+      "free_disk_bytes": 289089507328,
+      "returncode": 7,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "/private/var/folders/71/br_33dt53n948nsmj9czsvr80000gn/T/pytest-of-zzanescott/pytest-23/test_completion_failure_and_no0/bad/state.json"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "started_utc": "2026-12-17T06:19:43.672426+00:00",
+      "status": "completed",
+      "rss_limit_bytes": 6442450944,
+      "timeout_seconds": 600.0,
+      "owned_pgid": 14342,
+      "peak_sampled_aggregate_rss_bytes": 1508704256,
+      "sampled_pids": [
+        14342,
+        14378,
+        14438,
+        14460,
+        14473,
+        14485,
+        14488,
+        14544,
+        14563,
+        14573,
+        14583,
+        14593,
+        14596,
+        14644,
+        14662,
+        14672,
+        14683,
+        14693,
+        14696,
+        14744,
+        14762,
+        14772,
+        14782,
+        14792,
+        14795,
+        14851,
+        14862,
+        14872,
+        14882
+      ],
+      "pid": 14342,
+      "seconds": 107.33282345900079,
+      "artifact_bytes": 1025212754,
+      "free_disk_bytes": 289056903168,
+      "returncode": 0,
+      "stop_reason": null,
+      "surviving_owned_pids": [],
+      "state_path": "results/residual_replication_v004/jobs/final_full_tests/state.json"
+    }
+  ],
+  "next_action": "None; finite plan complete",
+  "elapsed_seconds": 3816.869411,
+  "completed_utc": "2026-12-17T06:24:20.869411+00:00",
+  "remaining_fit_cap": 0,
+  "outcome": "No promotion; all quota procedures fail unmatched-call safety gates",
+  "pending_decisions": [],
+  "blockers": [],
+  "artifact_hashes": {
+    "experiments/residual_replication_v004/run.py": {
+      "bytes": 10174,
+      "sha256": "9a9c636b3dc08814cf0a62a03429c263718ee81f82163bacdba2d90b2d57b0f7"
+    },
+    "experiments/residual_replication_v004/supervise.py": {
+      "bytes": 5290,
+      "sha256": "54d7bde5d6fe87f4784f66fa99bc0c2507af307ee4b7241260099afb393e5771"
+    },
+    "experiments/residual_replication_v004/test_experiment.py": {
+      "bytes": 2974,
+      "sha256": "3d6ddd49f0e1e57847d5e002289b8cfd056967733cc2e82f9a7f363cb23346a6"
+    },
+    "experiments/residual_replication_v004/finalize.py": {
+      "bytes": 5792,
+      "sha256": "9cbd75a730da77f4e4a416c4a24be7100bdc8df5ba221659d479ed82551f3019"
+    },
+    "experiments/residual_replication_v004/plan.md": {
+      "bytes": 6830,
+      "sha256": "d901c0897917618ec64e301a52ec3e92cc35b3c723679f8f5032704d844f101e"
+    },
+    "experiments/residual_replication_v004/results.md": {
+      "bytes": 17218,
+      "sha256": "38a981c71454876212ef08bc6baf4bb54136fb14b7f05bc54af2f04071742c9e"
+    },
+    "experiments/residual_replication_v004/report.md": {
+      "bytes": 1622,
+      "sha256": "b3b5cee2407ba6a944305a1d7130c7658f121e1ae3451122c715b73e2195db2c"
+    },
+    "experiments/residual_replication_v004/evidence/models.json": {
+      "bytes": 5536,
+      "sha256": "7cd422eee17ecee1704953270cc771403727372eac82e2bdf0b758381ee3fc5f"
+    },
+    "experiments/residual_replication_v004/evidence/metrics.csv": {
+      "bytes": 10349,
+      "sha256": "821170faa997662993c97d528710c1b28f26e113f31d702ae031f7337a3347a3"
+    },
+    "experiments/residual_replication_v004/evidence/regional_metrics.csv": {
+      "bytes": 20603,
+      "sha256": "93ce0de7ec21bfe5ca5ec8cb69e40ac21d9da8c4c4ea0fe0f4f95c70a4e5fd14"
+    },
+    "experiments/residual_replication_v004/evidence/verification.json": {
+      "bytes": 1668,
+      "sha256": "3a932bd890257e76287578ffa0a9b18cc70aa43aeba4f71b8d495f3909b83fef"
+    },
+    "experiments/residual_replication_v004/evidence/unchanged_recommendation.json": {
+      "bytes": 467,
+      "sha256": "37e087cd2146be44b19d06441c17b00d9df983c904ec25754a6168cfa41708c3"
+    },
+    "experiments/residual_replication_v004/evidence/artifact_index.json": {
+      "bytes": 40752,
+      "sha256": "5ccc99b35ef6bcc55dcdcc4dc38cb8ad74362c5cf2f58d0f7e41bfa1736ab97e"
+    }
+  },
+  "fit_seeds": [
+    73,
+    73,
+    73,
+    73
+  ],
+  "configuration": {
+    "architecture": "residual preset1",
+    "parameters": 42531,
+    "window_radius": 160,
+    "loss": "cross-entropy",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "max_epochs": 20,
+    "patience": 4,
+    "batch_size": 128,
+    "cpu_threads": 1,
+    "device": "mps",
+    "test_scored": false
+  },
+  "final_verification": {
+    "source_scripts_preserved": true,
+    "live_owned_processes": [],
+    "full_tests": "184 passed, 2 subtests passed, 140 warnings",
+    "full_tests_seconds": 105.79,
+    "six_bundles_verified": true
+  },
+  "maximum_sampled_job_group_rss_bytes": 3064119296,
+  "artifact_bytes": 1025254599,
+  "cpu_brand": "Apple M3",
+  "python_version": "3.14.10",
+  "torch_version": "2.15.0"
+}

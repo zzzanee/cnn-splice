@@ -1,0 +1,54 @@
+{
+  "experiments/residual_replication_v004/run.py": {
+    "bytes": 10174,
+    "sha256": "9a9c636b3dc08814cf0a62a03429c263718ee81f82163bacdba2d90b2d57b0f7"
+  },
+  "experiments/residual_replication_v004/supervise.py": {
+    "bytes": 5290,
+    "sha256": "54d7bde5d6fe87f4784f66fa99bc0c2507af307ee4b7241260099afb393e5771"
+  },
+  "experiments/residual_replication_v004/test_experiment.py": {
+    "bytes": 2974,
+    "sha256": "3d6ddd49f0e1e57847d5e002289b8cfd056967733cc2e82f9a7f363cb23346a6"
+  },
+  "experiments/residual_replication_v004/finalize.py": {
+    "bytes": 5792,
+    "sha256": "9cbd75a730da77f4e4a416c4a24be7100bdc8df5ba221659d479ed82551f3019"
+  },
+  "experiments/residual_replication_v004/plan.md": {
+    "bytes": 6830,
+    "sha256": "d901c0897917618ec64e301a52ec3e92cc35b3c723679f8f5032704d844f101e"
+  },
+  "experiments/residual_replication_v004/results.md": {
+    "bytes": 17218,
+    "sha256": "38a981c71454876212ef08bc6baf4bb54136fb14b7f05bc54af2f04071742c9e"
+  },
+  "experiments/residual_replication_v004/report.md": {
+    "bytes": 1622,
+    "sha256": "b3b5cee2407ba6a944305a1d7130c7658f121e1ae3451122c715b73e2195db2c"
+  },
+  "experiments/residual_replication_v004/evidence/models.json": {
+    "bytes": 5536,
+    "sha256": "7cd422eee17ecee1704953270cc771403727372eac82e2bdf0b758381ee3fc5f"
+  },
+  "experiments/residual_replication_v004/evidence/metrics.csv": {
+    "bytes": 10349,
+    "sha256": "821170faa997662993c97d528710c1b28f26e113f31d702ae031f7337a3347a3"
+  },
+  "experiments/residual_replication_v004/evidence/regional_metrics.csv": {
+    "bytes": 20603,
+    "sha256": "93ce0de7ec21bfe5ca5ec8cb69e40ac21d9da8c4c4ea0fe0f4f95c70a4e5fd14"
+  },
+  "experiments/residual_replication_v004/evidence/verification.json": {
+    "bytes": 1668,
+    "sha256": "3a932bd890257e76287578ffa0a9b18cc70aa43aeba4f71b8d495f3909b83fef"
+  },
+  "experiments/residual_replication_v004/evidence/unchanged_recommendation.json": {
+    "bytes": 467,
+    "sha256": "37e087cd2146be44b19d06441c17b00d9df983c904ec25754a6168cfa41708c3"
+  },
+  "experiments/residual_replication_v004/evidence/artifact_index.json": {
+    "bytes": 40752,
+    "sha256": "5ccc99b35ef6bcc55dcdcc4dc38cb8ad74362c5cf2f58d0f7e41bfa1736ab97e"
+  }
+}
