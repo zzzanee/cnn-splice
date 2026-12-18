@@ -1,0 +1,2 @@
+# Experiment watchdogs only; existing production CLIs do not require this.
+psutil==7.2.2
