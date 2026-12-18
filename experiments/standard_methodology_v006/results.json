@@ -1,0 +1,889 @@
+{
+  "decision": "provisional development recipe: mined, window checkpoint selector; no default changed",
+  "promoted": true,
+  "candidate": "mined_s42_window",
+  "reasons": [],
+  "selection": {
+    "frozen_epoch": 1797556617.745152,
+    "candidate": "mined_s42_window",
+    "candidate_recipe": "mined",
+    "candidate_selector": "window",
+    "comparisons": {
+      "ce_s42_continuous": {
+        "pass_gate": false,
+        "failures": [
+          "acceptor recall safeguard"
+        ],
+        "mean_ap_gain": 0.00966968259121831,
+        "mean_f1_gain": 0.010797708347499713
+      },
+      "focal_s42_window": {
+        "pass_gate": false,
+        "failures": [
+          "minimum useful gain",
+          "donor ap safeguard",
+          "donor f1 safeguard",
+          "donor recall safeguard",
+          "donor unmatched limit",
+          "acceptor ap safeguard",
+          "acceptor f1 safeguard",
+          "acceptor recall safeguard",
+          "pooled unmatched limit",
+          "region0 donor F1 safeguard",
+          "region0 acceptor F1 safeguard",
+          "region1 donor F1 safeguard",
+          "region1 acceptor F1 safeguard",
+          "region2 acceptor F1 safeguard"
+        ],
+        "mean_ap_gain": -0.10863339251058024,
+        "mean_f1_gain": -0.10129431183308113
+      },
+      "focal_s42_continuous": {
+        "pass_gate": false,
+        "failures": [
+          "minimum useful gain",
+          "donor ap safeguard",
+          "donor f1 safeguard",
+          "donor recall safeguard",
+          "region0 donor F1 safeguard",
+          "region1 donor F1 safeguard",
+          "region2 acceptor F1 safeguard"
+        ],
+        "mean_ap_gain": -0.016714946796311803,
+        "mean_f1_gain": -0.023826496924576113
+      },
+      "mined_s42_window": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.06306578245928612,
+        "mean_f1_gain": 0.06281923164872044
+      },
+      "mined_s42_continuous": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.06306578245928612,
+        "mean_f1_gain": 0.06281923164872044
+      }
+    },
+    "assessment_opened": true,
+    "assessment_models": [
+      "ce_s42_window",
+      "ce_s42_continuous",
+      "focal_s42_window",
+      "focal_s42_continuous",
+      "mined_s42_window",
+      "mined_s42_continuous",
+      "historical_residual",
+      "historical_attention",
+      "ce_s73_window",
+      "mined_s73_window",
+      "ce_s101_window",
+      "mined_s101_window"
+    ],
+    "artifact_hashes": {
+      "ce_s42_window": "c36abcd960e0ebc05e2ce85139797192a3e9f9b1292842adc377c9a83a5c5873",
+      "ce_s42_continuous": "c9e63ee4b463be4d3d5bcfc9ae5d615d5bf8a759c24a3180b5e8ffc086257d8c",
+      "focal_s42_window": "8c4dac1b7e98d435d2f48170c73ea96fb60fd99cd758f42e60f0f80e4446e530",
+      "focal_s42_continuous": "c5e2815417b48b31184be205759e30c3c29f01c116f34e76729207b68bde0345",
+      "mined_s42_window": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc",
+      "mined_s42_continuous": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc",
+      "historical_residual": "9e913f158309dd8de4fcb76b1c0ef0f5bbfad25be01056eed556b1b4188dac2b",
+      "historical_attention": "91cc32a1d21f718b6368cbe8e6709e4aa2717e6473912fc016fcbc5f429a44b2",
+      "ce_s73_window": "3798685a7afd3f8dc40488120d73bc6da4dd399aef7d20d7b08c4533f7099997",
+      "mined_s73_window": "88d5086059d2f42570da481917e4d121f5ac13c1837f5b0d152d355b32520c96",
+      "ce_s101_window": "76bf5115ff95f139f36c1cef9c180c27b45f48058bc77baa0b871b72f424611c",
+      "mined_s101_window": "31e6a08af0487a3109e5ebcdbc741e2dc483ad66a2a02a181dbf2d189da5cd69"
+    },
+    "threshold_hashes": {
+      "ce_s42_window": "0d61e01fe981d94ac5cb79c7ed3bf24f93d69ede3b8c126e484bf505156f1e9c",
+      "ce_s42_continuous": "f5b37f79554a93c4841968b3d8828b8e3a4fdfd5ddad7920d6e4cf1e5889e005",
+      "focal_s42_window": "e5614865559f2c86694e7784c1cc2f429356a2569c6cb3a6345ba4b3e88ef304",
+      "focal_s42_continuous": "c4100dd139cd6e8fcf3d089f88a249b0dd2b1128e9d79981ecd1e532fb2d6d72",
+      "mined_s42_window": "5f9c0019b0d418e51cb076dd8eae4e09239d2c26561f31d0d152b9f1192a0992",
+      "mined_s42_continuous": "5f9c0019b0d418e51cb076dd8eae4e09239d2c26561f31d0d152b9f1192a0992",
+      "historical_residual": "a3b9badb3783dd2169211a77df97325cf4b5c5554934e433113013ae61376716",
+      "historical_attention": "bc8ea4c8e9bd0c614c81fbe1e544a69f2a2ea442314d279ba33aa81657be93ae",
+      "ce_s73_window": "1c1220f12e65ed32c7ea492d70410a80825760cf600d480738a2c20120b1a42f",
+      "mined_s73_window": "6c1de2251bd881928a2e69e52f7d1d5ed6521559e8e24d27513dcf8d73642cd3",
+      "ce_s101_window": "4091a286e9ed183214aebd401a5e2fb2af42d0ed724cffc0ee5225bd9aeb3ad5",
+      "mined_s101_window": "941e9d84e1e376784fab9e5bba824bbceacfe695147afd48b9bbe72ec5a24afd"
+    },
+    "selection_metrics_hashes": {
+      "ce_s42_window": "45b834fddca843645cadfe71155e620c268455b29160253f1517a3541078bd92",
+      "ce_s42_continuous": "074f21c52bafd1a99ff68fbedba29f09cca512655fbe377e490b440a549b8b1f",
+      "focal_s42_window": "3e9da5e2362dfd244f9bc2e411a3b0e2af8e261aba5852c2d66d724f148321e7",
+      "focal_s42_continuous": "b62bd2dbf9f03e873671e9fd4f4b74414bce238a2fbc1b876a16412afad233f8",
+      "mined_s42_window": "3e00cf08bfe58802e113e36d54a9af8b484889894076191da5b4013fc1875b33",
+      "mined_s42_continuous": "3e00cf08bfe58802e113e36d54a9af8b484889894076191da5b4013fc1875b33",
+      "historical_residual": "a1198e17d7f0946042e32e6146ea092ac98e7cd537cf0f19558005286d54ad31",
+      "historical_attention": "24d971b5e3770880f84bb8f688a616cc1ac3151643e18fde1085cedf5d7ebcc3",
+      "ce_s73_window": "beea5143b2f54fee0e4780300ebb54198d856d49b94a6dc76e7b39ff2821b598",
+      "mined_s73_window": "88fcbf9e1bbfe0b716aa1941e066174e60bdd9046e983eb96469df49299e6d42",
+      "ce_s101_window": "3a36020bc1e7d6720bbb51f27986f847e4b46f74528caf7aabaca6c0b1e0e894",
+      "mined_s101_window": "5b19bd92e607444ba2f104e333944a1e782f963bf2a8e6bdbe66add9652e1f9c"
+    },
+    "replication_status": "paired seeds73/101 complete",
+    "assessment_frozen_epoch": 1797561323.40837,
+    "assessment_completed_epoch": 1797562229.971057
+  },
+  "assessment_gates_vs_seed42_control": {
+    "ce_s42_continuous": {
+      "pass_gate": false,
+      "failures": [
+        "donor recall safeguard",
+        "acceptor recall safeguard"
+      ],
+      "mean_ap_gain": 0.0085552424555278,
+      "mean_f1_gain": 0.01701011873757219
+    },
+    "focal_s42_window": {
+      "pass_gate": false,
+      "failures": [
+        "minimum useful gain",
+        "donor ap safeguard",
+        "donor f1 safeguard",
+        "donor recall safeguard",
+        "donor unmatched limit",
+        "acceptor ap safeguard",
+        "acceptor f1 safeguard",
+        "acceptor recall safeguard",
+        "acceptor unmatched limit",
+        "pooled unmatched limit",
+        "region0 donor F1 safeguard",
+        "region0 acceptor F1 safeguard",
+        "region1 donor F1 safeguard",
+        "region1 acceptor F1 safeguard",
+        "region2 donor F1 safeguard",
+        "region2 acceptor F1 safeguard"
+      ],
+      "mean_ap_gain": -0.14803406606621344,
+      "mean_f1_gain": -0.12370732329145367
+    },
+    "focal_s42_continuous": {
+      "pass_gate": false,
+      "failures": [
+        "minimum useful gain",
+        "donor ap safeguard",
+        "donor f1 safeguard",
+        "donor recall safeguard",
+        "acceptor recall safeguard",
+        "region0 donor F1 safeguard",
+        "region1 donor F1 safeguard",
+        "region2 donor F1 safeguard"
+      ],
+      "mean_ap_gain": -0.02330889215445503,
+      "mean_f1_gain": -0.01893538844080822
+    },
+    "mined_s42_window": {
+      "pass_gate": true,
+      "failures": [],
+      "mean_ap_gain": 0.0792094711552993,
+      "mean_f1_gain": 0.09187106941181888
+    },
+    "mined_s42_continuous": {
+      "pass_gate": true,
+      "failures": [],
+      "mean_ap_gain": 0.0792094711552993,
+      "mean_f1_gain": 0.09187106941181888
+    },
+    "historical_residual": {
+      "pass_gate": false,
+      "failures": [
+        "minimum useful gain",
+        "donor ap safeguard",
+        "donor f1 safeguard",
+        "donor recall safeguard",
+        "donor unmatched limit",
+        "acceptor ap safeguard",
+        "acceptor f1 safeguard",
+        "acceptor recall safeguard",
+        "acceptor unmatched limit",
+        "pooled unmatched limit",
+        "region0 donor F1 safeguard",
+        "region0 acceptor F1 safeguard",
+        "region1 donor F1 safeguard",
+        "region1 acceptor F1 safeguard",
+        "region2 donor F1 safeguard",
+        "region2 acceptor F1 safeguard"
+      ],
+      "mean_ap_gain": -0.0841180233889054,
+      "mean_f1_gain": -0.06599918427496343
+    },
+    "historical_attention": {
+      "pass_gate": false,
+      "failures": [
+        "minimum useful gain",
+        "donor f1 safeguard",
+        "donor recall safeguard",
+        "acceptor ap safeguard",
+        "acceptor f1 safeguard",
+        "acceptor unmatched limit",
+        "pooled unmatched limit",
+        "region0 acceptor F1 safeguard",
+        "region1 donor F1 safeguard",
+        "region1 acceptor F1 safeguard"
+      ],
+      "mean_ap_gain": -0.03598557323066437,
+      "mean_f1_gain": -0.031025841533417864
+    },
+    "ce_s73_window": {
+      "pass_gate": false,
+      "failures": [
+        "minimum useful gain",
+        "donor ap safeguard",
+        "donor f1 safeguard",
+        "donor recall safeguard",
+        "acceptor ap safeguard",
+        "region0 donor F1 safeguard",
+        "region0 acceptor F1 safeguard",
+        "region1 acceptor F1 safeguard"
+      ],
+      "mean_ap_gain": -0.035141347794469646,
+      "mean_f1_gain": -0.02047967748509727
+    },
+    "mined_s73_window": {
+      "pass_gate": true,
+      "failures": [],
+      "mean_ap_gain": 0.06613107592158907,
+      "mean_f1_gain": 0.07571099289870836
+    },
+    "ce_s101_window": {
+      "pass_gate": false,
+      "failures": [
+        "minimum useful gain",
+        "acceptor ap safeguard",
+        "acceptor f1 safeguard",
+        "acceptor recall safeguard",
+        "region0 acceptor F1 safeguard",
+        "region1 acceptor F1 safeguard"
+      ],
+      "mean_ap_gain": -0.04485242901033315,
+      "mean_f1_gain": -0.022488112344783928
+    },
+    "mined_s101_window": {
+      "pass_gate": true,
+      "failures": [],
+      "mean_ap_gain": 0.0692939948547382,
+      "mean_f1_gain": 0.07933140231512181
+    }
+  },
+  "paired_confirmation": [
+    {
+      "candidate": "mined_s42_window",
+      "control": "ce_s42_window",
+      "pass_gate": true,
+      "failures": [],
+      "mean_ap_gain": 0.0792094711552993,
+      "mean_f1_gain": 0.09187106941181888
+    },
+    {
+      "candidate": "mined_s73_window",
+      "control": "ce_s73_window",
+      "pass_gate": true,
+      "failures": [],
+      "mean_ap_gain": 0.10127242371605871,
+      "mean_f1_gain": 0.09619067038380563
+    },
+    {
+      "candidate": "mined_s101_window",
+      "control": "ce_s101_window",
+      "pass_gate": true,
+      "failures": [],
+      "mean_ap_gain": 0.11414642386507134,
+      "mean_f1_gain": 0.10181951465990574
+    }
+  ],
+  "timing": {
+    "hardware": "Apple M3 MacBook Air, 16GiB unified RAM",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "request_length": 10000,
+    "warmups": 1,
+    "repetitions": 3,
+    "rows": [
+      {
+        "name": "ce_s42_window",
+        "repetitions_seconds": [
+          1.0433987500000512,
+          1.0529841669922462,
+          1.0437278339959448
+        ],
+        "median_seconds": 1.0437278339959448,
+        "model_load_seconds": 0.12390187500568572,
+        "first_complete_warmup_seconds": 1.0524390829959884,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 7.152557373046875e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 121,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "c36abcd960e0ebc05e2ce85139797192a3e9f9b1292842adc377c9a83a5c5873"
+      },
+      {
+        "name": "ce_s42_continuous",
+        "repetitions_seconds": [
+          1.0482658749970142,
+          1.0353985830006422,
+          1.05529612499231
+        ],
+        "median_seconds": 1.0482658749970142,
+        "model_load_seconds": 0.023525208001956344,
+        "first_complete_warmup_seconds": 1.0617215419915738,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 1.430511474609375e-06,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 96,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "c9e63ee4b463be4d3d5bcfc9ae5d615d5bf8a759c24a3180b5e8ffc086257d8c"
+      },
+      {
+        "name": "focal_s42_window",
+        "repetitions_seconds": [
+          1.0381873330043163,
+          1.0323566250008298,
+          1.0483178330032388
+        ],
+        "median_seconds": 1.0381873330043163,
+        "model_load_seconds": 0.025116707998677157,
+        "first_complete_warmup_seconds": 1.0402559999929508,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 4.76837158203125e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 122,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "8c4dac1b7e98d435d2f48170c73ea96fb60fd99cd758f42e60f0f80e4446e530"
+      },
+      {
+        "name": "focal_s42_continuous",
+        "repetitions_seconds": [
+          1.068327834000229,
+          1.0360049590090057,
+          1.0485793749976438
+        ],
+        "median_seconds": 1.0485793749976438,
+        "model_load_seconds": 0.02461991699237842,
+        "first_complete_warmup_seconds": 1.0782747920020483,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 9.5367431640625e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 97,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "c5e2815417b48b31184be205759e30c3c29f01c116f34e76729207b68bde0345"
+      },
+      {
+        "name": "mined_s42_window",
+        "repetitions_seconds": [
+          1.0464257089915918,
+          1.043139750006958,
+          1.054690083998139
+        ],
+        "median_seconds": 1.0464257089915918,
+        "model_load_seconds": 0.02413712500128895,
+        "first_complete_warmup_seconds": 1.0496108339866623,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 9.5367431640625e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 86,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc"
+      },
+      {
+        "name": "mined_s42_continuous",
+        "repetitions_seconds": [
+          1.041480625004624,
+          1.0464133329951437,
+          1.045419750007568
+        ],
+        "median_seconds": 1.045419750007568,
+        "model_load_seconds": 0.02327095800137613,
+        "first_complete_warmup_seconds": 1.0471798329963349,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 9.5367431640625e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 86,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc"
+      },
+      {
+        "name": "historical_residual",
+        "repetitions_seconds": [
+          1.0605377910105744,
+          1.0507225419860333,
+          1.0492906250001397
+        ],
+        "median_seconds": 1.0507225419860333,
+        "model_load_seconds": 0.02338679200329352,
+        "first_complete_warmup_seconds": 1.0511381249962142,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 9.5367431640625e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 121,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "9e913f158309dd8de4fcb76b1c0ef0f5bbfad25be01056eed556b1b4188dac2b"
+      },
+      {
+        "name": "historical_attention",
+        "repetitions_seconds": [
+          1.1799184999981662,
+          1.1822432920016581,
+          1.1894589590083342
+        ],
+        "median_seconds": 1.1822432920016581,
+        "model_load_seconds": 0.04002874999423511,
+        "first_complete_warmup_seconds": 1.2200110840058187,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 9.5367431640625e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 133,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "91cc32a1d21f718b6368cbe8e6709e4aa2717e6473912fc016fcbc5f429a44b2"
+      },
+      {
+        "name": "ce_s73_window",
+        "repetitions_seconds": [
+          1.041267082997365,
+          1.0333515419915784,
+          1.037475874996744
+        ],
+        "median_seconds": 1.037475874996744,
+        "model_load_seconds": 0.023304417001781985,
+        "first_complete_warmup_seconds": 1.0430926249973709,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 9.5367431640625e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 116,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "3798685a7afd3f8dc40488120d73bc6da4dd399aef7d20d7b08c4533f7099997"
+      },
+      {
+        "name": "mined_s73_window",
+        "repetitions_seconds": [
+          1.0426044169871602,
+          1.0591937499993946,
+          1.049881541999639
+        ],
+        "median_seconds": 1.049881541999639,
+        "model_load_seconds": 0.023710749999736436,
+        "first_complete_warmup_seconds": 1.0586980410007527,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 1.430511474609375e-06,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 83,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "88d5086059d2f42570da481917e4d121f5ac13c1837f5b0d152d355b32520c96"
+      },
+      {
+        "name": "ce_s101_window",
+        "repetitions_seconds": [
+          1.0332583330018679,
+          1.039464000001317,
+          1.0471560840087477
+        ],
+        "median_seconds": 1.039464000001317,
+        "model_load_seconds": 0.024099750007735565,
+        "first_complete_warmup_seconds": 1.058526749999146,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 9.5367431640625e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 99,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "76bf5115ff95f139f36c1cef9c180c27b45f48058bc77baa0b871b72f424611c"
+      },
+      {
+        "name": "mined_s101_window",
+        "repetitions_seconds": [
+          1.0309894169913605,
+          1.042889541000477,
+          1.0403069159947336
+        ],
+        "median_seconds": 1.0403069159947336,
+        "model_load_seconds": 0.023612832999788225,
+        "first_complete_warmup_seconds": 1.0464835000020685,
+        "cpu_weights_script_max_logit_error": 0.0,
+        "cpu_mps_max_logit_error": 9.5367431640625e-07,
+        "coverage": {
+          "requested_strand_positions": 20000,
+          "scored_strand_positions": 19362,
+          "sequence_end": 638,
+          "ambiguous": 0
+        },
+        "call_count": 79,
+        "query_sha256": "b878d9a59f403dab6684223014c84265a0d52f6c072d71d7b41f7ef7d5c24df0",
+        "query": "NC_003284.9:2000001-2010000 cropped",
+        "backend": "native Apple MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "includes": "validation, uppercasing, encoding, both strands, scoring, motifs, coverage and all five profile call lists",
+        "excludes": "model loading, process/import startup, reference lookup, disk IO; no score cache",
+        "model_sha256": "31e6a08af0487a3109e5ebcdbc741e2dc483ad66a2a02a181dbf2d189da5cd69"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "role": "tune",
+      "region": 0,
+      "start": 1000001,
+      "end": 1200000,
+      "reference_sites": {
+        "donor": 249,
+        "acceptor": 247
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.350955,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 45,
+      "genes_per_100kb": 22.5,
+      "intron_length_quantiles": [
+        41.0,
+        49.0,
+        107.0,
+        370.0,
+        5372.0
+      ],
+      "introns_unique_coordinate_pairs": 251
+    },
+    {
+      "role": "tune",
+      "region": 1,
+      "start": 6000001,
+      "end": 6200000,
+      "reference_sites": {
+        "donor": 257,
+        "acceptor": 255
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.346955,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 86,
+      "genes_per_100kb": 43.0,
+      "intron_length_quantiles": [
+        41.0,
+        48.0,
+        55.5,
+        263.5,
+        5029.0
+      ],
+      "introns_unique_coordinate_pairs": 262
+    },
+    {
+      "role": "tune",
+      "region": 2,
+      "start": 11000001,
+      "end": 11200000,
+      "reference_sites": {
+        "donor": 293,
+        "acceptor": 291
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.3494,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 75,
+      "genes_per_100kb": 37.5,
+      "intron_length_quantiles": [
+        40.0,
+        48.0,
+        57.5,
+        193.5,
+        11630.0
+      ],
+      "introns_unique_coordinate_pairs": 296
+    },
+    {
+      "role": "select",
+      "region": 0,
+      "start": 2000001,
+      "end": 2200000,
+      "reference_sites": {
+        "donor": 183,
+        "acceptor": 182
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.350645,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 61,
+      "genes_per_100kb": 30.5,
+      "intron_length_quantiles": [
+        42.0,
+        49.0,
+        57.5,
+        287.75,
+        7099.0
+      ],
+      "introns_unique_coordinate_pairs": 186
+    },
+    {
+      "role": "select",
+      "region": 1,
+      "start": 7000001,
+      "end": 7200000,
+      "reference_sites": {
+        "donor": 210,
+        "acceptor": 208
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.34398,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 58,
+      "genes_per_100kb": 29.0,
+      "intron_length_quantiles": [
+        40.0,
+        47.0,
+        52.0,
+        244.0,
+        5286.0
+      ],
+      "introns_unique_coordinate_pairs": 213
+    },
+    {
+      "role": "select",
+      "region": 2,
+      "start": 12000001,
+      "end": 12200000,
+      "reference_sites": {
+        "donor": 204,
+        "acceptor": 204
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.35141,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 81,
+      "genes_per_100kb": 40.5,
+      "intron_length_quantiles": [
+        41.0,
+        47.0,
+        55.0,
+        251.0,
+        7669.0
+      ],
+      "introns_unique_coordinate_pairs": 205
+    },
+    {
+      "role": "assessment",
+      "region": 0,
+      "start": 3000001,
+      "end": 3200000,
+      "reference_sites": {
+        "donor": 228,
+        "acceptor": 226
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.362085,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 74,
+      "genes_per_100kb": 37.0,
+      "intron_length_quantiles": [
+        41.0,
+        48.0,
+        53.0,
+        212.75,
+        2961.0
+      ],
+      "introns_unique_coordinate_pairs": 232
+    },
+    {
+      "role": "assessment",
+      "region": 1,
+      "start": 9000001,
+      "end": 9200000,
+      "reference_sites": {
+        "donor": 179,
+        "acceptor": 178
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.34876,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 80,
+      "genes_per_100kb": 40.0,
+      "intron_length_quantiles": [
+        41.0,
+        48.0,
+        86.5,
+        375.75,
+        6267.0
+      ],
+      "introns_unique_coordinate_pairs": 184
+    },
+    {
+      "role": "assessment",
+      "region": 2,
+      "start": 15000001,
+      "end": 15200000,
+      "reference_sites": {
+        "donor": 227,
+        "acceptor": 224
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.35888,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 72,
+      "genes_per_100kb": 36.0,
+      "intron_length_quantiles": [
+        41.0,
+        48.0,
+        58.0,
+        318.5,
+        20089.0
+      ],
+      "introns_unique_coordinate_pairs": 231
+    }
+  ],
+  "cohorts": {
+    "train": {
+      "original_rows": 272338,
+      "rows": 272286,
+      "exact_panel_context_removed": 52,
+      "context_overlap_removed": 0,
+      "labels": {
+        "none": 136853,
+        "donor": 67746,
+        "acceptor": 67687
+      },
+      "sha256": "fedc09850e6142bf1af10e2aef86e69d90f118a22eac6ed9d6450a8654db81fe"
+    },
+    "validation": {
+      "original_rows": 78132,
+      "rows": 69986,
+      "exact_panel_context_removed": 8128,
+      "context_overlap_removed": 8140,
+      "labels": {
+        "none": 36422,
+        "donor": 16815,
+        "acceptor": 16749
+      },
+      "sha256": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482"
+    }
+  },
+  "protected_files_verified": 137
+}

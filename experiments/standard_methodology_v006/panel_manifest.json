@@ -1,0 +1,254 @@
+{
+  "reference": {
+    "fasta_sha256": "739d1fb774ef9f5a2de12fd16de3e559201d00d69502b7013d820584d9369220",
+    "annotation_sha256": "8d5ee9ffb5d33868b28f9c4471dacf6d014139dc04563cac2836cf4e96455544",
+    "audit_sha256": "5e1c98a9266f885c0e0147755f88c96af3524819f9f739314ac904534a3abaa0",
+    "features_sha256": "38c1f41ea2dd098b098b32e73a7e237e82a8125cc22bacb1587c4334a73f0cd2",
+    "transcript_feature": "mRNA,piRNA,ncRNA,transcript,tRNA,miRNA,lncRNA,snoRNA,primary_transcript,pseudogenic_tRNA,antisense_RNA,snRNA,rRNA,scRNA,pseudogenic_rRNA",
+    "counts": {
+      "duplicate_transcript_sites": 139901,
+      "unique_sites": 225213
+    },
+    "chromosomes": {
+      "train": [
+        "NC_003279.8",
+        "NC_003280.10",
+        "NC_003281.10",
+        "NC_003282.8"
+      ],
+      "validation": [
+        "NC_003284.9"
+      ],
+      "test": [
+        "NC_003283.11"
+      ]
+    }
+  },
+  "coordinate_contract": "1-based inclusive, original strand; donor/acceptor first/last intronic base in transcript orientation; zero-base match tolerance",
+  "chromosome": "NC_003284.9",
+  "panels": [
+    {
+      "role": "tune",
+      "region": 0,
+      "start": 1000001,
+      "end": 1200000,
+      "reference_sites": {
+        "donor": 249,
+        "acceptor": 247
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.350955,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 45,
+      "genes_per_100kb": 22.5,
+      "intron_length_quantiles": [
+        41.0,
+        49.0,
+        107.0,
+        370.0,
+        5372.0
+      ],
+      "introns_unique_coordinate_pairs": 251
+    },
+    {
+      "role": "tune",
+      "region": 1,
+      "start": 6000001,
+      "end": 6200000,
+      "reference_sites": {
+        "donor": 257,
+        "acceptor": 255
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.346955,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 86,
+      "genes_per_100kb": 43.0,
+      "intron_length_quantiles": [
+        41.0,
+        48.0,
+        55.5,
+        263.5,
+        5029.0
+      ],
+      "introns_unique_coordinate_pairs": 262
+    },
+    {
+      "role": "tune",
+      "region": 2,
+      "start": 11000001,
+      "end": 11200000,
+      "reference_sites": {
+        "donor": 293,
+        "acceptor": 291
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.3494,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 75,
+      "genes_per_100kb": 37.5,
+      "intron_length_quantiles": [
+        40.0,
+        48.0,
+        57.5,
+        193.5,
+        11630.0
+      ],
+      "introns_unique_coordinate_pairs": 296
+    },
+    {
+      "role": "select",
+      "region": 0,
+      "start": 2000001,
+      "end": 2200000,
+      "reference_sites": {
+        "donor": 183,
+        "acceptor": 182
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.350645,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 61,
+      "genes_per_100kb": 30.5,
+      "intron_length_quantiles": [
+        42.0,
+        49.0,
+        57.5,
+        287.75,
+        7099.0
+      ],
+      "introns_unique_coordinate_pairs": 186
+    },
+    {
+      "role": "select",
+      "region": 1,
+      "start": 7000001,
+      "end": 7200000,
+      "reference_sites": {
+        "donor": 210,
+        "acceptor": 208
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.34398,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 58,
+      "genes_per_100kb": 29.0,
+      "intron_length_quantiles": [
+        40.0,
+        47.0,
+        52.0,
+        244.0,
+        5286.0
+      ],
+      "introns_unique_coordinate_pairs": 213
+    },
+    {
+      "role": "select",
+      "region": 2,
+      "start": 12000001,
+      "end": 12200000,
+      "reference_sites": {
+        "donor": 204,
+        "acceptor": 204
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.35141,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 81,
+      "genes_per_100kb": 40.5,
+      "intron_length_quantiles": [
+        41.0,
+        47.0,
+        55.0,
+        251.0,
+        7669.0
+      ],
+      "introns_unique_coordinate_pairs": 205
+    },
+    {
+      "role": "assessment",
+      "region": 0,
+      "start": 3000001,
+      "end": 3200000,
+      "reference_sites": {
+        "donor": 228,
+        "acceptor": 226
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.362085,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 74,
+      "genes_per_100kb": 37.0,
+      "intron_length_quantiles": [
+        41.0,
+        48.0,
+        53.0,
+        212.75,
+        2961.0
+      ],
+      "introns_unique_coordinate_pairs": 232
+    },
+    {
+      "role": "assessment",
+      "region": 1,
+      "start": 9000001,
+      "end": 9200000,
+      "reference_sites": {
+        "donor": 179,
+        "acceptor": 178
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.34876,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 80,
+      "genes_per_100kb": 40.0,
+      "intron_length_quantiles": [
+        41.0,
+        48.0,
+        86.5,
+        375.75,
+        6267.0
+      ],
+      "introns_unique_coordinate_pairs": 184
+    },
+    {
+      "role": "assessment",
+      "region": 2,
+      "start": 15000001,
+      "end": 15200000,
+      "reference_sites": {
+        "donor": 227,
+        "acceptor": 224
+      },
+      "ambiguous_or_end_positions": 0,
+      "gc": 0.35888,
+      "cross_role_context_exclusions": 0,
+      "overlapping_genes": 72,
+      "genes_per_100kb": 36.0,
+      "intron_length_quantiles": [
+        41.0,
+        48.0,
+        58.0,
+        318.5,
+        20089.0
+      ],
+      "introns_unique_coordinate_pairs": 231
+    }
+  ],
+  "roles": "train I-IV; sampled validation X minus continuous panels/context; tune/select/assessment X disjoint; all development",
+  "checkpoint_screen": "first50000 bases of each select region",
+  "eligibility_artifacts": {
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/assessment_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/assessment_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/assessment_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/select_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/select_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/select_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+  },
+  "annotation_unmatched": "not verified biological errors",
+  "untouched_test": "None proven locally. Do not score V or claim other preconsulted species untouched. Need newly acquired independently held-out reference/annotations or prospective independent experimental data with documented provenance, reserved before development; only v009 may open locked outcomes.",
+  "source_audit_sha256": "4e6a8adfb67f067e4b2c8d2b1bc00845f2ef092f8006e2c2ceee92c4ee9c3b71"
+}

@@ -1,0 +1,11 @@
+# Execution notes (append-only)
+
+- 00:00:44Z invocation, 05:00:44Z deadline; heavy stop04:35:44Z.
+- Initial preparation was an incomplete infrastructure attempt (SIGSEGV during CPU TorchScript load, Python3.14, default torch thread count). No scores/fits were produced. Empty panels directory preserved as `panels_failed_attempt1`; failed supervised job retained. Retry sets prescribed CPU threads=1 and succeeds. Original clock unchanged.
+- Before new fit stages: unsupported-stratum predictive metrics are explicitly null when no reference positives exist. The already-running baseline process retains its original metric representation; final export writes separate normalized metric copies without overwriting raw files, scores, thresholds or frozen hashes. Counts remain available. No supported primary metric or selection gate changes.
+- Mining is conservatively limited to replacing existing `background` category rows (at most25% within each donor/acceptor motif combination). Hard-GT/AG categories are unchanged. This satisfies the prespecified at-most25%-of-none cap while isolating model-mined background rather than repeating prior failed quota changes.
+- Scientific code at invocation and pre-fit are recorded separately; final source hashes in manifest. No previous outcome table was inspected to modify selection rules. Selection is based only on the prospective tune/select roles.
+
+- 2026-12-18T00:47:47.033046+00:00: Independent pre-mined-fit guard checked all 12,000 mined contexts against historical V raw window sequences and all supported positive contexts genome-wide: zero conflicts. No V model inference/outcomes. Guard ran as a bounded five-second CPU audit while CE training was active, not as concurrent heavy training/timing. Reproduction now enforces this audit before a mined fit. Data, thresholds, budgets and candidate rules are unchanged.
+
+- 2026-12-18T02:57:36.327802+00:00: All seven scientific fits and assessment completed. First final-suite run hit its supervised 300s bound in the new mining test (an invariant chromosome set was rebuilt per row). Hoisted this set without removing assertions; full-suite retry is a fresh supervised job, preserving the timed-out log and original clock. Verified timings are reused unchanged.
