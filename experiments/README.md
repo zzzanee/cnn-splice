@@ -10,8 +10,9 @@ Datasets, reference genomes, weights and large runtime outputs remain local unde
 or training; follow each experiment's README/report and verify its input hashes.
 
 To avoid redundant repository bulk, exhaustive `artifact_index.json` inventories,
-v005's raw API responses and inventory/progress snapshots, v004's copied historical
-trainer source, and v006's verbose `manifest.json` also remain local and ignored.
+v005's full `results.json`, upstream README copy, raw API responses and inventory/progress snapshots,
+v004's copied historical trainer source, and v006's verbose `manifest.json` also
+remain local and ignored. v005's comparison metrics are kept in `results.csv`.
 Links to these files in historical reports refer to the original local run records;
 those records have not been deleted or rewritten. Retain them separately when
 backing up an experiment. Compact results and handoff files remain versioned.

@@ -71,9 +71,11 @@ splice_dataset.csv
 /experiments/*/artifact_index.json
 /experiments/*/evidence/artifact_index.json
 /experiments/model_comparison_v005/inventory.json
+/experiments/model_comparison_v005/results.json
 /experiments/model_comparison_v005/progress.json
 /experiments/model_comparison_v005/splicebert_api.json
 /experiments/model_comparison_v005/splicebert_search.json
 /experiments/model_comparison_v005/splicebert_zenodo.json
+/experiments/model_comparison_v005/splicebert_upstream.md
 /experiments/residual_replication_v004/evidence/head_train_cnn.py
 /experiments/standard_methodology_v006/manifest.json
