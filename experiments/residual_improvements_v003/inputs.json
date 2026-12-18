@@ -1,0 +1,16 @@
+{
+  "data/prepared/scanner_sampling_v002_legacy/c_briggsae/CGC2/windows.csv": "c5660fa90e7d8f7cb9f15a8ae7ddc1e0af130c540b026b7476a04bf3d22da9af",
+  "data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/windows.csv": "aad2682db5cab92de93ae32d13d1a49d1932bd6a2b2df4203f543118bbec2acd",
+  "results/scanner_pilot_v001/within/splits.json": "cd089b6061111106d37196c0f285e25f2ec83161e3cffc0f039b88d67ecf8a30",
+  "data/c_briggsae/genome.fna": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+  "data/c_briggsae/annotation.gff3": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890",
+  "results/scanner_pilot_v001/within/reference_w160/sites.csv": "5ef4de656222282577b5e6eab058fe22765531eef48e6c935235a58190d1734a",
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/model.ts": "d659decffed46d5c429327c9bbef6e1c7a0209e44167f490d166b669e156592d",
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/metadata.json": "05bb4c13568060618d80ee7e1c9cda9959a9979b1ad0f39e043455bb704579f9",
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/weights.pt": "259f40326ed8e18377d637be7d960e0c29cf7605183dc5316a19e77308b735d0",
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s42/training_history.csv": "7fe46c30c84bdc159d14d8c1a5927c422ba7eb13ad2bc305e54dcfe308af9aeb",
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/model.ts": "98ec8569747e413e24c9ec8bf5cb1a7c64af8fb6771cf2c0f1be31fb4fe23845",
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/metadata.json": "b42c74a157f5c6b9fab02f0ef510e4524f6387b2c44f93393b39546368d60105",
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/weights.pt": "705c406c8e465262c3a8a35beca60fc001458a4ef6eb36c44d928cda0f218bf2",
+  "results/scanner_pilot_v001/within/models/c_briggsae/CGC2/residual_w160_s73/training_history.csv": "065955e4678900ac18905933bd07044c53bed00262959dd24c88afdf22220831"
+}

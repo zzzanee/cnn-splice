@@ -29,6 +29,41 @@ pooled donor F1 but reduced acceptor recall/F1 in the one-seed follow-up; it is 
 an unconditional model promotion. Discovery/high-confidence reuse sensitive/selective
 profiles with the existing 99% recall / 90% annotation-relative precision targets.
 
+## Residual training experiments
+
+[v003](../experiments/residual_improvements_v003/report.md) tested loss, sampling
+and checkpoint-selection changes. The options below reproduce those experiments;
+they do not change the recommended model or training defaults:
+
+- `train_cnn.py` and `train_multi.py per-species|pooled`: `--loss focal
+  --focal-gamma 2` uses unweighted multiclass focal loss. Gamma zero equals
+  cross-entropy; gamma must be finite and nonnegative. Default is still
+  `--loss cross-entropy`. Exported training metadata records loss and gamma;
+  old bundles need no new fields and inference is unchanged.
+- Preparation: `--negative-policy near-boundary --near-boundary-fraction .125`
+  reserves 12.5% near-boundary, leaves GT/AG quotas unchanged, and gives the
+  remainder to background (37.5% at hard fraction .5). Default near fraction is
+  still .25. Hard and near fractions must sum to at most one. Counts are rounded,
+  with near capped at the quota remaining after hard negatives. Audits/manifests
+  record fractions. Changing validation negatives can change checkpoint selection.
+- `--save-epoch-weights` retains `epoch_NNN.pt` for offline development comparisons.
+  It does **not** change window-macro-F1 checkpoint selection or early stopping,
+  and does not trigger scanning. Use `--withhold-test` during candidate training.
+  The versioned experiment runner rejects test chromosomes and overlapping
+  development panels; thresholds, checkpoint choice, and assessment use disjoint
+  X anchors. No scanning selector is added to production training defaults.
+
+You'll need the original local datasets and model bundles; weights are not included.
+Use a fresh output directory:
+
+```bash
+python3 experiments/residual_improvements_v003/run.py results/residual_improvements_REPRO_v001
+```
+
+The runner stops at 60 minutes, 8 GiB process RSS or 4 GiB of new artifacts and
+keeps partial outputs. Chromosome X was already used during development, so these
+results are not an independent test.
+
 ## Contract
 
 - Use only trusted local TorchScript bundles. Hash checks detect changes, **not malicious models**.
