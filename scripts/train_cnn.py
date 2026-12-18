@@ -79,6 +79,10 @@ def parse_args(argv=None):
     parser.add_argument('--epochs', type=int, default=20)
     parser.add_argument('--patience', type=int, default=4)
     parser.add_argument('--learning-rate', type=float, default=1e-3)
+    parser.add_argument('--loss', choices=['cross-entropy', 'focal'], default='cross-entropy')
+    parser.add_argument('--focal-gamma', type=float, default=2.0)
+    parser.add_argument('--save-epoch-weights', action='store_true',
+                        help='Keep each epoch for offline development-only checkpoint comparisons.')
     parser.add_argument('--device', choices=['auto', 'cuda', 'mps', 'cpu'], default='auto')
     parser.add_argument('--cpu-threads', type=int, default=1)
     parser.add_argument('--log-every', type=int, default=100)
@@ -96,6 +100,10 @@ def parse_args(argv=None):
             parser.error(f'--{name.replace("_", "-")} must be positive.')
     if not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error('--learning-rate must be finite and positive.')
+    if not np.isfinite(args.focal_gamma) or args.focal_gamma < 0:
+        parser.error('--focal-gamma must be finite and nonnegative.')
+    if args.loss != 'focal' and args.focal_gamma != 2.0:
+        parser.error('--focal-gamma requires --loss focal.')
     if args.training_seed < 0:
         parser.error('--training-seed must be nonnegative.')
     if args.validation_only and (not args.train or args.evaluate_bundle is not None):
@@ -579,8 +587,19 @@ def plot_confusion(y_true, scores, title, path):
 
 # Training and schema-1 bundle export
 
+def focal_loss(logits, targets, gamma=2.0):
+    """Unweighted multiclass focal loss; gamma zero is ordinary cross-entropy."""
+    if not np.isfinite(gamma) or gamma < 0:
+        raise ValueError('Focal gamma must be finite and nonnegative.')
+    ce = nn.functional.cross_entropy(logits, targets, reduction='none')
+    if gamma == 0:
+        return ce.mean()
+    modulation = (-torch.expm1(-ce)).clamp_min(torch.finfo(ce.dtype).tiny)
+    return (modulation.pow(gamma) * ce).mean()
+
+
 def train_epoch(model, loader, optimizer, criterion, device, epoch, log_every, logger):
-    """Updates weights on training batches and returns the mean cross-entropy loss."""
+    """Updates weights on training batches and returns the mean configured loss."""
     model.train()
     started = time.monotonic()
     total_loss, seen = 0.0, 0
@@ -588,6 +607,8 @@ def train_epoch(model, loader, optimizer, criterion, device, epoch, log_every, l
         inputs, targets = inputs.to(device), targets.to(device)
         optimizer.zero_grad(set_to_none=True)
         loss = criterion(model(inputs), targets)
+        if not torch.isfinite(loss):
+            raise ValueError('Nonfinite training loss; stopping without exporting weights.')
         loss.backward()
         optimizer.step()
         total_loss += loss.item() * len(targets)
@@ -602,7 +623,7 @@ def train_epoch(model, loader, optimizer, criterion, device, epoch, log_every, l
 
 def train_cnn(length, train_loader, val_loader, args, device, run_dir, logger):
     """
-    Trains with Adam/cross-entropy and restores the validation-selected state.
+    Trains with Adam/configured loss and restores the validation-selected state.
 
     Only strictly improved validation macro F1 replaces the best checkpoint.
     Training stops after args.patience stale epochs. Test data is deliberately
@@ -638,7 +659,8 @@ def train_cnn(length, train_loader, val_loader, args, device, run_dir, logger):
     train_loader.generator.manual_seed(seed)
     model = make_model(getattr(args, 'architecture', 'cnn'), length).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
-    criterion = nn.CrossEntropyLoss()
+    criterion = (partial(focal_loss, gamma=getattr(args, 'focal_gamma', 2.0))
+                 if getattr(args, 'loss', 'cross-entropy') == 'focal' else nn.CrossEntropyLoss())
     best_score, best_state, stale_epochs = -1.0, None, 0
     history = []
     logger.info('Starting training: %s sites, %s batches/epoch, batch size %s',
@@ -654,6 +676,9 @@ def train_cnn(length, train_loader, val_loader, args, device, run_dir, logger):
                         'seconds': time.monotonic() - started})
         logger.info('Epoch %s complete: loss=%.4f, val macro F1=%.4f, %.1fs',
                     epoch, loss, score, history[-1]['seconds'])
+        if getattr(args, 'save_epoch_weights', False):
+            save_checkpoint({'model_state_dict': model.state_dict(), 'epoch': epoch,
+                             'validation_macro_f1': score}, run_dir / f'epoch_{epoch:03d}.pt')
         if score > best_score:
             best_score = score
             best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
@@ -768,6 +793,9 @@ def export_bundle(model, history, best_val_f1, args, bundle_dir, frame, splits,
                     'class_counts': {str(k): int(v) for k, v in frame['label'].value_counts().items()}},
         'training': {'seed': getattr(args, 'training_seed', RANDOM_SEED), 'max_epochs': args.epochs, 'patience': args.patience,
                      'batch_size': args.batch_size, 'learning_rate': args.learning_rate,
+                     'loss': {'name': getattr(args, 'loss', 'cross-entropy'),
+                              'gamma': getattr(args, 'focal_gamma', 2.0) if getattr(args, 'loss', 'cross-entropy') == 'focal' else None},
+                     'checkpoint_selection': 'window_validation_macro_f1',
                      'torch_cpu_threads': args.cpu_threads, 'best_validation_macro_f1': best_val_f1,
                      'train_chromosomes': sorted(splits['train']['chrom'].unique().tolist()),
                      'validation_chromosomes': holdouts['validation'], 'test_chromosomes': holdouts['test'],

@@ -35,7 +35,8 @@ def test_invalid_model_settings(architecture, length):
 
 
 @pytest.mark.parametrize('mode', ['--validation-only', '--withhold-test'])
-def test_validation_only_does_not_score_test(tmp_path, monkeypatch, mode):
+@pytest.mark.parametrize('loss', ['cross-entropy', 'focal'])
+def test_validation_only_does_not_score_test(tmp_path, monkeypatch, mode, loss):
     import pandas as pd
     import random
     rng = random.Random(7)
@@ -55,7 +56,8 @@ def test_validation_only_does_not_score_test(tmp_path, monkeypatch, mode):
     monkeypatch.setattr(trainer, 'collect_probabilities', validation_only)
     args = trainer.parse_args(['--train', mode, '--features', str(features),
                                '--split-file', str(split), '--output-dir', str(tmp_path / 'out'),
-                               '--epochs', '1', '--architecture', 'residual', '--device', 'cpu'])
+                               '--epochs', '1', '--architecture', 'residual', '--device', 'cpu',
+                               '--loss', loss, '--save-epoch-weights'])
     trainer.run_training(args)
     bundle, run = trainer.training_paths(args)
     if mode == '--validation-only':
@@ -65,6 +67,13 @@ def test_validation_only_does_not_score_test(tmp_path, monkeypatch, mode):
     else:
         _, info = trainer.load_bundle(bundle, torch.device('cpu'))
         assert info['test_metrics'] == {'test_evaluated': False}
+        assert info['training']['loss'] == {'name': loss, 'gamma': 2.0 if loss == 'focal' else None}
+        assert info['training']['checkpoint_selection'] == 'window_validation_macro_f1'
+    checkpoint = torch.load(run / 'epoch_001.pt', weights_only=True)
+    selected = torch.load(run / 'best_weights.pt', weights_only=True)
+    assert checkpoint['epoch'] == 1
+    for key, value in checkpoint['model_state_dict'].items():
+        torch.testing.assert_close(value, selected['model_state_dict'][key], rtol=0, atol=0)
     config = json.loads((run / 'run_config.json').read_text())
     assert config['model_construction']['name'] == 'residual'
     assert config['split_file_sha256'] == trainer.file_sha256(split)

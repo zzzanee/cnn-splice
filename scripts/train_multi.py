@@ -250,10 +250,12 @@ def training_args(args, genome_id, species_name, assembly_id):
            '--species-name', species_name, '--assembly-id', assembly_id,
            '--model-version', args.model_version, '--output-dir', str(args.output_dir)]
     for name in ('epochs', 'patience', 'batch_size', 'learning_rate', 'device', 'cpu_threads', 'log_every',
-                 'architecture', 'training_seed'):
+                 'architecture', 'training_seed', 'loss', 'focal_gamma'):
         cli.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])
     if args.withhold_test:
         cli.append('--withhold-test')
+    if args.save_epoch_weights:
+        cli.append('--save-epoch-weights')
     if getattr(args, 'split_file', None):
         cli.extend(['--split-file', str(args.split_file)])
     return trainer.parse_args(cli)
@@ -356,6 +358,9 @@ def add_training_options(parser):
     parser.add_argument('--withhold-test', action='store_true', help='Export without scoring tests; use during model selection.')
     parser.add_argument('--architecture', choices=['cnn', 'residual', 'bigru'], default='cnn')
     parser.add_argument('--training-seed', type=int, default=42)
+    parser.add_argument('--loss', choices=['cross-entropy', 'focal'], default='cross-entropy')
+    parser.add_argument('--focal-gamma', type=float, default=2.0)
+    parser.add_argument('--save-epoch-weights', action='store_true')
     parser.add_argument('--output-dir', type=Path, default=Path('artifacts'))
     parser.add_argument('--model-version', required=True)
     parser.add_argument('--epochs', type=int, default=20)
