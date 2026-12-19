@@ -1,0 +1,11 @@
+{
+  "invocation_start_utc": "2026-12-18T23:38:25+00:00",
+  "deadline_utc": "2026-12-19T01:38:25+00:00",
+  "deadline_epoch": 1797644305.0,
+  "heavy_stop_epoch": 1797642805.0,
+  "recorded_epoch": 1797637120.800809,
+  "recorded_monotonic": 197128.018699416,
+  "remaining_at_record": 7184.199191093445,
+  "hard_cap_seconds": 7200,
+  "separately_authorized_continuation": true
+}

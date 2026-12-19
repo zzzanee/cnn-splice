@@ -1,0 +1,391 @@
+{
+  "stage": "standard_hybrid_v009b",
+  "classification": "ACCEPTED WITH REVISIONS",
+  "decision": "retain",
+  "parent_stage": "standard_hybrid_v009",
+  "parent_recipe_path": "experiments/standard_hybrid_v009/recipe.json",
+  "parent_recipe_sha256": "91fd41acb19cd86f825305ff18f2b06c755bed154f16f6a1ccfbb73c53008d44",
+  "original_v009_verdict_unchanged": true,
+  "supported_incumbent": {
+    "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s42/window",
+    "model_sha256": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc",
+    "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s42_window/policy.json",
+    "policy_sha256": "5f9c0019b0d418e51cb076dd8eae4e09239d2c26561f31d0d152b9f1192a0992",
+    "representative_seed": 42,
+    "route": "Exact transcript-oriented ACGT320 only; otherwise unscored end/ambiguity; both strands",
+    "thresholds": {
+      "balanced": {
+        "donor": 0.9764421582221985,
+        "acceptor": 0.9899303913116455
+      },
+      "recall70": {
+        "donor": 0.9936913251876831,
+        "acceptor": 0.995895266532898
+      },
+      "recall80": {
+        "donor": 0.9860825538635254,
+        "acceptor": 0.9923474788665771
+      },
+      "recall90": {
+        "donor": 0.9591736793518066,
+        "acceptor": 0.976332426071167
+      },
+      "recall95": {
+        "donor": 0.8730836510658264,
+        "acceptor": 0.9445198178291321
+      }
+    }
+  },
+  "strongest_research_challenger": {
+    "name": "v006-short/v007-long exact-context hybrid",
+    "representative_seed": 42,
+    "promoted": false,
+    "per_seed": {
+      "42": {
+        "incumbent": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s42/window",
+          "model_sha256": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s42_window/policy.json",
+          "policy_sha256": "5f9c0019b0d418e51cb076dd8eae4e09239d2c26561f31d0d152b9f1192a0992",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.9764421582221985,
+              "acceptor": 0.9899303913116455
+            },
+            "recall70": {
+              "donor": 0.9936913251876831,
+              "acceptor": 0.995895266532898
+            },
+            "recall80": {
+              "donor": 0.9860825538635254,
+              "acceptor": 0.9923474788665771
+            },
+            "recall90": {
+              "donor": 0.9591736793518066,
+              "acceptor": 0.976332426071167
+            },
+            "recall95": {
+              "donor": 0.8730836510658264,
+              "acceptor": 0.9445198178291321
+            }
+          }
+        },
+        "matched": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/control_s42_e12/artifact",
+          "model_sha256": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/evaluations/control_s42_e12/policy.json",
+          "policy_sha256": "32f9ef3b4482465464ff0ff9fc54a0b8cbc43fa750a6ff55c4bc47645854a8b3",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.9714736342430115,
+              "acceptor": 0.968982994556427
+            },
+            "recall70": {
+              "donor": 0.9893578886985779,
+              "acceptor": 0.9809939861297607
+            },
+            "recall80": {
+              "donor": 0.9810428619384766,
+              "acceptor": 0.9650523066520691
+            },
+            "recall90": {
+              "donor": 0.9549282193183899,
+              "acceptor": 0.9174878597259521
+            },
+            "recall95": {
+              "donor": 0.9097979068756104,
+              "acceptor": 0.8247551918029785
+            }
+          }
+        },
+        "long": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/context1280_s42_e12/artifact",
+          "model_sha256": "2677b74dfa7259109330a01aa30ddb6815113145242fc436e4626a6f43b4e585",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/evaluations/context1280_s42_e12/policy.json",
+          "policy_sha256": "c8de7dda299d15556fc3c6ca0229cfd7930ab426d972317d52096c5b1f35973a",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.9769560694694519,
+              "acceptor": 0.972660481929779
+            },
+            "recall70": {
+              "donor": 0.9951724410057068,
+              "acceptor": 0.9939894676208496
+            },
+            "recall80": {
+              "donor": 0.989651620388031,
+              "acceptor": 0.9885741472244263
+            },
+            "recall90": {
+              "donor": 0.965781033039093,
+              "acceptor": 0.9768491387367249
+            },
+            "recall95": {
+              "donor": 0.9077064990997314,
+              "acceptor": 0.9403784275054932
+            }
+          }
+        }
+      },
+      "73": {
+        "incumbent": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s73/window",
+          "model_sha256": "88d5086059d2f42570da481917e4d121f5ac13c1837f5b0d152d355b32520c96",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s73_window/policy.json",
+          "policy_sha256": "6c1de2251bd881928a2e69e52f7d1d5ed6521559e8e24d27513dcf8d73642cd3",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.940005362033844,
+              "acceptor": 0.9789090156555176
+            },
+            "recall70": {
+              "donor": 0.981162428855896,
+              "acceptor": 0.9929081201553345
+            },
+            "recall80": {
+              "donor": 0.966084361076355,
+              "acceptor": 0.9854108095169067
+            },
+            "recall90": {
+              "donor": 0.9209269881248474,
+              "acceptor": 0.9603071212768555
+            },
+            "recall95": {
+              "donor": 0.8550209403038025,
+              "acceptor": 0.896117627620697
+            }
+          }
+        },
+        "matched": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/control_s73_e12/artifact",
+          "model_sha256": "1d2e2112f32a8ddecc4c556f355b711a8f2c08d55d7a5e822085b1a534161dd7",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/evaluations/control_s73_e12/policy.json",
+          "policy_sha256": "7ed0609be5b45f49428bda3e977b85d7fff0d9e4c8f40445913ef63402245272",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.947108805179596,
+              "acceptor": 0.9653477072715759
+            },
+            "recall70": {
+              "donor": 0.9749871492385864,
+              "acceptor": 0.9850067496299744
+            },
+            "recall80": {
+              "donor": 0.9547458291053772,
+              "acceptor": 0.974098265171051
+            },
+            "recall90": {
+              "donor": 0.9011553525924683,
+              "acceptor": 0.9356508851051331
+            },
+            "recall95": {
+              "donor": 0.7620075345039368,
+              "acceptor": 0.8723532557487488
+            }
+          }
+        },
+        "long": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/context1280_s73_e12/artifact",
+          "model_sha256": "968cf01c8386b6d07bf9608d72f0986650099bfb2c2c9232f9b6f2a6080edc8a",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/evaluations/context1280_s73_e12/policy.json",
+          "policy_sha256": "70c86bfcb3a81f68476b91aa0b6a846e92793fa40ea5623e4b795f9738f93c92",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.9784987568855286,
+              "acceptor": 0.9832888245582581
+            },
+            "recall70": {
+              "donor": 0.9963356256484985,
+              "acceptor": 0.9961007833480835
+            },
+            "recall80": {
+              "donor": 0.9930042624473572,
+              "acceptor": 0.992546021938324
+            },
+            "recall90": {
+              "donor": 0.9785714745521545,
+              "acceptor": 0.9841742515563965
+            },
+            "recall95": {
+              "donor": 0.9335817098617554,
+              "acceptor": 0.9450870752334595
+            }
+          }
+        }
+      },
+      "101": {
+        "incumbent": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s101/window",
+          "model_sha256": "31e6a08af0487a3109e5ebcdbc741e2dc483ad66a2a02a181dbf2d189da5cd69",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s101_window/policy.json",
+          "policy_sha256": "941e9d84e1e376784fab9e5bba824bbceacfe695147afd48b9bbe72ec5a24afd",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.9876317381858826,
+              "acceptor": 0.9799296259880066
+            },
+            "recall70": {
+              "donor": 0.994541347026825,
+              "acceptor": 0.9914507269859314
+            },
+            "recall80": {
+              "donor": 0.987984299659729,
+              "acceptor": 0.9844852685928345
+            },
+            "recall90": {
+              "donor": 0.9644151329994202,
+              "acceptor": 0.9654883742332458
+            },
+            "recall95": {
+              "donor": 0.916828453540802,
+              "acceptor": 0.9250715374946594
+            }
+          }
+        },
+        "matched": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/control_s101_e12/artifact",
+          "model_sha256": "0d6867847466a8783b0583cd2569625165176d57490dd3aee67f3ce75e2b165e",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/evaluations/control_s101_e12/policy.json",
+          "policy_sha256": "5b65dc33aa99da4493e7f0f514532209612a235c66c526a00d61148d2378a1e0",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.9789268374443054,
+              "acceptor": 0.9423952698707581
+            },
+            "recall70": {
+              "donor": 0.9921013712882996,
+              "acceptor": 0.9775621294975281
+            },
+            "recall80": {
+              "donor": 0.9855914115905762,
+              "acceptor": 0.9588615298271179
+            },
+            "recall90": {
+              "donor": 0.9620747566223145,
+              "acceptor": 0.912505567073822
+            },
+            "recall95": {
+              "donor": 0.8577736616134644,
+              "acceptor": 0.8143243789672852
+            }
+          }
+        },
+        "long": {
+          "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/context1280_s101_e12/artifact",
+          "model_sha256": "6b3647d8c0b6670c60dffecda73c95aa73c9837a5c1323cf1f1c67f61b367cb6",
+          "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/evaluations/context1280_s101_e12/policy.json",
+          "policy_sha256": "ed7e746a9d3590c1ed6d7cac60fecdcfd6994515821e214dca5e814c0c1b597d",
+          "thresholds": {
+            "balanced": {
+              "donor": 0.9545508623123169,
+              "acceptor": 0.9760352373123169
+            },
+            "recall70": {
+              "donor": 0.9899632334709167,
+              "acceptor": 0.9928569793701172
+            },
+            "recall80": {
+              "donor": 0.9799526333808899,
+              "acceptor": 0.9868391156196594
+            },
+            "recall90": {
+              "donor": 0.9414250254631042,
+              "acceptor": 0.9704325199127197
+            },
+            "recall95": {
+              "donor": 0.8570220470428467,
+              "acceptor": 0.9251365065574646
+            }
+          }
+        }
+      }
+    },
+    "route": "Exact transcript-oriented ACGT1280 if eligible, otherwise ACGT320, otherwise end/ambiguity; no padding/filter/confidence cutoff",
+    "calibration": "Original per-branch/per-class pooled tune max-F1; unchanged recall70/80/90/95 profiles",
+    "strongest_exploratory_policy": "region_plateau005 passed all36 supplementary A/B predictive gates but failed16 tune-LORO unmatched safeguards; NOT selected or promoted"
+  },
+  "recommended_calibration": {
+    "procedure": "baseline",
+    "description": "Original pooled tune per-class/branch max-F1; no revised calibration selected",
+    "selection_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/standard_hybrid_v009/continuation/policy_selection.json",
+    "selection_sha256": "6e0be10c454bbf0c7d9d5b5d1860de4b093570abd0c82aa073d0eba08b72f222",
+    "candidate_policy_files_sha256": {
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/incumbent_s73.json": "0232d75eada43af20be0b5163aacc95587ea99999f190bfc118921b3f96a484e",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/incumbent_s42.json": "4e8f07330b37563ad3c5d2c2c210c77d151a2b347939a46a5347a2b7ffbc3ce9",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/matched_s101.json": "d7d628ce9dcfa5d2bf4c5e9764683ccdff8b70fdeccd660f4c50d488f42fa5f8",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/incumbent_s101.json": "761e9f550693d0b446ba95ffb6755d371bc21a49fd548ca55177920d9e0fc104",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/long_s101.json": "8d19fc4b1995242e51c2702d78a5f5b3605e0307a7b3a9849a3c39214643ab96",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/long_s73.json": "88feca1b953d0ff7d264c20e3db781b91e3a13d0897a6a045f724f0a05ca7957",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/matched_s42.json": "f5de0fdb568e60ce92b50736df014d21fd36a3736eb81d8bcd783b19d09b554f",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/matched_s73.json": "35b5dbe60cb3af859c51633c30a3de4d6d7b89fdd2ae8b7d671669f0793bff71",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/long_s42.json": "b87580faf1ab8ed8723a297e90dcf07b200de54e0156ecd0f9d99f8c4d31ee3a",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/incumbent_s73.json": "d8fbc5e880450225c585fea2564aa1225c668019ff4a1eae507bf3bdd76e6380",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/incumbent_s42.json": "18b5588b5bf5f73b5006bcc81403640997bd21804b84577443d4fbb731fe62a8",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/matched_s101.json": "5a80593a807972c43a760318f3d6332d60749da24f571d3e9a2fe3a86df2c82b",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/incumbent_s101.json": "7c293b1bcecbc76a5e333131c9714b2f4e35500c74225cc19714c8db1cc920cf",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/long_s101.json": "c6a312e7b972913b84eef1ae3cfae83da82cea9cd50e926fc30294992adcc432",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/long_s73.json": "0e9ccd047ac526cef84f0011c437e7d35728a101b6be97ad0c6b0e6241ec91c5",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/matched_s42.json": "87b304386ff3acf96e69c97a37a32ac408ee39ff54aeccb8202ef8c799952815",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/matched_s73.json": "8758f2b2a712621e2ce0d1d06f979161b82b9d901295ac84b095e3c02ed45ffc",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/long_s42.json": "1e27eae10553446ad304b82912de5d418219a10b84fa8f78b0ad1ed170c74fbb",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/incumbent_s73.json": "f4ff09498ab964f67965e92d4011ae068a620a87a2104565ede7ca469415ee25",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/incumbent_s42.json": "543717759c4e58ab93f6d507fc0467775c1ca67a568853e00c530ce990e8ecdd",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/matched_s101.json": "eee63a839ff507606c859548efde0598fc128116e1c80e8cd320948c822581cc",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/incumbent_s101.json": "57e0005982dedc938a7e4a1a2cd3c1a8d272ff9aa1f818d39e0c1aba83a47245",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/long_s101.json": "5eec68f99d3d31d37fe49cfd6e3be56a25f3b9318d6e8cc5175ab9d97b5a7a5b",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/long_s73.json": "189c765cd6e7e3b30eefda9522e48d3145c747960f4af8fd89e3616f11e2f3d5",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/matched_s42.json": "6cc85c2df1d8d8b3ac8a3a3ad967797e38f40e92c7c7318afdb2fb36bc4ea7a1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/matched_s73.json": "32dc046326536c50a1df11fdf61298ea483c018a53ce90f57a49845b1553e894",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/long_s42.json": "fb72c90c7e490f95bb8e14d440d85331873729e18970620a0b94174749b155c3",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/incumbent_s73.json": "f454f29f0f033545a00e33b1b2e3d65c34d8b8b088456f42db35f4dea80505bd",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/incumbent_s42.json": "ce1a8b1562407243ddc3ff118b2bf418ad51dcea9d588aef0bc590029c2c6b44",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/matched_s101.json": "61a2bf23f5bb1ce6503d127069a9a7e815fa766363b6b7f41b10e991208f0e94",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/incumbent_s101.json": "e9b530bcbbe6ba7c5278ec7d5c91211a722222ffbd1142bd3c0d454c1df9754b",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/long_s101.json": "f26bab3d08fb77221f57311bfc1320953ead76a45d229e532efca98d360c8465",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/long_s73.json": "e2ac1001de8cb83d4bd468461121ad1882bd09eb57191b85b3916cd6882e133d",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/matched_s42.json": "9c6f4df2902b19c50e87d839a58c1e73d52ab3b16ee45cd35c64b21ee8a76627",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/matched_s73.json": "95fb8a7f403408d33e57027fd0ac577dda6cb5d021dd468d6f2f739c91235d70",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/long_s42.json": "6034bd58e80082968db10a8f0150ac43f0be209bdb6cf4c3771d808cc9db70dc"
+    }
+  },
+  "recommended_comparisons": {
+    "A": "mandatory actual hybrid vs v006",
+    "B": "mandatory v007 matched hybrid vs v007 short",
+    "C": "informative cross-cohort diagnostic only"
+  },
+  "original_v010_plan_needs_amendment": true,
+  "proposed_amendments_for_user_review": [
+    "Use v009b continuation/recipe.json together with immutable v009 recipe; keep v006 supported and the exact baseline hybrid as primary research benchmark.",
+    "Make A actual hybrid vs v006 and B matched hybrid vs matched short mandatory; keep C cross-cohort short differences diagnostic, not an unrelated routing veto.",
+    "Freeze one tune-only procedure equivalently for candidate/control/branches before selection; retain original max-F1 unless prospective calibration evidence justifies replacement. Do not adopt plateau005 from these known outcomes.",
+    "Report seed101 acceptor recall/precision and region0 contributions explicitly; ranking/operating-point evidence is not independent validation.",
+    "Keep the planned fixed-input1280 RF259 vs RF1027 contrast, incumbent fallback, common crops and all numerical safeguards; add a frozen single-scale hybrid benchmark and calibration-transfer diagnostics."
+  ],
+  "plan_sheets_modified": false,
+  "additional_calibration_research_warranted": "Yes, with additional prospectively separated development regions or external development cohorts; no further rescue search on these same exposed panels.",
+  "architectural_priority": "Fixed1280 input original RF259 vs extended RF1027, same rows/order/budget/head; distinguish longer input/global-mean support from wider anchor field and depth/parameter confounding.",
+  "v010_should_proceed": "May proceed as a separately authorized architecture research study after user review of amendments; not a promotion and not automatically started.",
+  "data_roles": {
+    "calibration": "Only3 exposed tune X panels; LORO selects method",
+    "selection": "Exposed select X reporting frozen procedures",
+    "assessment": "Exposed assessment X reporting only, not procedure selection",
+    "locked_test": "Not accessed"
+  },
+  "artifact_manifest_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/standard_hybrid_v009/continuation/manifest.json",
+  "artifact_manifest_sha256": "14226e3a3b6bbf95b0ba9427d1994682a1ebab0b820c2270dcd676d00dc17c4d",
+  "results_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/standard_hybrid_v009/continuation/results.json",
+  "results_sha256": "cded0541ed1856ed49b0af8b3e60c3c9ecdb5b7912ffcdd3d3051a433f76c9c3",
+  "reproduction": "See continuation/README.md; requires fresh separately authorized root/clock and retained local artifacts",
+  "limitations": [
+    "Outcome-informed exposed development, not confirmation",
+    "Only3 tuning/selection/assessment regions per role",
+    "Seed repeats are not biological independence",
+    "Raw softmax not calibrated biological probability",
+    "Annotation-unmatched not verified biological errors",
+    "Alternatives not deployment selected; no native timing claim for changed policies"
+  ],
+  "next_stage": "v010",
+  "next_stage_started": false,
+  "production_default_changed": false,
+  "public_deployment_authorized": false
+}

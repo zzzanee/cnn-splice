@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "epoch": 1797638646.255798,
+  "original_files_verified_unchanged": 1730,
+  "reproduced_policy_files": 36,
+  "policy_choice_frozen_before_evaluation": true,
+  "all_recall_profiles_preserved": true,
+  "covered": [
+    {
+      "seed": 42,
+      "role": "tune",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 42,
+      "role": "tune",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 42,
+      "role": "tune",
+      "length": 10000,
+      "eligible_positions": 1161720
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 10000,
+      "eligible_positions": 1161720
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 10000,
+      "eligible_positions": 1161720
+    },
+    {
+      "seed": 73,
+      "role": "tune",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 73,
+      "role": "tune",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 73,
+      "role": "tune",
+      "length": 10000,
+      "eligible_positions": 1161720
+    },
+    {
+      "seed": 73,
+      "role": "select",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 73,
+      "role": "select",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 73,
+      "role": "select",
+      "length": 10000,
+      "eligible_positions": 1161720
+    },
+    {
+      "seed": 73,
+      "role": "assessment",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 73,
+      "role": "assessment",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 73,
+      "role": "assessment",
+      "length": 10000,
+      "eligible_positions": 1161720
+    },
+    {
+      "seed": 101,
+      "role": "tune",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 101,
+      "role": "tune",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 101,
+      "role": "tune",
+      "length": 10000,
+      "eligible_positions": 1161720
+    },
+    {
+      "seed": 101,
+      "role": "select",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 101,
+      "role": "select",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 101,
+      "role": "select",
+      "length": 10000,
+      "eligible_positions": 1161720
+    },
+    {
+      "seed": 101,
+      "role": "assessment",
+      "length": 1000,
+      "eligible_positions": 817200
+    },
+    {
+      "seed": 101,
+      "role": "assessment",
+      "length": 2000,
+      "eligible_positions": 1008600
+    },
+    {
+      "seed": 101,
+      "role": "assessment",
+      "length": 10000,
+      "eligible_positions": 1161720
+    }
+  ],
+  "no_duplicate_or_missing_predictions": true,
+  "original_parity_reused_with_verified_identities": true,
+  "reused_real_model_boundary_fixtures": 10,
+  "reused_cpu_mps_reloads": 9,
+  "owned_prior_processes_alive": [],
+  "locked_test_accessed": false,
+  "training": false,
+  "defaults_changed": false,
+  "v010_started": false
+}

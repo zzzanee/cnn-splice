@@ -1,0 +1,8 @@
+{
+  "created_epoch": 1797637806.940428,
+  "scope": "Prospectively specified descriptive diagnostics; no change to calibration, selection or gates",
+  "hashes": {
+    "experiments/standard_hybrid_v009/continuation/diagnostics.py": "ed125d1a347047dd34a15c1cd59ccf3392448cfb7abd4120d52f922bf995e251",
+    "experiments/standard_hybrid_v009/continuation/test_diagnostics.py": "66e48fee21ac640b519140160a42d6352a537ce87f497d6ece1354e7b725ab38"
+  }
+}

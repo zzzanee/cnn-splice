@@ -1,0 +1,96 @@
+{
+  "frozen_epoch": 1797637382.154797,
+  "selection_data": "tune LORO only; no new select/assessment evaluation yet",
+  "chosen_procedure": "baseline",
+  "procedure_scores": [
+    {
+      "procedure": "baseline",
+      "eligible": true,
+      "failures": [],
+      "mean_heldout_f1": 0.8485013091580746
+    },
+    {
+      "procedure": "region_macro_f1",
+      "eligible": true,
+      "failures": [],
+      "mean_heldout_f1": 0.8485184577467799
+    },
+    {
+      "procedure": "region_plateau005",
+      "eligible": false,
+      "failures": [
+        "42/incumbent/donor pooled unmatched",
+        "42/incumbent/acceptor pooled unmatched",
+        "42/matched/donor pooled unmatched",
+        "42/matched/acceptor pooled unmatched",
+        "42/long/donor pooled unmatched",
+        "73/incumbent/donor pooled unmatched",
+        "73/matched/donor pooled unmatched",
+        "73/matched/acceptor pooled unmatched",
+        "73/long/donor pooled unmatched",
+        "73/long/acceptor pooled unmatched",
+        "101/incumbent/donor pooled unmatched",
+        "101/incumbent/acceptor pooled unmatched",
+        "101/matched/donor pooled unmatched",
+        "101/matched/acceptor pooled unmatched",
+        "101/long/donor pooled unmatched",
+        "101/long/acceptor pooled unmatched"
+      ],
+      "mean_heldout_f1": 0.8463061952846419
+    },
+    {
+      "procedure": "region_minimax_f1",
+      "eligible": false,
+      "failures": [
+        "42/incumbent/donor pooled unmatched",
+        "42/incumbent/acceptor pooled unmatched",
+        "42/matched/acceptor pooled unmatched",
+        "42/long/donor pooled unmatched",
+        "73/incumbent/donor pooled unmatched",
+        "73/matched/acceptor pooled recall",
+        "73/long/donor pooled unmatched",
+        "101/incumbent/acceptor pooled unmatched",
+        "101/matched/donor pooled unmatched"
+      ],
+      "mean_heldout_f1": 0.8481099347135329
+    }
+  ],
+  "policy_files_sha256": {
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/incumbent_s73.json": "0232d75eada43af20be0b5163aacc95587ea99999f190bfc118921b3f96a484e",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/incumbent_s42.json": "4e8f07330b37563ad3c5d2c2c210c77d151a2b347939a46a5347a2b7ffbc3ce9",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/matched_s101.json": "d7d628ce9dcfa5d2bf4c5e9764683ccdff8b70fdeccd660f4c50d488f42fa5f8",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/incumbent_s101.json": "761e9f550693d0b446ba95ffb6755d371bc21a49fd548ca55177920d9e0fc104",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/long_s101.json": "8d19fc4b1995242e51c2702d78a5f5b3605e0307a7b3a9849a3c39214643ab96",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/long_s73.json": "88feca1b953d0ff7d264c20e3db781b91e3a13d0897a6a045f724f0a05ca7957",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/matched_s42.json": "f5de0fdb568e60ce92b50736df014d21fd36a3736eb81d8bcd783b19d09b554f",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/matched_s73.json": "35b5dbe60cb3af859c51633c30a3de4d6d7b89fdd2ae8b7d671669f0793bff71",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_macro_f1/long_s42.json": "b87580faf1ab8ed8723a297e90dcf07b200de54e0156ecd0f9d99f8c4d31ee3a",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/incumbent_s73.json": "d8fbc5e880450225c585fea2564aa1225c668019ff4a1eae507bf3bdd76e6380",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/incumbent_s42.json": "18b5588b5bf5f73b5006bcc81403640997bd21804b84577443d4fbb731fe62a8",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/matched_s101.json": "5a80593a807972c43a760318f3d6332d60749da24f571d3e9a2fe3a86df2c82b",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/incumbent_s101.json": "7c293b1bcecbc76a5e333131c9714b2f4e35500c74225cc19714c8db1cc920cf",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/long_s101.json": "c6a312e7b972913b84eef1ae3cfae83da82cea9cd50e926fc30294992adcc432",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/long_s73.json": "0e9ccd047ac526cef84f0011c437e7d35728a101b6be97ad0c6b0e6241ec91c5",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/matched_s42.json": "87b304386ff3acf96e69c97a37a32ac408ee39ff54aeccb8202ef8c799952815",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/matched_s73.json": "8758f2b2a712621e2ce0d1d06f979161b82b9d901295ac84b095e3c02ed45ffc",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/baseline/long_s42.json": "1e27eae10553446ad304b82912de5d418219a10b84fa8f78b0ad1ed170c74fbb",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/incumbent_s73.json": "f4ff09498ab964f67965e92d4011ae068a620a87a2104565ede7ca469415ee25",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/incumbent_s42.json": "543717759c4e58ab93f6d507fc0467775c1ca67a568853e00c530ce990e8ecdd",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/matched_s101.json": "eee63a839ff507606c859548efde0598fc128116e1c80e8cd320948c822581cc",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/incumbent_s101.json": "57e0005982dedc938a7e4a1a2cd3c1a8d272ff9aa1f818d39e0c1aba83a47245",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/long_s101.json": "5eec68f99d3d31d37fe49cfd6e3be56a25f3b9318d6e8cc5175ab9d97b5a7a5b",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/long_s73.json": "189c765cd6e7e3b30eefda9522e48d3145c747960f4af8fd89e3616f11e2f3d5",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/matched_s42.json": "6cc85c2df1d8d8b3ac8a3a3ad967797e38f40e92c7c7318afdb2fb36bc4ea7a1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/matched_s73.json": "32dc046326536c50a1df11fdf61298ea483c018a53ce90f57a49845b1553e894",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_plateau005/long_s42.json": "fb72c90c7e490f95bb8e14d440d85331873729e18970620a0b94174749b155c3",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/incumbent_s73.json": "f454f29f0f033545a00e33b1b2e3d65c34d8b8b088456f42db35f4dea80505bd",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/incumbent_s42.json": "ce1a8b1562407243ddc3ff118b2bf418ad51dcea9d588aef0bc590029c2c6b44",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/matched_s101.json": "61a2bf23f5bb1ce6503d127069a9a7e815fa766363b6b7f41b10e991208f0e94",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/incumbent_s101.json": "e9b530bcbbe6ba7c5278ec7d5c91211a722222ffbd1142bd3c0d454c1df9754b",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/long_s101.json": "f26bab3d08fb77221f57311bfc1320953ead76a45d229e532efca98d360c8465",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/long_s73.json": "e2ac1001de8cb83d4bd468461121ad1882bd09eb57191b85b3916cd6882e133d",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/matched_s42.json": "9c6f4df2902b19c50e87d839a58c1e73d52ab3b16ee45cd35c64b21ee8a76627",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/matched_s73.json": "95fb8a7f403408d33e57027fd0ac577dda6cb5d021dd468d6f2f739c91235d70",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009/continuation/policies/region_minimax_f1/long_s42.json": "6034bd58e80082968db10a8f0150ac43f0be209bdb6cf4c3771d808cc9db70dc"
+  }
+}

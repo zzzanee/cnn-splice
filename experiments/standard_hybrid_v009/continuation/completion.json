@@ -1,0 +1,16 @@
+{
+  "classification": "ACCEPTED WITH REVISIONS",
+  "elapsed_seconds": 1544.4874749183655,
+  "deadline_utc": "2026-12-19T01:38:25+00:00",
+  "finished_before_deadline": true,
+  "owned_processes_alive": [],
+  "original_files_verified_unchanged": 1730,
+  "final_tests": "258 passed, 179 warnings, 2 subtests passed in 119.30s (0:01:59); supplementary: 5 passed in 1.85s",
+  "output_sha256": {
+    "report.md": "87226a225fea273079ec208d38e43ec51321c3f921202fbeb26b29aadd7c9f5f",
+    "recipe.json": "658f9194a59b8d4137ba053293d5277be6cfe6434c747c1d677459628294484a",
+    "results.json": "cded0541ed1856ed49b0af8b3e60c3c9ecdb5b7912ffcdd3d3051a433f76c9c3",
+    "verification.json": "1cc2058bb65c93da169561c005cf7b4b8d8af18d76c310dc8ea990f9c35d2951"
+  },
+  "v010_started": false
+}

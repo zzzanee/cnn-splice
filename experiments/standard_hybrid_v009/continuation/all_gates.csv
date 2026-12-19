@@ -1,0 +1,217 @@
+seed,role,length,procedure,category,mandatory,control,candidate,pass_gate,failures,mean_f1_gain,mean_long_branch_ap_gain
+42,select,1000,baseline,A,True,incumbent,hybrid,True,[],0.0,
+42,select,1000,baseline,B,True,matched,matched_hybrid,True,[],0.0,
+42,select,1000,baseline,C,False,matched,hybrid,True,[],0.02139441374060963,
+42,select,1000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.0,
+42,select,1000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.0,
+42,select,1000,region_macro_f1,C,False,matched,hybrid,True,[],0.02139441374060963,
+42,select,1000,region_plateau005,A,True,incumbent,hybrid,True,[],0.0,
+42,select,1000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.0,
+42,select,1000,region_plateau005,C,False,matched,hybrid,True,[],0.020392220657927618,
+42,select,1000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.0,
+42,select,1000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.0,
+42,select,1000,region_minimax_f1,C,False,matched,hybrid,True,[],0.020039506817173258,
+42,select,2000,baseline,A,True,incumbent,hybrid,True,[],0.017821950122878683,0.051398796034452854
+42,select,2000,baseline,B,True,matched,matched_hybrid,True,[],0.027694511013167278,0.06739458248879154
+42,select,2000,baseline,C,False,matched,hybrid,True,[],0.0381377886184921,0.06739458248879154
+42,select,2000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.017821950122878683,0.051398796034452854
+42,select,2000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.027694511013167278,0.06739458248879154
+42,select,2000,region_macro_f1,C,False,matched,hybrid,True,[],0.0381377886184921,0.06739458248879154
+42,select,2000,region_plateau005,A,True,incumbent,hybrid,True,[],0.02240504593445769,0.051398796034452854
+42,select,2000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.02989574259016342,0.06739458248879154
+42,select,2000,region_plateau005,C,False,matched,hybrid,True,[],0.03717110179640398,0.06739458248879154
+42,select,2000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.022333655950653786,0.051398796034452854
+42,select,2000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.028864639858308117,0.06739458248879154
+42,select,2000,region_minimax_f1,C,False,matched,hybrid,True,[],0.03881605365457247,0.06739458248879154
+42,select,10000,baseline,A,True,incumbent,hybrid,True,[],0.03774687821677025,0.06032381942258752
+42,select,10000,baseline,B,True,matched,matched_hybrid,True,[],0.05552404885772988,0.06721798541341673
+42,select,10000,baseline,C,False,matched,hybrid,True,[],0.056582517003231914,0.06721798541341673
+42,select,10000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.03774687821677025,0.06032381942258752
+42,select,10000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.05552404885772988,0.06721798541341673
+42,select,10000,region_macro_f1,C,False,matched,hybrid,True,[],0.056582517003231914,0.06721798541341673
+42,select,10000,region_plateau005,A,True,incumbent,hybrid,True,[],0.04763453076814844,0.06032381942258752
+42,select,10000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.057833855000409884,0.06721798541341673
+42,select,10000,region_plateau005,C,False,matched,hybrid,True,[],0.06067761822126466,0.06721798541341673
+42,select,10000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.04265704580604285,0.06032381942258752
+42,select,10000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.05634444788110349,0.06721798541341673
+42,select,10000,region_minimax_f1,C,False,matched,hybrid,True,[],0.0589302971319009,0.06721798541341673
+42,assessment,1000,baseline,A,True,incumbent,hybrid,True,[],0.0,
+42,assessment,1000,baseline,B,True,matched,matched_hybrid,True,[],0.0,
+42,assessment,1000,baseline,C,False,matched,hybrid,True,[],0.02622157319974905,
+42,assessment,1000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.0,
+42,assessment,1000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.0,
+42,assessment,1000,region_macro_f1,C,False,matched,hybrid,True,[],0.02622157319974905,
+42,assessment,1000,region_plateau005,A,True,incumbent,hybrid,True,[],0.0,
+42,assessment,1000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.0,
+42,assessment,1000,region_plateau005,C,False,matched,hybrid,True,[],0.026327050610158054,
+42,assessment,1000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.0,
+42,assessment,1000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.0,
+42,assessment,1000,region_minimax_f1,C,False,matched,hybrid,True,[],0.023822336580941295,
+42,assessment,2000,baseline,A,True,incumbent,hybrid,True,[],0.011438197284508012,0.031991794385481775
+42,assessment,2000,baseline,B,True,matched,matched_hybrid,True,[],0.022958624346455292,0.04606116095442281
+42,assessment,2000,baseline,C,False,matched,hybrid,True,[],0.03587127103172061,0.04606116095442281
+42,assessment,2000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.011438197284508012,0.031991794385481775
+42,assessment,2000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.022958624346455292,0.04606116095442281
+42,assessment,2000,region_macro_f1,C,False,matched,hybrid,True,[],0.03587127103172061,0.04606116095442281
+42,assessment,2000,region_plateau005,A,True,incumbent,hybrid,True,[],0.013960624172332514,0.031991794385481775
+42,assessment,2000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.023289901788832335,0.04606116095442281
+42,assessment,2000,region_plateau005,C,False,matched,hybrid,True,[],0.03812941284581195,0.04606116095442281
+42,assessment,2000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.013348371356847244,0.031991794385481775
+42,assessment,2000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.022459584948113565,0.04606116095442281
+42,assessment,2000,region_minimax_f1,C,False,matched,hybrid,True,[],0.035193031349333714,0.04606116095442281
+42,assessment,10000,baseline,A,True,incumbent,hybrid,True,[],0.03880843115513921,0.031371144645661375
+42,assessment,10000,baseline,B,True,matched,matched_hybrid,True,[],0.05757965337200521,0.046342435136439764
+42,assessment,10000,baseline,C,False,matched,hybrid,True,[],0.06033225102932532,0.046342435136439764
+42,assessment,10000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.03880843115513921,0.031371144645661375
+42,assessment,10000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.05757965337200521,0.046342435136439764
+42,assessment,10000,region_macro_f1,C,False,matched,hybrid,True,[],0.06033225102932532,0.046342435136439764
+42,assessment,10000,region_plateau005,A,True,incumbent,hybrid,True,[],0.03476834380078303,0.031371144645661375
+42,assessment,10000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.052706729046924805,0.046342435136439764
+42,assessment,10000,region_plateau005,C,False,matched,hybrid,True,[],0.05433033446804081,0.046342435136439764
+42,assessment,10000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.038789175893455985,0.031371144645661375
+42,assessment,10000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.05414081516820357,0.046342435136439764
+42,assessment,10000,region_minimax_f1,C,False,matched,hybrid,True,[],0.05635419461734348,0.046342435136439764
+73,select,1000,baseline,A,True,incumbent,hybrid,True,[],0.0,
+73,select,1000,baseline,B,True,matched,matched_hybrid,True,[],0.0,
+73,select,1000,baseline,C,False,matched,hybrid,False,"['donor unmatched limit', 'acceptor unmatched limit', 'pooled unmatched limit']",0.005835711442767844,
+73,select,1000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.0,
+73,select,1000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.0,
+73,select,1000,region_macro_f1,C,False,matched,hybrid,False,"['donor unmatched limit', 'acceptor unmatched limit', 'pooled unmatched limit']",0.005835711442767844,
+73,select,1000,region_plateau005,A,True,incumbent,hybrid,True,[],0.0,
+73,select,1000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.0,
+73,select,1000,region_plateau005,C,False,matched,hybrid,False,"['donor unmatched limit', 'pooled unmatched limit']",-0.0003259696365383036,
+73,select,1000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.0,
+73,select,1000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.0,
+73,select,1000,region_minimax_f1,C,False,matched,hybrid,False,"['donor unmatched limit', 'acceptor unmatched limit', 'pooled unmatched limit']",0.00817671220327676,
+73,select,2000,baseline,A,True,incumbent,hybrid,True,[],0.018428930757703132,0.05262442894167707
+73,select,2000,baseline,B,True,matched,matched_hybrid,True,[],0.02442134311515165,0.04351343172814148
+73,select,2000,baseline,C,False,matched,hybrid,False,['donor unmatched limit'],0.022250408290111434,0.04351343172814148
+73,select,2000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.018428930757703132,0.05262442894167707
+73,select,2000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.02442134311515165,0.04351343172814148
+73,select,2000,region_macro_f1,C,False,matched,hybrid,False,['donor unmatched limit'],0.022250408290111434,0.04351343172814148
+73,select,2000,region_plateau005,A,True,incumbent,hybrid,True,[],0.02245088452184857,0.05262442894167707
+73,select,2000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.025566225567335843,0.04351343172814148
+73,select,2000,region_plateau005,C,False,matched,hybrid,False,['donor unmatched limit'],0.022088661869658854,0.04351343172814148
+73,select,2000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.01739516896381954,0.05262442894167707
+73,select,2000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.024154127632292854,0.04351343172814148
+73,select,2000,region_minimax_f1,C,False,matched,hybrid,False,"['donor unmatched limit', 'pooled unmatched limit']",0.024081917008439924,0.04351343172814148
+73,select,10000,baseline,A,True,incumbent,hybrid,True,[],0.048943846670707114,0.06082402313231894
+73,select,10000,baseline,B,True,matched,matched_hybrid,True,[],0.05200808203935253,0.04974929855421245
+73,select,10000,baseline,C,False,matched,hybrid,False,['short acceptor AP safeguard'],0.04918210836557918,0.04974929855421245
+73,select,10000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.048943846670707114,0.06082402313231894
+73,select,10000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.05200808203935253,0.04974929855421245
+73,select,10000,region_macro_f1,C,False,matched,hybrid,False,['short acceptor AP safeguard'],0.04918210836557918,0.04974929855421245
+73,select,10000,region_plateau005,A,True,incumbent,hybrid,True,[],0.049571396533622025,0.06082402313231894
+73,select,10000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.04716532867963291,0.04974929855421245
+73,select,10000,region_plateau005,C,False,matched,hybrid,False,"['donor unmatched limit', 'short acceptor AP safeguard']",0.04577432396614395,0.04974929855421245
+73,select,10000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.04501232249929821,0.06082402313231894
+73,select,10000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.0496309978029551,0.04974929855421245
+73,select,10000,region_minimax_f1,C,False,matched,hybrid,False,"['donor unmatched limit', 'short acceptor AP safeguard']",0.0472303598966774,0.04974929855421245
+73,assessment,1000,baseline,A,True,incumbent,hybrid,True,[],0.0,
+73,assessment,1000,baseline,B,True,matched,matched_hybrid,True,[],0.0,
+73,assessment,1000,baseline,C,False,matched,hybrid,False,"['donor unmatched limit', 'pooled unmatched limit', 'region0 donor F1 safeguard']",-0.0036246951482905576,
+73,assessment,1000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.0,
+73,assessment,1000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.0,
+73,assessment,1000,region_macro_f1,C,False,matched,hybrid,False,"['donor unmatched limit', 'pooled unmatched limit', 'region0 donor F1 safeguard']",-0.0036246951482905576,
+73,assessment,1000,region_plateau005,A,True,incumbent,hybrid,True,[],0.0,
+73,assessment,1000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.0,
+73,assessment,1000,region_plateau005,C,False,matched,hybrid,False,"['donor unmatched limit', 'pooled unmatched limit', 'region0 donor F1 safeguard']",0.001808703160458891,
+73,assessment,1000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.0,
+73,assessment,1000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.0,
+73,assessment,1000,region_minimax_f1,C,False,matched,hybrid,False,"['donor unmatched limit', 'pooled unmatched limit', 'region0 donor F1 safeguard']",-0.004268976517038614,
+73,assessment,2000,baseline,A,True,incumbent,hybrid,True,[],0.01691717765029166,0.044058364525475346
+73,assessment,2000,baseline,B,True,matched,matched_hybrid,True,[],0.020035200593621127,0.03133215052610139
+73,assessment,2000,baseline,C,False,matched,hybrid,False,['donor unmatched limit'],0.018236457985821186,0.03133215052610139
+73,assessment,2000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.01691717765029166,0.044058364525475346
+73,assessment,2000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.020035200593621127,0.03133215052610139
+73,assessment,2000,region_macro_f1,C,False,matched,hybrid,False,['donor unmatched limit'],0.018236457985821186,0.03133215052610139
+73,assessment,2000,region_plateau005,A,True,incumbent,hybrid,True,[],0.016751055395416714,0.044058364525475346
+73,assessment,2000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.01801276333968682,0.03133215052610139
+73,assessment,2000,region_plateau005,C,False,matched,hybrid,False,['donor unmatched limit'],0.020506844580979178,0.03133215052610139
+73,assessment,2000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.01734389551487764,0.044058364525475346
+73,assessment,2000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.01805796789487296,0.03133215052610139
+73,assessment,2000,region_minimax_f1,C,False,matched,hybrid,False,['donor unmatched limit'],0.016740497902280604,0.03133215052610139
+73,assessment,10000,baseline,A,True,incumbent,hybrid,True,[],0.04875399882132808,0.04383289705425897
+73,assessment,10000,baseline,B,True,matched,matched_hybrid,True,[],0.04775788317697732,0.039409628956763865
+73,assessment,10000,baseline,C,False,matched,hybrid,True,[],0.048862084638871484,0.039409628956763865
+73,assessment,10000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.04875399882132808,0.04383289705425897
+73,assessment,10000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.04775788317697732,0.039409628956763865
+73,assessment,10000,region_macro_f1,C,False,matched,hybrid,True,[],0.048862084638871484,0.039409628956763865
+73,assessment,10000,region_plateau005,A,True,incumbent,hybrid,True,[],0.04435015344180471,0.04383289705425897
+73,assessment,10000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.04401018943156776,0.039409628956763865
+73,assessment,10000,region_plateau005,C,False,matched,hybrid,True,[],0.04523569236397307,0.039409628956763865
+73,assessment,10000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.04528066213129611,0.04383289705425897
+73,assessment,10000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.043887052463169984,0.039409628956763865
+73,assessment,10000,region_minimax_f1,C,False,matched,hybrid,False,['donor unmatched limit'],0.04331043603021578,0.039409628956763865
+101,select,1000,baseline,A,True,incumbent,hybrid,True,[],0.0,
+101,select,1000,baseline,B,True,matched,matched_hybrid,True,[],0.0,
+101,select,1000,baseline,C,False,matched,hybrid,False,"['donor recall safeguard', 'acceptor f1 safeguard', 'acceptor recall safeguard', 'region2 donor F1 safeguard', 'region2 acceptor F1 safeguard']",-0.01134257987952586,
+101,select,1000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.0,
+101,select,1000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.0,
+101,select,1000,region_macro_f1,C,False,matched,hybrid,False,"['donor recall safeguard', 'acceptor f1 safeguard', 'acceptor recall safeguard', 'region2 donor F1 safeguard', 'region2 acceptor F1 safeguard']",-0.01134257987952586,
+101,select,1000,region_plateau005,A,True,incumbent,hybrid,True,[],0.0,
+101,select,1000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.0,
+101,select,1000,region_plateau005,C,False,matched,hybrid,False,"['donor unmatched limit', 'acceptor unmatched limit', 'pooled unmatched limit', 'region2 donor F1 safeguard', 'region2 acceptor F1 safeguard']",-0.009231750818043838,
+101,select,1000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.0,
+101,select,1000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.0,
+101,select,1000,region_minimax_f1,C,False,matched,hybrid,False,"['donor recall safeguard', 'acceptor f1 safeguard', 'acceptor unmatched limit', 'region2 donor F1 safeguard', 'region2 acceptor F1 safeguard']",-0.0111794191570041,
+101,select,2000,baseline,A,True,incumbent,hybrid,True,[],0.019938329618532924,0.05103885137378755
+101,select,2000,baseline,B,True,matched,matched_hybrid,True,[],0.017972623337822236,0.050304340006491255
+101,select,2000,baseline,C,False,matched,hybrid,False,['acceptor recall safeguard'],0.01188106396388261,0.050304340006491255
+101,select,2000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.019938329618532924,0.05103885137378755
+101,select,2000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.017972623337822236,0.050304340006491255
+101,select,2000,region_macro_f1,C,False,matched,hybrid,False,['acceptor recall safeguard'],0.01188106396388261,0.050304340006491255
+101,select,2000,region_plateau005,A,True,incumbent,hybrid,True,[],0.024422302925109052,0.05103885137378755
+101,select,2000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.02301887600436986,0.050304340006491255
+101,select,2000,region_plateau005,C,False,matched,hybrid,False,['region0 acceptor F1 safeguard'],0.015464049353649367,0.050304340006491255
+101,select,2000,region_minimax_f1,A,True,incumbent,hybrid,False,['acceptor recall safeguard'],0.02322414057353367,0.05103885137378755
+101,select,2000,region_minimax_f1,B,True,matched,matched_hybrid,False,['acceptor recall safeguard'],0.022567711660834322,0.050304340006491255
+101,select,2000,region_minimax_f1,C,False,matched,hybrid,False,"['acceptor recall safeguard', 'region0 acceptor F1 safeguard']",0.015080446364681421,0.050304340006491255
+101,select,10000,baseline,A,True,incumbent,hybrid,True,[],0.05330670318108244,0.06039025195943987
+101,select,10000,baseline,B,True,matched,matched_hybrid,False,['acceptor recall safeguard'],0.03968590241209513,0.0588940849662431
+101,select,10000,baseline,C,False,matched,hybrid,False,['acceptor recall safeguard'],0.041479722131692154,0.0588940849662431
+101,select,10000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.05330670318108244,0.06039025195943987
+101,select,10000,region_macro_f1,B,True,matched,matched_hybrid,False,['acceptor recall safeguard'],0.03968590241209513,0.0588940849662431
+101,select,10000,region_macro_f1,C,False,matched,hybrid,False,['acceptor recall safeguard'],0.041479722131692154,0.0588940849662431
+101,select,10000,region_plateau005,A,True,incumbent,hybrid,True,[],0.06599448385859552,0.06039025195943987
+101,select,10000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.050954199464575356,0.0588940849662431
+101,select,10000,region_plateau005,C,False,matched,hybrid,True,[],0.05348358671838632,0.0588940849662431
+101,select,10000,region_minimax_f1,A,True,incumbent,hybrid,False,['acceptor recall safeguard'],0.05896918959222808,0.06039025195943987
+101,select,10000,region_minimax_f1,B,True,matched,matched_hybrid,False,['acceptor recall safeguard'],0.04785674384646066,0.0588940849662431
+101,select,10000,region_minimax_f1,C,False,matched,hybrid,False,['acceptor recall safeguard'],0.049452250389938446,0.0588940849662431
+101,assessment,1000,baseline,A,True,incumbent,hybrid,True,[],0.0,
+101,assessment,1000,baseline,B,True,matched,matched_hybrid,True,[],0.0,
+101,assessment,1000,baseline,C,False,matched,hybrid,False,"['donor recall safeguard', 'acceptor recall safeguard']",0.0008958975032898886,
+101,assessment,1000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.0,
+101,assessment,1000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.0,
+101,assessment,1000,region_macro_f1,C,False,matched,hybrid,False,"['donor recall safeguard', 'acceptor recall safeguard']",0.0008958975032898886,
+101,assessment,1000,region_plateau005,A,True,incumbent,hybrid,True,[],0.0,
+101,assessment,1000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.0,
+101,assessment,1000,region_plateau005,C,False,matched,hybrid,False,"['donor f1 safeguard', 'donor unmatched limit', 'pooled unmatched limit', 'region1 donor F1 safeguard']",-0.0043999506954862655,
+101,assessment,1000,region_minimax_f1,A,True,incumbent,hybrid,True,[],0.0,
+101,assessment,1000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.0,
+101,assessment,1000,region_minimax_f1,C,False,matched,hybrid,False,['donor recall safeguard'],0.005591856302005593,
+101,assessment,2000,baseline,A,True,incumbent,hybrid,True,[],0.014578247644416842,0.03278986758754887
+101,assessment,2000,baseline,B,True,matched,matched_hybrid,True,[],0.015498268744127686,0.028594726667315773
+101,assessment,2000,baseline,C,False,matched,hybrid,False,['acceptor recall safeguard'],0.017430591020486108,0.028594726667315773
+101,assessment,2000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.014578247644416842,0.03278986758754887
+101,assessment,2000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.015498268744127686,0.028594726667315773
+101,assessment,2000,region_macro_f1,C,False,matched,hybrid,False,['acceptor recall safeguard'],0.017430591020486108,0.028594726667315773
+101,assessment,2000,region_plateau005,A,True,incumbent,hybrid,True,[],0.014932719756035995,0.03278986758754887
+101,assessment,2000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.018672576743883118,0.028594726667315773
+101,assessment,2000,region_plateau005,C,False,matched,hybrid,False,['donor unmatched limit'],0.014059775056469048,0.028594726667315773
+101,assessment,2000,region_minimax_f1,A,True,incumbent,hybrid,False,['acceptor recall safeguard'],0.016626230057184055,0.03278986758754887
+101,assessment,2000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.021007214871832824,0.028594726667315773
+101,assessment,2000,region_minimax_f1,C,False,matched,hybrid,True,[],0.023486636639738045,0.028594726667315773
+101,assessment,10000,baseline,A,True,incumbent,hybrid,True,[],0.040242476311261266,0.03484844354971123
+101,assessment,10000,baseline,B,True,matched,matched_hybrid,True,[],0.04528720253020291,0.03079457302886901
+101,assessment,10000,baseline,C,False,matched,hybrid,True,[],0.046939760216361204,0.03079457302886901
+101,assessment,10000,region_macro_f1,A,True,incumbent,hybrid,True,[],0.040242476311261266,0.03484844354971123
+101,assessment,10000,region_macro_f1,B,True,matched,matched_hybrid,True,[],0.04528720253020291,0.03079457302886901
+101,assessment,10000,region_macro_f1,C,False,matched,hybrid,True,[],0.046939760216361204,0.03079457302886901
+101,assessment,10000,region_plateau005,A,True,incumbent,hybrid,True,[],0.046870812006716334,0.03484844354971123
+101,assessment,10000,region_plateau005,B,True,matched,matched_hybrid,True,[],0.047149700217656354,0.03079457302886901
+101,assessment,10000,region_plateau005,C,False,matched,hybrid,True,[],0.04701515712068888,0.03079457302886901
+101,assessment,10000,region_minimax_f1,A,True,incumbent,hybrid,False,['acceptor recall safeguard'],0.042015066506557786,0.03484844354971123
+101,assessment,10000,region_minimax_f1,B,True,matched,matched_hybrid,True,[],0.049440993850802584,0.03079457302886901
+101,assessment,10000,region_minimax_f1,C,False,matched,hybrid,True,[],0.0519591206225235,0.03079457302886901

@@ -14,6 +14,7 @@ This is a research baseline, not a biologically validated splice-site predictor.
 - Versioned model export and saved-model prediction on labeled or unlabeled CSV windows.
 - Experimental both-strand FASTA scanning, validation-selected donor/acceptor thresholds, and continuous held-out interval evaluation.
 - Synthetic tests for dataset construction, training, export, scanning, and leakage guards.
+- Experiment-only longer-context, attention/pooling and hybrid-scanning studies, with recorded decisions and calibration diagnostics.
 
 This is a set of command-line scripts, not a Python package or web service. Scanning is an **experimental research feature**, not a biologically validated predictor. See the [scanner workflow](docs/scanner_pilot.md) and [pilot evidence/status](experiments/scanner_pilot_v001/report.md). No pretrained weights are bundled.
 
@@ -342,6 +343,45 @@ Training checkpoints and logs are saved during the run, but the CLI does not pro
 
 ## Results and limitations
 
+### Latest research: longer context, attention and hybrid scanning
+
+The work after the mined-background baseline is now recorded in a
+[step-by-step research summary](docs/research_progress.md). The short version:
+**the v006 mined-background, 32-channel, 320-base residual model remains the
+supported research incumbent.** This is a research handoff, not a change to CLI
+defaults, bundled weights or a biological validation claim.
+
+We tried wider backbones and longer inputs, then local attention and pooling,
+then a hybrid that uses 1,280 real bases where available and falls back to 320
+near query ends or ambiguous context. Longer context gave useful gains, but
+neither it nor the hybrid cleared every frozen safeguard. Attention and pooling
+did not qualify for promotion; their later confirmation was stopped by the user
+and has no aggregate conclusion.
+
+The hybrid is the main research challenger. Across three training seeds, its
+10 kb development-assessment mean donor/acceptor F1 improved by **4.26 percentage
+points** against v006. It preserved short-model coverage, including identical
+short-only behavior on 1 kb queries. A complete warm 10 kb request took about
+**4.01 seconds**, versus **1.02 seconds** for v006 on the local Apple M3 MPS
+setup. These are native, representative-seed timings, not browser or hosting
+guarantees.
+
+Why not replace the incumbent? In the matched-cohort seed-101 selection
+comparison, acceptor recall fell by **3.87 points**, beyond the allowed two-point
+loss. Better precision and ranking did not cancel that safeguard. The later
+calibration review retained the original threshold procedure; its “accepted with
+revisions” conclusion applies to the next research handoff, **not hybrid
+promotion**. Original reports and unfavorable outcomes remain intact.
+
+Start with the [progress summary](docs/research_progress.md), or go straight to
+the [hybrid report](experiments/standard_hybrid_v009/report.md) and
+[calibration review](experiments/standard_hybrid_v009/continuation/report.md).
+All these panels are already-exposed development data. Repeated seeds are not
+independent biological validation, and annotation-unmatched calls are not
+verified biological errors. v010 has not started; locked-test outcomes were not
+opened. Reproduction needs the retained local inputs and weights, fresh output
+paths and a new authorized run clock—not a rerun into the completed directories.
+
 ### Completed architecture/window comparison
 
 A local c_elegans WBcel235 comparison completed 12 screening runs, six full-cohort
@@ -427,16 +467,21 @@ Important limitations:
 - Annotation-derived labels can be incomplete or ambiguous. Software checks alone do not establish biological correctness.
 - The baseline is genome-specific; transfer to other assemblies or species requires separate evaluation.
 - Pooled models have species-level holdouts, but have not been biologically validated across species.
-- Larger-than-320-base contexts and attention/hybrid models remain untested. The experimental interval pilot has deliberately narrow scope; no universal architecture winner or broad cross-species validity is established.
+- Longer contexts, local attention/pooling and hybrid routing have development-only evidence under `experiments/standard_*`; none replaced the retained incumbent. The experimental interval pilot and later studies have deliberately narrow scope; no universal architecture winner or broad cross-species validity is established.
 
 ## Tests
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest -q tests
 ```
 
 Tests build small synthetic genomes in temporary directories; no downloads or pretrained weights are needed. They check dataset preparation, both training modes with all architectures, valid/invalid model settings, finite forward/backward passes at every tested radius, matched cohorts and overlap removal, validation-only selection, frozen finalization, export/reload and old-bundle compatibility, CSV evaluation, and overwrite protection. The standalone trainer is also tested outside the repository.
+
+The newer experiment checks live beside their scripts rather than under `tests/`.
+See the [research verification notes](docs/research_progress.md#checks-for-this-commit-series)
+for the tested groups and why continuation checks run in separate processes.
+The historical scientific runs are not repeated by the normal test command.
 
 CPU and Apple MPS have synthetic test coverage. MPS tests skip if the backend is unavailable. Development has been on Apple silicon; CUDA has not been verified.
 
@@ -459,6 +504,8 @@ scripts/
   run_scanner_pilot.py      # Sequential resource-bounded within-species pilot
   run_pooled_scanner_pilot.py # Audited pooled extension; current data blockers are reported
 tests/               # Synthetic dataset and training-workflow tests
+experiments/         # Versioned research scripts, contracts, reports and aggregate evidence
+docs/research_progress.md # Plain-language v007–v009b decisions and current handoff
 ```
 
 Run any script with `--help` for its complete options. The scanner is an experimental repository release: no hosted release, service, weights, or biological validity guarantee is provided.

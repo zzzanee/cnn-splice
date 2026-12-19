@@ -1,0 +1,8 @@
+{
+  "created_epoch": 1797638635.670629,
+  "scope": "Reporting/verification only. Legacy and supplementary regression suites isolated after legacy generic-module import collision; no scientific or calibration change. Initial freeze preserved in results/continuation/.",
+  "hashes": {
+    "experiments/standard_hybrid_v009/continuation/review.py": "08da880d168cbec587abdda030efd2318f42a728a280d9611014063ff4b01cda",
+    "experiments/standard_hybrid_v009/continuation/README.md": "f94db97874b13b42015611534ff50cf1cec74a2074cbe7ce0e80dffa52e2bb74"
+  }
+}

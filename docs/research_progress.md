@@ -5,6 +5,26 @@ The detailed reports keep the original decisions and numbers; this is the shorte
 version of what we tried and what we learned. None of this work changed the
 production scanner defaults.
 
+## Where we landed
+
+**Keep v006 as the supported research incumbent. Keep the unchanged hybrid as
+our main research challenger, not a replacement scanner.** The later review
+accepted a revised research direction; it did not reverse the original failed
+gate or authorize deployment. v010 has not started.
+
+| Step | What changed | Where that left us |
+| --- | --- | --- |
+| v007 screen | Wider backbones and longer real input windows | 1,280 bases looked promising; retain v006 pending repeats |
+| v007 confirmation | Paired seeds and a larger training budget | Gains repeated, but seed-101 acceptor recall failed a safeguard |
+| v008 | Local attention and pooling at 320 bases | Neither passed the screen; retain v006 |
+| v008 continuation | Additional fits, stopped by the user | Incomplete; no confirmation conclusion |
+| v009 | Long-context routing with short-context fallback | Better 10 kb results, but not all mandatory gates passed |
+| v009b | Calibration-transfer and comparison review | Original calibration retained; hybrid stays research-only |
+
+These are different questions, not a leaderboard. A model can rank sites better
+while a particular threshold still misses too many acceptors. It can also improve
+a long scan while needing a fallback to cover a short query.
+
 ## 1. v007: try a wider backbone and more real context
 
 We compared wider residual networks and 640/1,280-base inputs with a fresh
@@ -89,6 +109,69 @@ architecture effect. The hybrid remains research-only.
 - [Hybrid report](../experiments/standard_hybrid_v009/report.md)
 - [Run stages and output index](../experiments/standard_hybrid_v009/README.md)
 - [Original retained recipe](../experiments/standard_hybrid_v009/recipe.json)
+
+## 6. v009b: separate better ranking from a reliable operating point
+
+The supplementary review reconstructed the original results and asked whether
+calibration or the comparison design explained the rejection. Its classification
+was **“accepted with revisions” for the research handoff**, not acceptance of the
+hybrid as a supported replacement. The original v009 report and verdict stand.
+
+Three alternative threshold procedures were compared using only held-out tuning
+regions to choose a procedure. That choice still favored the original pooled
+maximum-F1 calibration. One alternative passed all exposed predictive checks,
+but failed the predeclared tuning-transfer checks. Picking it just because its
+later results looked better would have been an after-the-fact rescue.
+
+The review also separates three comparisons:
+
+- **A: actual hybrid against v006.** This asks whether the proposed scanner
+  improves on the incumbent. All 18 baseline predictive checks passed.
+- **B: matched hybrid against its matched short model.** This asks about adding
+  long context within the matched cohort. Seventeen of 18 checks passed; the
+  seed-101 selection acceptor-recall failure remains.
+- **C: actual hybrid against the other cohort's short model.** This is useful
+  diagnostic evidence, but not an isolated test of routing. On a 1 kb query,
+  each hybrid runs only its own short model, so differences there predate long
+  routing. The review proposes reporting C without making it a separate veto;
+  this does not remove the failure in B.
+
+The practical lesson is that improved ranking and a stable threshold are not the
+same thing. On the seed-101 matched 10 kb selection comparison, the hybrid found
+451 of 568 acceptors versus the short model's 473, while producing fewer
+annotation-unmatched calls. Its acceptor ranking improved, but its chosen
+operating point lost 3.87 recall points. That is still outside the two-point
+allowance. A descriptive threshold that looks good on those known outcomes is
+not a newly validated calibration policy.
+
+The next proposed study should separate longer input from the wider anchor
+receptive field, keep the short fallback and numerical safeguards, and examine
+calibration transfer on prospectively separated development data. The amendments
+need user review and separate authorization; this commit does not start that
+study or change the local plan sheets.
+
+- [Supplementary review](../experiments/standard_hybrid_v009/continuation/report.md)
+- [Exact handoff and proposed amendments](../experiments/standard_hybrid_v009/continuation/recipe.json)
+- [Supplementary stages and output index](../experiments/standard_hybrid_v009/continuation/README.md)
+
+## Checks for this commit series
+
+The existing code was tested again while preparing these commits; the historical
+reports above retain their original test counts and run clocks. Current checks:
+
+- Main regression group, including v005–v009 contracts: **258 passed**, plus two
+  subtests. There were 179 warnings, including the known TorchScript/Python 3.14
+  compatibility warning.
+- Residual confirmation contracts, in a separate process: **3 passed**.
+- Supplementary calibration/diagnostic contracts, in a separate process:
+  **5 passed**.
+
+Use separate pytest processes for the latter groups. These experiment scripts
+use generic module names such as `study` and `run`; collecting every experiment
+together can bind the wrong module. The normal application suite remains
+`python -m pytest -q tests` as described in the main README. No new training or full
+scientific replay was run to prepare the commits, and the old native timings
+were not remeasured.
 
 ## Reading these results
 

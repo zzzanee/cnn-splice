@@ -1,0 +1,16 @@
+{
+  "classification": "ACCEPTED WITH REVISIONS",
+  "postflight_verified_epoch": 1797638705.4935958,
+  "total_elapsed_seconds": 1600.4935948848724,
+  "original_files_unchanged": 1730,
+  "policy_files_verified": 36,
+  "owned_processes_alive": [],
+  "within_7200_second_cap": true,
+  "v010_started": false,
+  "final_output_hashes": {
+    "report.md": "87226a225fea273079ec208d38e43ec51321c3f921202fbeb26b29aadd7c9f5f",
+    "recipe.json": "658f9194a59b8d4137ba053293d5277be6cfe6434c747c1d677459628294484a",
+    "results.json": "cded0541ed1856ed49b0af8b3e60c3c9ecdb5b7912ffcdd3d3051a433f76c9c3",
+    "completion.json": "be229bc66957b25d0c817545e12cbeb5a4a241d0701027f14037e0b333ff1270"
+  }
+}
