@@ -55,6 +55,19 @@ are not new rules for choosing a winner after seeing the outcomes.
 - [Attention/pooling report](../experiments/standard_context_v008/report.md)
 - [Unchanged incumbent recipe](../experiments/standard_context_v008/recipe.json)
 
+## 4. v008 continuation: stopped, not confirmed
+
+The follow-up completed the seed-73 control, pooling and attention fits, then
+stopped at the user's request. The seed-101 control reached five complete epochs
+but did not finish. The planned repeats and frozen assessment were incomplete,
+so there is no aggregate confirmation result and no change to the handoff.
+
+The continuation scripts are preserved to explain what ran, not as an instruction
+to resume it. Incremental checkpoints and the stop record remain in the ignored
+local results directory.
+
+- [Stopped-run report](../experiments/standard_context_v008/confirmation/report.md)
+
 ## Reading these results
 
 “Assessment” here means an already-exposed development panel, not an untouched
