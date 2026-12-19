@@ -24,6 +24,21 @@ v006 mined-background, 32-channel, 320-base residual model.
 - [Original screen report](../experiments/standard_residual_v007/report.md)
 - [Retained recipe](../experiments/standard_residual_v007/recipe.json)
 
+## 2. v007 confirmation: the gains repeat, but a safeguard fails
+
+A separately authorized continuation added paired seeds 73 and 101 and an
+18-epoch seed-42 check. Across the three 12-epoch assessment pairs, the longer
+model improved mean AP by 4.27 points and mean F1 by 5.65 points. Training longer
+picked the same earlier checkpoints, rather than producing a new improvement.
+
+We still kept v006. On seed 101's selection panel, acceptor recall fell from
+83.00% to 80.13%, beyond the predeclared two-point allowance. Better average
+scores did not cancel that failure, and thresholds were not adjusted afterward
+to make it disappear.
+
+- [Confirmation report](../experiments/standard_residual_v007/confirmation/report.md)
+- [Confirmation handoff](../experiments/standard_residual_v007/confirmation/recipe.json)
+
 ## Reading these results
 
 “Assessment” here means an already-exposed development panel, not an untouched

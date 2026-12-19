@@ -1,0 +1,3021 @@
+{
+  "decision": "Retain inherited v00632-channel320nt control for v008; no architecture promotion",
+  "architecture_supported": false,
+  "pairs": [
+    {
+      "seed": 42,
+      "epochs": 12,
+      "control": "control_s42_e12",
+      "candidate": "context1280_s42_e12",
+      "selection": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.06376681121010236,
+        "mean_f1_gain": 0.06283959578714582
+      },
+      "assessment": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.050226340494592514,
+        "mean_f1_gain": 0.062442342610047386
+      },
+      "reused": true
+    },
+    {
+      "seed": 42,
+      "epochs": 18,
+      "control": "control_s42_e18",
+      "candidate": "context1280_s42_e18",
+      "selection": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.06376681121010236,
+        "mean_f1_gain": 0.06283959578714582
+      },
+      "assessment": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.050226340494592514,
+        "mean_f1_gain": 0.062442342610047386
+      }
+    },
+    {
+      "seed": 73,
+      "epochs": 12,
+      "control": "control_s73_e12",
+      "candidate": "context1280_s73_e12",
+      "selection": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.050267396994223335,
+        "mean_f1_gain": 0.06035702851582586
+      },
+      "assessment": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.04272680112880922,
+        "mean_f1_gain": 0.05577799074847423
+      }
+    },
+    {
+      "seed": 101,
+      "epochs": 12,
+      "control": "control_s101_e12",
+      "candidate": "context1280_s101_e12",
+      "selection": {
+        "pass_gate": false,
+        "failures": [
+          "acceptor recall safeguard"
+        ],
+        "mean_ap_gain": 0.059665702030076706,
+        "mean_f1_gain": 0.04609894723455671
+      },
+      "assessment": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.03505324848431812,
+        "mean_f1_gain": 0.05113431978559435
+      }
+    }
+  ],
+  "paired12epoch_variability": {
+    "mean_ap_gain": {
+      "paired_gains": [
+        0.050226340494592514,
+        0.04272680112880922,
+        0.03505324848431812
+      ],
+      "mean": 0.042668796702573286,
+      "sample_sd": 0.007586712309898166
+    },
+    "mean_f1_gain": {
+      "paired_gains": [
+        0.062442342610047386,
+        0.05577799074847423,
+        0.05113431978559435
+      ],
+      "mean": 0.05645155104803865,
+      "sample_sd": 0.00568402213731172
+    }
+  },
+  "trials": {
+    "control_s42_e12": {
+      "config": {
+        "length": 320,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "control",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "437a0ca7bdc385f5b6c664944399ccf466058775ee6e79dd6f32cb8ea1f84dbe",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 9,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 623.7707914170023,
+        "parameters": 42531,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 9.5367431640625e-07
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9714736342430115,
+            "acceptor": 0.968982994556427
+          },
+          "recall70": {
+            "donor": 0.9893578886985779,
+            "acceptor": 0.9809939861297607
+          },
+          "recall80": {
+            "donor": 0.9810428619384766,
+            "acceptor": 0.9650523066520691
+          },
+          "recall90": {
+            "donor": 0.9549282193183899,
+            "acceptor": 0.9174878597259521
+          },
+          "recall95": {
+            "donor": 0.9097979068756104,
+            "acceptor": 0.8247551918029785
+          }
+        },
+        "model_sha256": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.11458758301159833,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.08612633300072048,
+            "seconds": [
+              0.07789687499462161,
+              0.07654779199219774,
+              0.07613575000141282
+            ],
+            "median_seconds": 0.07654779199219774,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.0538460000097984,
+            "seconds": [
+              1.0721543749968987,
+              1.0597339579981053,
+              1.0626968750002561
+            ],
+            "median_seconds": 1.0626968750002561,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              180,
+              180,
+              180
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "selection": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7760252365930599,
+          "recall": 0.8241206030150754,
+          "f1": 0.7993501218521527,
+          "tp": 492,
+          "unmatched": 142,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.23666666666666666,
+          "threshold": 0.9714736342430115,
+          "ap": 0.8732952120623332
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8155515370705244,
+          "recall": 0.7592592592592593,
+          "f1": 0.7863993025283348,
+          "tp": 451,
+          "unmatched": 102,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.8677384236918487
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8036253776435045,
+          "recall": 0.8391167192429022,
+          "f1": 0.8209876543209876,
+          "tp": 532,
+          "unmatched": 130,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.21666666666666667,
+          "threshold": 0.9714736342430115,
+          "ap": 0.9011871685418752
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8256410256410256,
+          "recall": 0.7691082802547771,
+          "f1": 0.7963726298433635,
+          "tp": 483,
+          "unmatched": 102,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.876626195957153
+        }
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.098033125002985,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 20.95734833399183,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.356332457988174,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.783485249994555,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.525458166986937,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.7084232079942,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.20825141700334,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.10089445800986,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.889095250022365,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/control_s42_e12/artifact",
+      "model_sha256": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0"
+    },
+    "context1280_s42_e12": {
+      "config": {
+        "length": 1280,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "head": "anchor+mean",
+        "name": "context1280",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 7,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 2850.059901083994,
+        "parameters": 54947,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 1.9073486328125e-06
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9769560694694519,
+            "acceptor": 0.972660481929779
+          },
+          "recall70": {
+            "donor": 0.9951724410057068,
+            "acceptor": 0.9939894676208496
+          },
+          "recall80": {
+            "donor": 0.989651620388031,
+            "acceptor": 0.9885741472244263
+          },
+          "recall90": {
+            "donor": 0.965781033039093,
+            "acceptor": 0.9768491387367249
+          },
+          "recall95": {
+            "donor": 0.9077064990997314,
+            "acceptor": 0.9403784275054932
+          }
+        },
+        "model_sha256": "2677b74dfa7259109330a01aa30ddb6815113145242fc436e4626a6f43b4e585",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.12681670798338018,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.004183082986855879,
+            "seconds": [
+              0.0022675000072922558,
+              0.002181415999075398,
+              0.002318834012839943
+            ],
+            "median_seconds": 0.0022675000072922558,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.0
+          },
+          "10000": {
+            "warmup_seconds": 3.952878417010652,
+            "seconds": [
+              3.9270354590262286,
+              3.9175972920202184,
+              3.9173993750009686
+            ],
+            "median_seconds": 3.9175972920202184,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              130,
+              130,
+              130
+            ],
+            "coverage_fraction": 0.8721
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "selection": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.9227941176470589,
+          "recall": 0.8408710217755444,
+          "f1": 0.8799298860648553,
+          "tp": 502,
+          "unmatched": 42,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.07,
+          "threshold": 0.9769560694694519,
+          "ap": 0.9426437209424905
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8364565587734242,
+          "recall": 0.8265993265993266,
+          "f1": 0.8314987298899238,
+          "tp": 491,
+          "unmatched": 96,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.16,
+          "threshold": 0.972660481929779,
+          "ap": 0.9259235372318961
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.9078726968174204,
+          "recall": 0.8548895899053628,
+          "f1": 0.8805848903330625,
+          "tp": 542,
+          "unmatched": 55,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.09166666666666666,
+          "threshold": 0.9769560694694519,
+          "ap": 0.9464138349278963
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8555729984301413,
+          "recall": 0.8678343949044586,
+          "f1": 0.8616600790513834,
+          "tp": 545,
+          "unmatched": 92,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.15333333333333332,
+          "threshold": 0.972660481929779,
+          "ap": 0.9318522105603169
+        }
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.73171654200996,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.52442670901655,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.39630575000774,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.95273258400266,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.6049817080202,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.65663608399336,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.80404424999142,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 92.3604480420181,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.47593304197653,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/context1280_s42_e12/artifact",
+      "model_sha256": "2677b74dfa7259109330a01aa30ddb6815113145242fc436e4626a6f43b4e585"
+    },
+    "control_s42_e18": {
+      "config": {
+        "length": 320,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "control",
+        "seed": 42,
+        "epochs": 18,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 18,
+        "selected_epoch": 9,
+        "updates": 38304,
+        "training_examples_seen": 4900950,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 965.4593544579984,
+        "parameters": 42531,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 9.5367431640625e-07
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9714736342430115,
+            "acceptor": 0.968982994556427
+          },
+          "recall70": {
+            "donor": 0.9893578886985779,
+            "acceptor": 0.9809939861297607
+          },
+          "recall80": {
+            "donor": 0.9810428619384766,
+            "acceptor": 0.9650523066520691
+          },
+          "recall90": {
+            "donor": 0.9549282193183899,
+            "acceptor": 0.9174878597259521
+          },
+          "recall95": {
+            "donor": 0.9097979068756104,
+            "acceptor": 0.8247551918029785
+          }
+        },
+        "model_sha256": "ddb41ff6021a28684a30ef0e59140ee815b82ea8efad9b497f326f6787499b4e",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.11865754099562764,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.0918428749719169,
+            "seconds": [
+              0.0792905830021482,
+              0.07966699998360127,
+              0.07996920798905194
+            ],
+            "median_seconds": 0.07966699998360127,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.029279416979989,
+            "seconds": [
+              1.1320255000027828,
+              1.0659330829803366,
+              1.0502040839928668
+            ],
+            "median_seconds": 1.0659330829803366,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              180,
+              180,
+              180
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "selection": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7760252365930599,
+          "recall": 0.8241206030150754,
+          "f1": 0.7993501218521527,
+          "tp": 492,
+          "unmatched": 142,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.23666666666666666,
+          "threshold": 0.9714736342430115,
+          "ap": 0.8732952120623332
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8155515370705244,
+          "recall": 0.7592592592592593,
+          "f1": 0.7863993025283348,
+          "tp": 451,
+          "unmatched": 102,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.8677384236918487
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8036253776435045,
+          "recall": 0.8391167192429022,
+          "f1": 0.8209876543209876,
+          "tp": 532,
+          "unmatched": 130,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.21666666666666667,
+          "threshold": 0.9714736342430115,
+          "ap": 0.9011871685418752
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8256410256410256,
+          "recall": 0.7691082802547771,
+          "f1": 0.7963726298433635,
+          "tp": 483,
+          "unmatched": 102,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.876626195957153
+        }
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.910979250009404,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.740706333017442,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.947500540991314,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.79235800000606,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.929455999983475,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.90143108300981,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.758817541995086,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.80231145900325,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.961711666022893,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/control_s42_e18/artifact",
+      "model_sha256": "ddb41ff6021a28684a30ef0e59140ee815b82ea8efad9b497f326f6787499b4e"
+    },
+    "context1280_s42_e18": {
+      "config": {
+        "length": 1280,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "head": "anchor+mean",
+        "name": "context1280",
+        "seed": 42,
+        "epochs": 18,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 18,
+        "selected_epoch": 7,
+        "updates": 38304,
+        "training_examples_seen": 4900950,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 4273.030203875009,
+        "parameters": 54947,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 1.9073486328125e-06
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9769560694694519,
+            "acceptor": 0.972660481929779
+          },
+          "recall70": {
+            "donor": 0.9951724410057068,
+            "acceptor": 0.9939894676208496
+          },
+          "recall80": {
+            "donor": 0.989651620388031,
+            "acceptor": 0.9885741472244263
+          },
+          "recall90": {
+            "donor": 0.965781033039093,
+            "acceptor": 0.9768491387367249
+          },
+          "recall95": {
+            "donor": 0.9077064990997314,
+            "acceptor": 0.9403784275054932
+          }
+        },
+        "model_sha256": "05b1f25fe13b55e728fa38fa603c8f93aca662c1ac6195a74232e859d6475010",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.12651437500608154,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.002937917015515268,
+            "seconds": [
+              0.0022942920040804893,
+              0.002249290992040187,
+              0.002400666009634733
+            ],
+            "median_seconds": 0.0022942920040804893,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.0
+          },
+          "10000": {
+            "warmup_seconds": 3.8984115839994047,
+            "seconds": [
+              3.932051334006246,
+              3.8567111660086084,
+              3.865647375001572
+            ],
+            "median_seconds": 3.865647375001572,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              130,
+              130,
+              130
+            ],
+            "coverage_fraction": 0.8721
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "selection": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.9227941176470589,
+          "recall": 0.8408710217755444,
+          "f1": 0.8799298860648553,
+          "tp": 502,
+          "unmatched": 42,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.07,
+          "threshold": 0.9769560694694519,
+          "ap": 0.9426437209424905
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8364565587734242,
+          "recall": 0.8265993265993266,
+          "f1": 0.8314987298899238,
+          "tp": 491,
+          "unmatched": 96,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.16,
+          "threshold": 0.972660481929779,
+          "ap": 0.9259235372318961
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.9078726968174204,
+          "recall": 0.8548895899053628,
+          "f1": 0.8805848903330625,
+          "tp": 542,
+          "unmatched": 55,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.09166666666666666,
+          "threshold": 0.9769560694694519,
+          "ap": 0.9464138349278963
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8555729984301413,
+          "recall": 0.8678343949044586,
+          "f1": 0.8616600790513834,
+          "tp": 545,
+          "unmatched": 92,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.15333333333333332,
+          "threshold": 0.972660481929779,
+          "ap": 0.9318522105603169
+        }
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 92.99823616698268,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.37534450000385,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.11432654201053,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.04699199998868,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.47588087501936,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 89.79762462500366,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.57708012498915,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 93.24218966701301,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 93.56650791698485,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/context1280_s42_e18/artifact",
+      "model_sha256": "05b1f25fe13b55e728fa38fa603c8f93aca662c1ac6195a74232e859d6475010"
+    },
+    "control_s73_e12": {
+      "config": {
+        "length": 320,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "control",
+        "seed": 73,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 8,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 642.6651970829989,
+        "parameters": 42531,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 9.5367431640625e-07
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.947108805179596,
+            "acceptor": 0.9653477072715759
+          },
+          "recall70": {
+            "donor": 0.9749871492385864,
+            "acceptor": 0.9850067496299744
+          },
+          "recall80": {
+            "donor": 0.9547458291053772,
+            "acceptor": 0.974098265171051
+          },
+          "recall90": {
+            "donor": 0.9011553525924683,
+            "acceptor": 0.9356508851051331
+          },
+          "recall95": {
+            "donor": 0.7620075345039368,
+            "acceptor": 0.8723532557487488
+          }
+        },
+        "model_sha256": "1d2e2112f32a8ddecc4c556f355b711a8f2c08d55d7a5e822085b1a534161dd7",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.11915366700850427,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.09556429099757224,
+            "seconds": [
+              0.07831604100647382,
+              0.07786124999984168,
+              0.0789850419969298
+            ],
+            "median_seconds": 0.07831604100647382,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.0601261670235544,
+            "seconds": [
+              1.1370936669991352,
+              1.0584807500126772,
+              1.0683172499993816
+            ],
+            "median_seconds": 1.0683172499993816,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              172,
+              172,
+              172
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "selection": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8263157894736842,
+          "recall": 0.7889447236180904,
+          "f1": 0.8071979434447301,
+          "tp": 471,
+          "unmatched": 99,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.165,
+          "threshold": 0.947108805179596,
+          "ap": 0.8793806282418947
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7637540453074434,
+          "recall": 0.7946127946127947,
+          "f1": 0.7788778877887789,
+          "tp": 472,
+          "unmatched": 146,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.24333333333333335,
+          "threshold": 0.9653477072715759,
+          "ap": 0.8628955209816261
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8317152103559871,
+          "recall": 0.8107255520504731,
+          "f1": 0.8210862619808307,
+          "tp": 514,
+          "unmatched": 104,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17333333333333334,
+          "threshold": 0.947108805179596,
+          "ap": 0.8978537512785332
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7903469079939668,
+          "recall": 0.8343949044585988,
+          "f1": 0.8117738187451587,
+          "tp": 524,
+          "unmatched": 139,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.23166666666666666,
+          "threshold": 0.9653477072715759,
+          "ap": 0.8938120407067327
+        }
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.57304808299523,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.458209040982183,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.667401040991535,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.481582375010476,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.570824958995217,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.40944733301876,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.425494667026214,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.242703459021868,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.4088960000081,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/control_s73_e12/artifact",
+      "model_sha256": "1d2e2112f32a8ddecc4c556f355b711a8f2c08d55d7a5e822085b1a534161dd7"
+    },
+    "context1280_s73_e12": {
+      "config": {
+        "length": 1280,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "head": "anchor+mean",
+        "name": "context1280",
+        "seed": 73,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 7,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 2869.4726955420047,
+        "parameters": 54947,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 5.7220458984375e-06
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9784987568855286,
+            "acceptor": 0.9832888245582581
+          },
+          "recall70": {
+            "donor": 0.9963356256484985,
+            "acceptor": 0.9961007833480835
+          },
+          "recall80": {
+            "donor": 0.9930042624473572,
+            "acceptor": 0.992546021938324
+          },
+          "recall90": {
+            "donor": 0.9785714745521545,
+            "acceptor": 0.9841742515563965
+          },
+          "recall95": {
+            "donor": 0.9335817098617554,
+            "acceptor": 0.9450870752334595
+          }
+        },
+        "model_sha256": "968cf01c8386b6d07bf9608d72f0986650099bfb2c2c9232f9b6f2a6080edc8a",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.12512499999138527,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.002845042006811127,
+            "seconds": [
+              0.002241084002889693,
+              0.0021788330050185323,
+              0.002334958000574261
+            ],
+            "median_seconds": 0.002241084002889693,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.0
+          },
+          "10000": {
+            "warmup_seconds": 3.992126500001177,
+            "seconds": [
+              4.056269499997143,
+              3.988936250010738,
+              3.9739402909763157
+            ],
+            "median_seconds": 3.988936250010738,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              146,
+              146,
+              146
+            ],
+            "coverage_fraction": 0.8721
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "selection": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8674496644295302,
+          "recall": 0.8659966499162479,
+          "f1": 0.8667225481978206,
+          "tp": 517,
+          "unmatched": 79,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.13166666666666665,
+          "threshold": 0.9784987568855286,
+          "ap": 0.9266151795746571
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8400673400673401,
+          "recall": 0.8400673400673401,
+          "f1": 0.8400673400673401,
+          "tp": 499,
+          "unmatched": 95,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.15833333333333333,
+          "threshold": 0.9832888245582581,
+          "ap": 0.9161957636373104
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.866464339908953,
+          "recall": 0.9006309148264984,
+          "f1": 0.8832173240525909,
+          "tp": 571,
+          "unmatched": 88,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.14666666666666667,
+          "threshold": 0.9784987568855286,
+          "ap": 0.9451559944306596
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.853125,
+          "recall": 0.8694267515923567,
+          "f1": 0.861198738170347,
+          "tp": 546,
+          "unmatched": 94,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.15666666666666668,
+          "threshold": 0.9832888245582581,
+          "ap": 0.9319633998122248
+        }
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.7261714169872,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.98724579199916,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.80050083401147,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 92.3155946659972,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 92.3622406659997,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.37549279100494,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 92.09232941700611,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 92.31917966599576,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 92.94692741701147,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/context1280_s73_e12/artifact",
+      "model_sha256": "968cf01c8386b6d07bf9608d72f0986650099bfb2c2c9232f9b6f2a6080edc8a"
+    },
+    "control_s101_e12": {
+      "config": {
+        "length": 320,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "control",
+        "seed": 101,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 11,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 630.5345165000181,
+        "parameters": 42531,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 3.814697265625e-06
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9789268374443054,
+            "acceptor": 0.9423952698707581
+          },
+          "recall70": {
+            "donor": 0.9921013712882996,
+            "acceptor": 0.9775621294975281
+          },
+          "recall80": {
+            "donor": 0.9855914115905762,
+            "acceptor": 0.9588615298271179
+          },
+          "recall90": {
+            "donor": 0.9620747566223145,
+            "acceptor": 0.912505567073822
+          },
+          "recall95": {
+            "donor": 0.8577736616134644,
+            "acceptor": 0.8143243789672852
+          }
+        },
+        "model_sha256": "0d6867847466a8783b0583cd2569625165176d57490dd3aee67f3ce75e2b165e",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.11529970800620504,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.07854837499326095,
+            "seconds": [
+              0.06840941699920222,
+              0.06845108300331049,
+              0.0708739580004476
+            ],
+            "median_seconds": 0.06845108300331049,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 0.9599062920024153,
+            "seconds": [
+              1.067337625019718,
+              0.980535915994551,
+              1.0161463340045884
+            ],
+            "median_seconds": 1.0161463340045884,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              171,
+              171,
+              171
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "selection": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8214904679376083,
+          "recall": 0.7939698492462312,
+          "f1": 0.807495741056218,
+          "tp": 474,
+          "unmatched": 103,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17166666666666666,
+          "threshold": 0.9789268374443054,
+          "ap": 0.8747696654198858
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7549770290964778,
+          "recall": 0.82996632996633,
+          "f1": 0.7906976744186046,
+          "tp": 493,
+          "unmatched": 160,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.26666666666666666,
+          "threshold": 0.9423952698707581,
+          "ap": 0.8632126276511352
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8338709677419355,
+          "recall": 0.8154574132492114,
+          "f1": 0.8245614035087719,
+          "tp": 517,
+          "unmatched": 103,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17166666666666666,
+          "threshold": 0.9789268374443054,
+          "ap": 0.9060070257612813
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7681159420289855,
+          "recall": 0.8439490445859873,
+          "f1": 0.8042488619119879,
+          "tp": 530,
+          "unmatched": 160,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.26666666666666666,
+          "threshold": 0.9423952698707581,
+          "ap": 0.8884487239766045
+        }
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.432469624996884,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.07469537499128,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.343604290974326,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.973430374986492,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 23.195317790989066,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.346742916997755,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.166166207985952,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.140549333009403,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.374743416003184,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/control_s101_e12/artifact",
+      "model_sha256": "0d6867847466a8783b0583cd2569625165176d57490dd3aee67f3ce75e2b165e"
+    },
+    "context1280_s101_e12": {
+      "config": {
+        "length": 1280,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "head": "anchor+mean",
+        "name": "context1280",
+        "seed": 101,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 8,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 2832.1244352910144,
+        "parameters": 54947,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 3.814697265625e-06
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9545508623123169,
+            "acceptor": 0.9760352373123169
+          },
+          "recall70": {
+            "donor": 0.9899632334709167,
+            "acceptor": 0.9928569793701172
+          },
+          "recall80": {
+            "donor": 0.9799526333808899,
+            "acceptor": 0.9868391156196594
+          },
+          "recall90": {
+            "donor": 0.9414250254631042,
+            "acceptor": 0.9704325199127197
+          },
+          "recall95": {
+            "donor": 0.8570220470428467,
+            "acceptor": 0.9251365065574646
+          }
+        },
+        "model_sha256": "6b3647d8c0b6670c60dffecda73c95aa73c9837a5c1323cf1f1c67f61b367cb6",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.146875624981476,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.003006665996508673,
+            "seconds": [
+              0.0023840419889893383,
+              0.002286750008352101,
+              0.0024307499988935888
+            ],
+            "median_seconds": 0.0023840419889893383,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.0
+          },
+          "10000": {
+            "warmup_seconds": 3.9395864160032943,
+            "seconds": [
+              4.011860458005685,
+              3.9289019589778036,
+              3.94739975000266
+            ],
+            "median_seconds": 3.94739975000266,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              134,
+              134,
+              134
+            ],
+            "coverage_fraction": 0.8721
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "selection": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8994614003590664,
+          "recall": 0.8391959798994975,
+          "f1": 0.8682842287694974,
+          "tp": 501,
+          "unmatched": 56,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.09333333333333334,
+          "threshold": 0.9545508623123169,
+          "ap": 0.9403003213484826
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8439716312056738,
+          "recall": 0.8013468013468014,
+          "f1": 0.8221070811744386,
+          "tp": 476,
+          "unmatched": 88,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.14666666666666667,
+          "threshold": 0.9760352373123169,
+          "ap": 0.9170133757826917
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.9013157894736842,
+          "recall": 0.8643533123028391,
+          "f1": 0.8824476650563607,
+          "tp": 548,
+          "unmatched": 60,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.1,
+          "threshold": 0.9545508623123169,
+          "ap": 0.9392767455216628
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8583061889250815,
+          "recall": 0.839171974522293,
+          "f1": 0.8486312399355878,
+          "tp": 527,
+          "unmatched": 87,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.145,
+          "threshold": 0.9760352373123169,
+          "ap": 0.9252855011848592
+        }
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 89.83666570900823,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.92446291600936,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.35866679198807,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 89.61863841599552,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 89.24550533300499,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.22268079200876,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.27810133300954,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.40483766701072,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 91.35339174998808,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/context1280_s101_e12/artifact",
+      "model_sha256": "6b3647d8c0b6670c60dffecda73c95aa73c9837a5c1323cf1f1c67f61b367cb6"
+    }
+  },
+  "cohorts": {
+    "train": {
+      "source_rows": 272286,
+      "rows": 272275,
+      "removed": {
+        "missing_or_ambiguous_1280_context": 11
+      },
+      "labels": {
+        "none": 136843,
+        "donor": 67746,
+        "acceptor": 67686
+      },
+      "source_sha256": "740184a8b62c69cdb67eb662b03bb9cc0ddf670b714f076af8ff9535e214f3c2",
+      "sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5"
+    },
+    "validation": {
+      "source_rows": 69986,
+      "rows": 69898,
+      "removed": {
+        "expanded_panel_context_overlap": 83,
+        "missing_or_ambiguous_1280_context": 5
+      },
+      "labels": {
+        "none": 36374,
+        "donor": 16794,
+        "acceptor": 16730
+      },
+      "source_sha256": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482",
+      "sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b"
+    }
+  },
+  "limits": [
+    "development only; assessment previously exposed in seed42",
+    "18epoch budget only seed42; repeats12epochs",
+    "not independent biological validation",
+    "1280nt minimum query length"
+  ],
+  "allocation": {
+    "frozen_epoch": 1797613959.586496,
+    "based_only_on18epoch_selection": true,
+    "remaining_seconds": 9833.450057983398,
+    "estimate_per12epoch_pair_seconds": 4392.326372222005,
+    "repeat_seeds": [
+      73,
+      101
+    ],
+    "reason": "both full matched12epoch repeats projected to finish with evaluation"
+  }
+}

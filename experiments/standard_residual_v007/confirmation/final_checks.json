@@ -1,0 +1,12 @@
+{
+  "completed_epoch": 1797623383.1795042,
+  "protected_files_verified_after_tests": 1070,
+  "frozen_sources_verified": 10,
+  "owned_live_processes": [],
+  "report_sha256": "f86b7e3278b62ab85def4547733592173d22d2c5b07906da8917aa8124ba6898",
+  "manifest_sha256": "6466ee88c76ccb0a706e9922e3e524c26adeb45452bd03890aec0043f984e6f5",
+  "results_sha256": "f8acb1056051f429aafe3cc650239005b9668bf8f3187f87db7f7e1d8cc7bd31",
+  "recipe_sha256": "0d69c69a1ddf91b9a6878a5925fa15dc30d565e6155b1c55f1390c9f30ad1393",
+  "additional_time_limit_removal_exercised": false,
+  "reason_to_stop": "All planned pairs complete; frozen recall safeguard failure requires retaining control. No further variants or threshold tuning justified."
+}
