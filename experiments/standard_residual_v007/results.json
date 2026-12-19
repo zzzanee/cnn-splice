@@ -1,0 +1,2877 @@
+{
+  "stage": "standard_residual_v007",
+  "decision": "retain inherited v006 mined32 control for v008; no architecture promotion",
+  "selection": {
+    "frozen_epoch": 1797576492.7784991,
+    "control": "control_s42_e12",
+    "screening_trials": [
+      "control_s42_e12",
+      "width48_s42_e12",
+      "width64_s42_e12",
+      "input640_s42_e12",
+      "context640_s42_e12",
+      "context1280_s42_e12"
+    ],
+    "candidate": "context1280_s42_e12",
+    "gates": {
+      "width48_s42_e12": {
+        "pass_gate": false,
+        "failures": [
+          "minimum useful gain",
+          "donor unmatched limit"
+        ],
+        "mean_ap_gain": 0.004918455829750645,
+        "mean_f1_gain": 0.0039623510650176885
+      },
+      "width64_s42_e12": {
+        "pass_gate": false,
+        "failures": [
+          "minimum useful gain",
+          "donor recall safeguard",
+          "acceptor unmatched limit",
+          "region2 donor F1 safeguard"
+        ],
+        "mean_ap_gain": -0.007313232299244188,
+        "mean_f1_gain": 0.0012079110450350372
+      },
+      "input640_s42_e12": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.03186143323554602,
+        "mean_f1_gain": 0.028826204603818073
+      },
+      "context640_s42_e12": {
+        "pass_gate": false,
+        "failures": [
+          "acceptor unmatched limit"
+        ],
+        "mean_ap_gain": 0.04492783128667577,
+        "mean_f1_gain": 0.049691096210731256
+      },
+      "context1280_s42_e12": {
+        "pass_gate": true,
+        "failures": [],
+        "mean_ap_gain": 0.06376681121010236,
+        "mean_f1_gain": 0.06283959578714582
+      }
+    },
+    "confirmation_trials": [],
+    "assessment_trials": [
+      "control_s42_e12",
+      "context1280_s42_e12"
+    ],
+    "skipped": {
+      "larger_budget_confirmation": "matched24-epoch pair cannot finish with evaluation reserve; retain control",
+      "optional_heads_dilations_96": "prioritized mandatory principal factors and matched confirmation; no factorial or unsupported combined recommendation"
+    },
+    "artifact_hashes": {
+      "control_s42_e12": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0",
+      "context1280_s42_e12": "2677b74dfa7259109330a01aa30ddb6815113145242fc436e4626a6f43b4e585"
+    },
+    "policy_hashes": {
+      "control_s42_e12": "32f9ef3b4482465464ff0ff9fc54a0b8cbc43fa750a6ff55c4bc47645854a8b3",
+      "context1280_s42_e12": "c8de7dda299d15556fc3c6ca0229cfd7930ab426d972317d52096c5b1f35973a"
+    },
+    "selection_metrics_hashes": {
+      "control_s42_e12": "9a100154922168ad1dacb1e91d9c015e8e4a99b862b44fe5a47944b8d6646868",
+      "width48_s42_e12": "8dd45ff9c72e869a8806c49f2940491df38d468a693c40a33481b31e1c6a53ee",
+      "width64_s42_e12": "268e3c2574ab1b45e83b78148d9100b9620e4b8c350fc269a7876adb91686cc9",
+      "input640_s42_e12": "0e34eeecc9e59a39bac062f29f5d94b115263eb392f47104550f22cf02532f41",
+      "context640_s42_e12": "16c08e9952b267379ddca2f85ba42b8cb3bee3f67ddc390b25e33fa339717db6",
+      "context1280_s42_e12": "064ee7337199eff45fed62784075e406689df1229f8ca431c83399644189903f"
+    }
+  },
+  "assessment_gates": {
+    "context1280_s42_e12": {
+      "pass_gate": true,
+      "failures": [],
+      "mean_ap_gain": 0.050226340494592514,
+      "mean_f1_gain": 0.062442342610047386
+    }
+  },
+  "paired_confirmation": [],
+  "trials": {
+    "control_s42_e12": {
+      "config": {
+        "length": 320,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "control",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "437a0ca7bdc385f5b6c664944399ccf466058775ee6e79dd6f32cb8ea1f84dbe",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 9,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 623.7707914170023,
+        "parameters": 42531,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 9.5367431640625e-07
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7760252365930599,
+          "recall": 0.8241206030150754,
+          "f1": 0.7993501218521527,
+          "tp": 492,
+          "unmatched": 142,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.23666666666666666,
+          "threshold": 0.9714736342430115,
+          "ap": 0.8732952120623332
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8155515370705244,
+          "recall": 0.7592592592592593,
+          "f1": 0.7863993025283348,
+          "tp": 451,
+          "unmatched": 102,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.8677384236918487
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8036253776435045,
+          "recall": 0.8391167192429022,
+          "f1": 0.8209876543209876,
+          "tp": 532,
+          "unmatched": 130,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.21666666666666667,
+          "threshold": 0.9714736342430115,
+          "ap": 0.9011871685418752
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8256410256410256,
+          "recall": 0.7691082802547771,
+          "f1": 0.7963726298433635,
+          "tp": 483,
+          "unmatched": 102,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.876626195957153
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9714736342430115,
+            "acceptor": 0.968982994556427
+          },
+          "recall70": {
+            "donor": 0.9893578886985779,
+            "acceptor": 0.9809939861297607
+          },
+          "recall80": {
+            "donor": 0.9810428619384766,
+            "acceptor": 0.9650523066520691
+          },
+          "recall90": {
+            "donor": 0.9549282193183899,
+            "acceptor": 0.9174878597259521
+          },
+          "recall95": {
+            "donor": 0.9097979068756104,
+            "acceptor": 0.8247551918029785
+          }
+        },
+        "model_sha256": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.11458758301159833,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.08612633300072048,
+            "seconds": [
+              0.07789687499462161,
+              0.07654779199219774,
+              0.07613575000141282
+            ],
+            "median_seconds": 0.07654779199219774,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.0538460000097984,
+            "seconds": [
+              1.0721543749968987,
+              1.0597339579981053,
+              1.0626968750002561
+            ],
+            "median_seconds": 1.0626968750002561,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              180,
+              180,
+              180
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.098033125002985,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 20.95734833399183,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.356332457988174,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.783485249994555,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.525458166986937,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.7084232079942,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.20825141700334,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.10089445800986,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.889095250022365,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/control_s42_e12/artifact",
+      "model_sha256": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0"
+    },
+    "width48_s42_e12": {
+      "config": {
+        "length": 320,
+        "channels": 48,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "width48",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 8,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 1103.2691544580011,
+        "parameters": 91315,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 1.9073486328125e-06
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7598784194528876,
+          "recall": 0.8375209380234506,
+          "f1": 0.796812749003984,
+          "tp": 500,
+          "unmatched": 158,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.2633333333333333,
+          "threshold": 0.9328985810279846,
+          "ap": 0.8719428662273502
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8264014466546112,
+          "recall": 0.7693602693602694,
+          "f1": 0.7968613775065388,
+          "tp": 457,
+          "unmatched": 96,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.16,
+          "threshold": 0.9719518423080444,
+          "ap": 0.878927681186333
+        }
+      },
+      "assessment": null,
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9328985810279846,
+            "acceptor": 0.9719518423080444
+          },
+          "recall70": {
+            "donor": 0.9791430234909058,
+            "acceptor": 0.9855625629425049
+          },
+          "recall80": {
+            "donor": 0.9628729820251465,
+            "acceptor": 0.9751999974250793
+          },
+          "recall90": {
+            "donor": 0.9166289567947388,
+            "acceptor": 0.9413536787033081
+          },
+          "recall95": {
+            "donor": 0.8046956062316895,
+            "acceptor": 0.882488489151001
+          }
+        },
+        "model_sha256": "0f2635c889baf3a0f3599e1f4494ab03a1185a472940bd30e308eaf936419173",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.11823162499058526,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.13972441699297633,
+            "seconds": [
+              0.12219783400360029,
+              0.1205954580073012,
+              0.12147466700116638
+            ],
+            "median_seconds": 0.12147466700116638,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.666216749988962,
+            "seconds": [
+              1.663247415999649,
+              1.6635422090039356,
+              1.6556398329994408
+            ],
+            "median_seconds": 1.663247415999649,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              178,
+              178,
+              178
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 35.95773462500074,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 36.51057933400443,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 36.83187454199651,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 35.18751304199395,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 37.3651231249969,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 37.39141887500591,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/width48_s42_e12/artifact",
+      "model_sha256": "0f2635c889baf3a0f3599e1f4494ab03a1185a472940bd30e308eaf936419173"
+    },
+    "width64_s42_e12": {
+      "config": {
+        "length": 320,
+        "channels": 64,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "width64",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 10,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 1306.6243557919952,
+        "parameters": 158531,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 3.814697265625e-06
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8245614035087719,
+          "recall": 0.7872696817420436,
+          "f1": 0.805484147386461,
+          "tp": 470,
+          "unmatched": 100,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.16666666666666666,
+          "threshold": 0.9961854815483093,
+          "ap": 0.8692320523841883
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7742998352553542,
+          "recall": 0.7912457912457912,
+          "f1": 0.7826810990840966,
+          "tp": 470,
+          "unmatched": 137,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.22833333333333333,
+          "threshold": 0.9782794117927551,
+          "ap": 0.8571751187715052
+        }
+      },
+      "assessment": null,
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9961854815483093,
+            "acceptor": 0.9782794117927551
+          },
+          "recall70": {
+            "donor": 0.9991983771324158,
+            "acceptor": 0.9921494722366333
+          },
+          "recall80": {
+            "donor": 0.9977105855941772,
+            "acceptor": 0.981999397277832
+          },
+          "recall90": {
+            "donor": 0.9893893599510193,
+            "acceptor": 0.9449706077575684
+          },
+          "recall95": {
+            "donor": 0.9619030356407166,
+            "acceptor": 0.8290042877197266
+          }
+        },
+        "model_sha256": "f95b85aedfe2c493bff217d101df425c4339dfafb8918a6e1b327f0bf7e37d79",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.11695858399616554,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.17424587500863709,
+            "seconds": [
+              0.14060458300809842,
+              0.14302462499472313,
+              0.14160529199580196
+            ],
+            "median_seconds": 0.14160529199580196,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              1,
+              1,
+              1
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.9401431669975864,
+            "seconds": [
+              1.9460249170078896,
+              1.938943457993446,
+              1.9391112919984153
+            ],
+            "median_seconds": 1.9391112919984153,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              177,
+              177,
+              177
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 42.82264099999156,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 44.16821774998971,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 43.603503833001014,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 42.041856084004394,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 45.35830216600152,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 43.806979625005624,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/width64_s42_e12/artifact",
+      "model_sha256": "f95b85aedfe2c493bff217d101df425c4339dfafb8918a6e1b327f0bf7e37d79"
+    },
+    "input640_s42_e12": {
+      "config": {
+        "length": 640,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "input640",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 8,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 1156.5370490409841,
+        "parameters": 42531,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 2.86102294921875e-06
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8687943262411347,
+          "recall": 0.8207705192629816,
+          "f1": 0.8440999138673557,
+          "tp": 490,
+          "unmatched": 74,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.12333333333333334,
+          "threshold": 0.9677573442459106,
+          "ap": 0.9111468818139004
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8297101449275363,
+          "recall": 0.7710437710437711,
+          "f1": 0.7993019197207679,
+          "tp": 458,
+          "unmatched": 94,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.15666666666666668,
+          "threshold": 0.9800220131874084,
+          "ap": 0.8936096204113736
+        }
+      },
+      "assessment": null,
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9677573442459106,
+            "acceptor": 0.9800220131874084
+          },
+          "recall70": {
+            "donor": 0.9898916482925415,
+            "acceptor": 0.9905203580856323
+          },
+          "recall80": {
+            "donor": 0.9793255925178528,
+            "acceptor": 0.9845904111862183
+          },
+          "recall90": {
+            "donor": 0.943897545337677,
+            "acceptor": 0.9666220545768738
+          },
+          "recall95": {
+            "donor": 0.8805092573165894,
+            "acceptor": 0.9327268600463867
+          }
+        },
+        "model_sha256": "268f48a0d7fa61c5b82d9f7681f9d6c5dd6bbd6253f7b5f81f647c7bf4c3ee01",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.1206490839831531,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.0960995829955209,
+            "seconds": [
+              0.07356841702130623,
+              0.07295683398842812,
+              0.06946216698270291
+            ],
+            "median_seconds": 0.07295683398842812,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.361
+          },
+          "10000": {
+            "warmup_seconds": 1.7404479580000043,
+            "seconds": [
+              1.7419452080212068,
+              1.7377702499798033,
+              1.746719499991741
+            ],
+            "median_seconds": 1.7419452080212068,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              156,
+              156,
+              156
+            ],
+            "coverage_fraction": 0.9361
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 38.18604429200059,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 38.31005504101631,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 38.24560024999664,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 38.251092000020435,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 38.049315250013024,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 38.30215229201713,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/input640_s42_e12/artifact",
+      "model_sha256": "268f48a0d7fa61c5b82d9f7681f9d6c5dd6bbd6253f7b5f81f647c7bf4c3ee01"
+    },
+    "context640_s42_e12": {
+      "config": {
+        "length": 640,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "head": "anchor+mean",
+        "name": "context640",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 8,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 1321.7636832909775,
+        "parameters": 48739,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 3.814697265625e-06
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8862815884476535,
+          "recall": 0.8224455611390284,
+          "f1": 0.8531711555169418,
+          "tp": 491,
+          "unmatched": 63,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.105,
+          "threshold": 0.9763444662094116,
+          "ap": 0.9231930288387007
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8145161290322581,
+          "recall": 0.8501683501683501,
+          "f1": 0.8319604612850082,
+          "tp": 505,
+          "unmatched": 115,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.19166666666666668,
+          "threshold": 0.9760003685951233,
+          "ap": 0.9076962694888328
+        }
+      },
+      "assessment": null,
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9763444662094116,
+            "acceptor": 0.9760003685951233
+          },
+          "recall70": {
+            "donor": 0.9934481978416443,
+            "acceptor": 0.9917309880256653
+          },
+          "recall80": {
+            "donor": 0.9862187504768372,
+            "acceptor": 0.9844145774841309
+          },
+          "recall90": {
+            "donor": 0.9616472721099854,
+            "acceptor": 0.9654659032821655
+          },
+          "recall95": {
+            "donor": 0.9052411317825317,
+            "acceptor": 0.9296221137046814
+          }
+        },
+        "model_sha256": "46b6907811e069ab3f8c40db0cb1ed2c65221190c60b4517bcc699846f7c524d",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.12232687501818873,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.10198641600436531,
+            "seconds": [
+              0.08146987500367686,
+              0.08005579200107604,
+              0.08095820900052786
+            ],
+            "median_seconds": 0.08095820900052786,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.361
+          },
+          "10000": {
+            "warmup_seconds": 1.9634063749981578,
+            "seconds": [
+              1.9623743339907378,
+              1.9600837909965776,
+              1.971626209007809
+            ],
+            "median_seconds": 1.9623743339907378,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              144,
+              144,
+              144
+            ],
+            "coverage_fraction": 0.9361
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 42.984763792017475,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 43.40648162498837,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 42.914974542014534,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 42.766478375007864,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 42.69979054201394,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 44.60740358300973,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/context640_s42_e12/artifact",
+      "model_sha256": "46b6907811e069ab3f8c40db0cb1ed2c65221190c60b4517bcc699846f7c524d"
+    },
+    "context1280_s42_e12": {
+      "config": {
+        "length": 1280,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "head": "anchor+mean",
+        "name": "context1280",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 7,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 2850.059901083994,
+        "parameters": 54947,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 1.9073486328125e-06
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.9227941176470589,
+          "recall": 0.8408710217755444,
+          "f1": 0.8799298860648553,
+          "tp": 502,
+          "unmatched": 42,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.07,
+          "threshold": 0.9769560694694519,
+          "ap": 0.9426437209424905
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8364565587734242,
+          "recall": 0.8265993265993266,
+          "f1": 0.8314987298899238,
+          "tp": 491,
+          "unmatched": 96,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.16,
+          "threshold": 0.972660481929779,
+          "ap": 0.9259235372318961
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.9078726968174204,
+          "recall": 0.8548895899053628,
+          "f1": 0.8805848903330625,
+          "tp": 542,
+          "unmatched": 55,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.09166666666666666,
+          "threshold": 0.9769560694694519,
+          "ap": 0.9464138349278963
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8555729984301413,
+          "recall": 0.8678343949044586,
+          "f1": 0.8616600790513834,
+          "tp": 545,
+          "unmatched": 92,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.15333333333333332,
+          "threshold": 0.972660481929779,
+          "ap": 0.9318522105603169
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9769560694694519,
+            "acceptor": 0.972660481929779
+          },
+          "recall70": {
+            "donor": 0.9951724410057068,
+            "acceptor": 0.9939894676208496
+          },
+          "recall80": {
+            "donor": 0.989651620388031,
+            "acceptor": 0.9885741472244263
+          },
+          "recall90": {
+            "donor": 0.965781033039093,
+            "acceptor": 0.9768491387367249
+          },
+          "recall95": {
+            "donor": 0.9077064990997314,
+            "acceptor": 0.9403784275054932
+          }
+        },
+        "model_sha256": "2677b74dfa7259109330a01aa30ddb6815113145242fc436e4626a6f43b4e585",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.12681670798338018,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.004183082986855879,
+            "seconds": [
+              0.0022675000072922558,
+              0.002181415999075398,
+              0.002318834012839943
+            ],
+            "median_seconds": 0.0022675000072922558,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.0
+          },
+          "10000": {
+            "warmup_seconds": 3.952878417010652,
+            "seconds": [
+              3.9270354590262286,
+              3.9175972920202184,
+              3.9173993750009686
+            ],
+            "median_seconds": 3.9175972920202184,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              130,
+              130,
+              130
+            ],
+            "coverage_fraction": 0.8721
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.73171654200996,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.52442670901655,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.39630575000774,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.95273258400266,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.6049817080202,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.65663608399336,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.80404424999142,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 92.3604480420181,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 90.47593304197653,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/context1280_s42_e12/artifact",
+      "model_sha256": "2677b74dfa7259109330a01aa30ddb6815113145242fc436e4626a6f43b4e585"
+    }
+  },
+  "preflight": {
+    "hardware": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "torch": "2.15.0",
+    "device": "Apple M3 MPS",
+    "precision": "float32",
+    "batch_size": 128,
+    "cpu_threads": 1,
+    "variants": {
+      "control": {
+        "config": {
+          "length": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean"
+        },
+        "parameters": 42531,
+        "anchor_receptive_field": 259,
+        "head_shape": [
+          64,
+          64
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 320,
+        "forward_batch128_seconds": [
+          0.00774762500077486,
+          0.0055048749927664176,
+          0.005638665999867953
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.07963933299470227,
+            "seconds": [
+              0.07280304101004731,
+              0.07120079200831242,
+              0.07036100000550505
+            ],
+            "median_seconds": 0.07120079200831242,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.0019367079949006,
+            "seconds": [
+              1.0082652089913609,
+              1.0098695829947246,
+              1.0137342919915682
+            ],
+            "median_seconds": 1.0098695829947246,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 828928,
+        "mps_driver_allocated_bytes": 42418176
+      },
+      "width48": {
+        "config": {
+          "length": 320,
+          "channels": 48,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean"
+        },
+        "parameters": 91315,
+        "anchor_receptive_field": 259,
+        "head_shape": [
+          64,
+          96
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 320,
+        "forward_batch128_seconds": [
+          0.010235374997137114,
+          0.010251457992126234,
+          0.010119166006916203
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.12541074999899138,
+            "seconds": [
+              0.11585937500058208,
+              0.115130333986599,
+              0.11588454199954867
+            ],
+            "median_seconds": 0.11585937500058208,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.599643916997593,
+            "seconds": [
+              1.6124396660015918,
+              1.6154407499998342,
+              1.6180871660035336
+            ],
+            "median_seconds": 1.6154407499998342,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 1023232,
+        "mps_driver_allocated_bytes": 76234752
+      },
+      "width64": {
+        "config": {
+          "length": 320,
+          "channels": 64,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean"
+        },
+        "parameters": 158531,
+        "anchor_receptive_field": 259,
+        "head_shape": [
+          64,
+          128
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 320,
+        "forward_batch128_seconds": [
+          0.011983791991951875,
+          0.011878416989929974,
+          0.011496499995701015
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.14094783300242852,
+            "seconds": [
+              0.13558433299476746,
+              0.13518050000129733,
+              0.13584729099238757
+            ],
+            "median_seconds": 0.13558433299476746,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.8820875839883229,
+            "seconds": [
+              1.9070285000052536,
+              1.9101037499931408,
+              1.9050012080115266
+            ],
+            "median_seconds": 1.9070285000052536,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 1291264,
+        "mps_driver_allocated_bytes": 1082867712
+      },
+      "input640": {
+        "config": {
+          "length": 640,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean"
+        },
+        "parameters": 42531,
+        "anchor_receptive_field": 259,
+        "head_shape": [
+          64,
+          64
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 640,
+        "forward_batch128_seconds": [
+          0.011133582986076362,
+          0.010808792008901946,
+          0.010869167002965696
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.07313479200820439,
+            "seconds": [
+              0.07114979199832305,
+              0.06957091600634158,
+              0.0705053329875227
+            ],
+            "median_seconds": 0.0705053329875227,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.361
+          },
+          "10000": {
+            "warmup_seconds": 1.7147507089975988,
+            "seconds": [
+              1.7066816669976106,
+              1.7170554589974927,
+              1.7072866660018917
+            ],
+            "median_seconds": 1.7072866660018917,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.9361
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 1484288,
+        "mps_driver_allocated_bytes": 1116422144
+      },
+      "context640": {
+        "config": {
+          "length": 640,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "head": "anchor+mean"
+        },
+        "parameters": 48739,
+        "anchor_receptive_field": 515,
+        "head_shape": [
+          64,
+          64
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 640,
+        "forward_batch128_seconds": [
+          0.012338291999185458,
+          0.012260832998435944,
+          0.012402542008203454
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.08292829099809751,
+            "seconds": [
+              0.07967279199510813,
+              0.07886845800385345,
+              0.07822837500134483
+            ],
+            "median_seconds": 0.07886845800385345,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.361
+          },
+          "10000": {
+            "warmup_seconds": 1.9683555829979014,
+            "seconds": [
+              1.9701950419985224,
+              1.969465082991519,
+              1.969089416001225
+            ],
+            "median_seconds": 1.969465082991519,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 18722,
+                "sequence_end": 1278,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.9361
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 1509376,
+        "mps_driver_allocated_bytes": 1116422144
+      },
+      "context1280": {
+        "config": {
+          "length": 1280,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "head": "anchor+mean"
+        },
+        "parameters": 54947,
+        "anchor_receptive_field": 1027,
+        "head_shape": [
+          64,
+          64
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 1280,
+        "forward_batch128_seconds": [
+          0.026446249990840442,
+          0.02623312499781605,
+          0.02598200000647921
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.004502916010096669,
+            "seconds": [
+              0.0025354579993290827,
+              0.0022838329896330833,
+              0.002269874996272847
+            ],
+            "median_seconds": 0.0022838329896330833,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 0,
+                "sequence_end": 2000,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.0
+          },
+          "10000": {
+            "warmup_seconds": 3.8777888339973288,
+            "seconds": [
+              3.8919094579905504,
+              3.9146630830073263,
+              3.8833373749948805
+            ],
+            "median_seconds": 3.8919094579905504,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 17442,
+                "sequence_end": 2558,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.8721
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 2845184,
+        "mps_driver_allocated_bytes": 1116422144
+      }
+    },
+    "elapsed_seconds": 52.814083792007295,
+    "onnx": "unavailable: onnx package absent; no installation solely for optional export",
+    "optional96": "not attempted: prioritize matched confirmation and mandatory context factors"
+  },
+  "cohorts": {
+    "train": {
+      "source_rows": 272286,
+      "rows": 272275,
+      "removed": {
+        "missing_or_ambiguous_1280_context": 11
+      },
+      "labels": {
+        "none": 136843,
+        "donor": 67746,
+        "acceptor": 67686
+      },
+      "source_sha256": "740184a8b62c69cdb67eb662b03bb9cc0ddf670b714f076af8ff9535e214f3c2",
+      "sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5"
+    },
+    "validation": {
+      "source_rows": 69986,
+      "rows": 69898,
+      "removed": {
+        "expanded_panel_context_overlap": 83,
+        "missing_or_ambiguous_1280_context": 5
+      },
+      "labels": {
+        "none": 36374,
+        "donor": 16794,
+        "acceptor": 16730
+      },
+      "source_sha256": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482",
+      "sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b"
+    }
+  },
+  "roles": {
+    "reference": {
+      "fasta_sha256": "739d1fb774ef9f5a2de12fd16de3e559201d00d69502b7013d820584d9369220",
+      "annotation_sha256": "8d5ee9ffb5d33868b28f9c4471dacf6d014139dc04563cac2836cf4e96455544",
+      "audit_sha256": "5e1c98a9266f885c0e0147755f88c96af3524819f9f739314ac904534a3abaa0",
+      "features_sha256": "38c1f41ea2dd098b098b32e73a7e237e82a8125cc22bacb1587c4334a73f0cd2",
+      "transcript_feature": "mRNA,piRNA,ncRNA,transcript,tRNA,miRNA,lncRNA,snoRNA,primary_transcript,pseudogenic_tRNA,antisense_RNA,snRNA,rRNA,scRNA,pseudogenic_rRNA",
+      "counts": {
+        "duplicate_transcript_sites": 139901,
+        "unique_sites": 225213
+      },
+      "chromosomes": {
+        "train": [
+          "NC_003279.8",
+          "NC_003280.10",
+          "NC_003281.10",
+          "NC_003282.8"
+        ],
+        "validation": [
+          "NC_003284.9"
+        ],
+        "test": [
+          "NC_003283.11"
+        ]
+      }
+    },
+    "coordinate_contract": "1-based inclusive, original strand; donor/acceptor first/last intronic base in transcript orientation; zero-base match tolerance",
+    "chromosome": "NC_003284.9",
+    "panels": [
+      {
+        "role": "tune",
+        "region": 0,
+        "start": 1000001,
+        "end": 1200000,
+        "reference_sites": {
+          "donor": 249,
+          "acceptor": 247
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.350955,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 45,
+        "genes_per_100kb": 22.5,
+        "intron_length_quantiles": [
+          41.0,
+          49.0,
+          107.0,
+          370.0,
+          5372.0
+        ],
+        "introns_unique_coordinate_pairs": 251
+      },
+      {
+        "role": "tune",
+        "region": 1,
+        "start": 6000001,
+        "end": 6200000,
+        "reference_sites": {
+          "donor": 257,
+          "acceptor": 255
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.346955,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 86,
+        "genes_per_100kb": 43.0,
+        "intron_length_quantiles": [
+          41.0,
+          48.0,
+          55.5,
+          263.5,
+          5029.0
+        ],
+        "introns_unique_coordinate_pairs": 262
+      },
+      {
+        "role": "tune",
+        "region": 2,
+        "start": 11000001,
+        "end": 11200000,
+        "reference_sites": {
+          "donor": 293,
+          "acceptor": 291
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.3494,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 75,
+        "genes_per_100kb": 37.5,
+        "intron_length_quantiles": [
+          40.0,
+          48.0,
+          57.5,
+          193.5,
+          11630.0
+        ],
+        "introns_unique_coordinate_pairs": 296
+      },
+      {
+        "role": "select",
+        "region": 0,
+        "start": 2000001,
+        "end": 2200000,
+        "reference_sites": {
+          "donor": 183,
+          "acceptor": 182
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.350645,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 61,
+        "genes_per_100kb": 30.5,
+        "intron_length_quantiles": [
+          42.0,
+          49.0,
+          57.5,
+          287.75,
+          7099.0
+        ],
+        "introns_unique_coordinate_pairs": 186
+      },
+      {
+        "role": "select",
+        "region": 1,
+        "start": 7000001,
+        "end": 7200000,
+        "reference_sites": {
+          "donor": 210,
+          "acceptor": 208
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.34398,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 58,
+        "genes_per_100kb": 29.0,
+        "intron_length_quantiles": [
+          40.0,
+          47.0,
+          52.0,
+          244.0,
+          5286.0
+        ],
+        "introns_unique_coordinate_pairs": 213
+      },
+      {
+        "role": "select",
+        "region": 2,
+        "start": 12000001,
+        "end": 12200000,
+        "reference_sites": {
+          "donor": 204,
+          "acceptor": 204
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.35141,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 81,
+        "genes_per_100kb": 40.5,
+        "intron_length_quantiles": [
+          41.0,
+          47.0,
+          55.0,
+          251.0,
+          7669.0
+        ],
+        "introns_unique_coordinate_pairs": 205
+      },
+      {
+        "role": "assessment",
+        "region": 0,
+        "start": 3000001,
+        "end": 3200000,
+        "reference_sites": {
+          "donor": 228,
+          "acceptor": 226
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.362085,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 74,
+        "genes_per_100kb": 37.0,
+        "intron_length_quantiles": [
+          41.0,
+          48.0,
+          53.0,
+          212.75,
+          2961.0
+        ],
+        "introns_unique_coordinate_pairs": 232
+      },
+      {
+        "role": "assessment",
+        "region": 1,
+        "start": 9000001,
+        "end": 9200000,
+        "reference_sites": {
+          "donor": 179,
+          "acceptor": 178
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.34876,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 80,
+        "genes_per_100kb": 40.0,
+        "intron_length_quantiles": [
+          41.0,
+          48.0,
+          86.5,
+          375.75,
+          6267.0
+        ],
+        "introns_unique_coordinate_pairs": 184
+      },
+      {
+        "role": "assessment",
+        "region": 2,
+        "start": 15000001,
+        "end": 15200000,
+        "reference_sites": {
+          "donor": 227,
+          "acceptor": 224
+        },
+        "ambiguous_or_end_positions": 0,
+        "gc": 0.35888,
+        "cross_role_context_exclusions": 0,
+        "overlapping_genes": 72,
+        "genes_per_100kb": 36.0,
+        "intron_length_quantiles": [
+          41.0,
+          48.0,
+          58.0,
+          318.5,
+          20089.0
+        ],
+        "introns_unique_coordinate_pairs": 231
+      }
+    ],
+    "roles": "train I-IV; sampled validation X minus continuous panels/context; tune/select/assessment X disjoint; all development",
+    "checkpoint_screen": "first50000 bases of each select region",
+    "eligibility_artifacts": {
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/assessment_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/assessment_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/assessment_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/select_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/select_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+      "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/select_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+    },
+    "annotation_unmatched": "not verified biological errors",
+    "untouched_test": "None proven locally. Do not score V or claim other preconsulted species untouched. Need newly acquired independently held-out reference/annotations or prospective independent experimental data with documented provenance, reserved before development; only v009 may open locked outcomes.",
+    "source_audit_sha256": "4e6a8adfb67f067e4b2c8d2b1bc00845f2ef092f8006e2c2ceee92c4ee9c3b71"
+  },
+  "inherited_control_artifact": "results/standard_methodology_v006/trials/mined_s42/window",
+  "recipe": "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/standard_residual_v007/recipe.json"
+}
