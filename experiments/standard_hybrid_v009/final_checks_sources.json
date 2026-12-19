@@ -1,0 +1,8 @@
+{
+  "created_epoch": 1797636415.723258,
+  "scope": "Supplemental outcome-independent metric regression, real-model boundary/ambiguity and reload/immutability checks; no routing/policy/gate changes",
+  "hashes": {
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/standard_hybrid_v009/finalize.py": "4da606421a41e8c2eb7ad13b594494281785ba29542dedd705ba2cb0b5f4a4a7",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/standard_hybrid_v009/test_metrics_v009.py": "86f91702e5216a79b411df8c75291b02f15200ab1fe4167b6eacc384d8b001d8"
+  }
+}

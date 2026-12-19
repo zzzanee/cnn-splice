@@ -1,0 +1,20 @@
+{
+  "stage": "standard_hybrid_v009",
+  "decision": "retain",
+  "verified_epoch": 1797636465.629618,
+  "elapsed_seconds": 1455.6296179294586,
+  "deadline_utc": "2026-12-19T02:03:30+00:00",
+  "finished_before_deadline": true,
+  "protected_files_unchanged": 1643,
+  "owned_processes_alive": [],
+  "tests": "258 passed, 179 warnings, 2 subtests passed in 120.84s",
+  "final_output_sha256": {
+    "report.md": "cdc7ff15eb25e38226da83b41edf3702160950cd054294b3b115a90ad1f60c38",
+    "recipe.json": "91fd41acb19cd86f825305ff18f2b06c755bed154f16f6a1ccfbb73c53008d44",
+    "results.json": "180655c782d8052a6623bb6465b0eeff2f917bcfccc068c0dbe79679a128131c",
+    "final_checks.json": "5bffdfb8104457a9a52d21261dfea182cb0c3940c3bd97b071f1be9ed51fd66c",
+    "final_checks_sources.json": "0ced0da4249828b3894e8e31ea803ae335360423faee75c25a5c43b0f491c185",
+    "README.md": "19c765733db3385d809f8714e990277189453797332bb4d79ff7283ac538c674"
+  },
+  "v010_started": false
+}

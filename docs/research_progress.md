@@ -68,6 +68,28 @@ local results directory.
 
 - [Stopped-run report](../experiments/standard_context_v008/confirmation/report.md)
 
+## 5. v009: keep long context where it fits, fall back near query ends
+
+The hybrid uses a real 1,280-base window when one is available, otherwise a real
+320-base window, otherwise an explicit unscored position. It does not pad missing
+DNA, average the models or switch on a confidence score. This preserves the
+short model's coverage, including on 1 kb queries.
+
+Across three seeds, assessment 10 kb mean F1 improved by 4.26 points against the
+v006 incumbent. The complete warm request took about 4.01 seconds locally,
+compared with 1.02 seconds for v006. Direct-inference checks agreed with saved-score
+replay, and boundary/ambiguity tests checked both strands and fallback behavior.
+No models were trained in this stage.
+
+The original decision was still to retain v006: mandatory matched-control gates
+included a seed-101 acceptor-recall failure. Differences between the v006 and
+v007 training cohorts also mean their scanner comparison cannot isolate an
+architecture effect. The hybrid remains research-only.
+
+- [Hybrid report](../experiments/standard_hybrid_v009/report.md)
+- [Run stages and output index](../experiments/standard_hybrid_v009/README.md)
+- [Original retained recipe](../experiments/standard_hybrid_v009/recipe.json)
+
 ## Reading these results
 
 “Assessment” here means an already-exposed development panel, not an untouched

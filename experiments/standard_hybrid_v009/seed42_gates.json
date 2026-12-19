@@ -1,0 +1,475 @@
+{
+  "quality_eligible": true,
+  "gates": [
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 1000,
+      "control": "incumbent",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.0,
+      "mean_long_branch_ap_gain": null
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 1000,
+      "control": "matched",
+      "candidate": "matched_hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.0,
+      "mean_long_branch_ap_gain": null
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 1000,
+      "control": "matched",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.02139441374060963,
+      "mean_long_branch_ap_gain": null
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 2000,
+      "control": "incumbent",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.017821950122878683,
+      "mean_long_branch_ap_gain": 0.051398796034452854
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 2000,
+      "control": "matched",
+      "candidate": "matched_hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.027694511013167278,
+      "mean_long_branch_ap_gain": 0.06739458248879154
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 2000,
+      "control": "matched",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.0381377886184921,
+      "mean_long_branch_ap_gain": 0.06739458248879154
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 10000,
+      "control": "incumbent",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.03774687821677025,
+      "mean_long_branch_ap_gain": 0.06032381942258752
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 10000,
+      "control": "matched",
+      "candidate": "matched_hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.05552404885772988,
+      "mean_long_branch_ap_gain": 0.06721798541341673
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "length": 10000,
+      "control": "matched",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.056582517003231914,
+      "mean_long_branch_ap_gain": 0.06721798541341673
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 1000,
+      "control": "incumbent",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.0,
+      "mean_long_branch_ap_gain": null
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 1000,
+      "control": "matched",
+      "candidate": "matched_hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.0,
+      "mean_long_branch_ap_gain": null
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 1000,
+      "control": "matched",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.02622157319974905,
+      "mean_long_branch_ap_gain": null
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 2000,
+      "control": "incumbent",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.011438197284508012,
+      "mean_long_branch_ap_gain": 0.031991794385481775
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 2000,
+      "control": "matched",
+      "candidate": "matched_hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.022958624346455292,
+      "mean_long_branch_ap_gain": 0.04606116095442281
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 2000,
+      "control": "matched",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.03587127103172061,
+      "mean_long_branch_ap_gain": 0.04606116095442281
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 10000,
+      "control": "incumbent",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.03880843115513921,
+      "mean_long_branch_ap_gain": 0.031371144645661375
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 10000,
+      "control": "matched",
+      "candidate": "matched_hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.05757965337200521,
+      "mean_long_branch_ap_gain": 0.046342435136439764
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "length": 10000,
+      "control": "matched",
+      "candidate": "hybrid",
+      "pass_gate": true,
+      "failures": [],
+      "mean_f1_gain": 0.06033225102932532,
+      "mean_long_branch_ap_gain": 0.046342435136439764
+    }
+  ],
+  "routing": [
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 0,
+      "length": 1000,
+      "all_annotations": [
+        183,
+        182
+      ],
+      "requested": 400000,
+      "short_eligible": 272400,
+      "long": 0,
+      "short_fallback": 272400,
+      "long_share": 0.0
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 0,
+      "length": 2000,
+      "all_annotations": [
+        183,
+        182
+      ],
+      "requested": 400000,
+      "short_eligible": 336200,
+      "long": 144200,
+      "short_fallback": 192000,
+      "long_share": 0.42891136228435456
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 0,
+      "length": 10000,
+      "all_annotations": [
+        183,
+        182
+      ],
+      "requested": 400000,
+      "short_eligible": 387240,
+      "long": 348840,
+      "short_fallback": 38400,
+      "long_share": 0.900836690424543
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 1,
+      "length": 1000,
+      "all_annotations": [
+        210,
+        208
+      ],
+      "requested": 400000,
+      "short_eligible": 272400,
+      "long": 0,
+      "short_fallback": 272400,
+      "long_share": 0.0
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 1,
+      "length": 2000,
+      "all_annotations": [
+        210,
+        208
+      ],
+      "requested": 400000,
+      "short_eligible": 336200,
+      "long": 144200,
+      "short_fallback": 192000,
+      "long_share": 0.42891136228435456
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 1,
+      "length": 10000,
+      "all_annotations": [
+        210,
+        208
+      ],
+      "requested": 400000,
+      "short_eligible": 387240,
+      "long": 348840,
+      "short_fallback": 38400,
+      "long_share": 0.900836690424543
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 2,
+      "length": 1000,
+      "all_annotations": [
+        204,
+        204
+      ],
+      "requested": 400000,
+      "short_eligible": 272400,
+      "long": 0,
+      "short_fallback": 272400,
+      "long_share": 0.0
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 2,
+      "length": 2000,
+      "all_annotations": [
+        204,
+        204
+      ],
+      "requested": 400000,
+      "short_eligible": 336200,
+      "long": 144200,
+      "short_fallback": 192000,
+      "long_share": 0.42891136228435456
+    },
+    {
+      "seed": 42,
+      "role": "select",
+      "region": 2,
+      "length": 10000,
+      "all_annotations": [
+        204,
+        204
+      ],
+      "requested": 400000,
+      "short_eligible": 387240,
+      "long": 348840,
+      "short_fallback": 38400,
+      "long_share": 0.900836690424543
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 0,
+      "length": 1000,
+      "all_annotations": [
+        228,
+        226
+      ],
+      "requested": 400000,
+      "short_eligible": 272400,
+      "long": 0,
+      "short_fallback": 272400,
+      "long_share": 0.0
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 0,
+      "length": 2000,
+      "all_annotations": [
+        228,
+        226
+      ],
+      "requested": 400000,
+      "short_eligible": 336200,
+      "long": 144200,
+      "short_fallback": 192000,
+      "long_share": 0.42891136228435456
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 0,
+      "length": 10000,
+      "all_annotations": [
+        228,
+        226
+      ],
+      "requested": 400000,
+      "short_eligible": 387240,
+      "long": 348840,
+      "short_fallback": 38400,
+      "long_share": 0.900836690424543
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 1,
+      "length": 1000,
+      "all_annotations": [
+        179,
+        178
+      ],
+      "requested": 400000,
+      "short_eligible": 272400,
+      "long": 0,
+      "short_fallback": 272400,
+      "long_share": 0.0
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 1,
+      "length": 2000,
+      "all_annotations": [
+        179,
+        178
+      ],
+      "requested": 400000,
+      "short_eligible": 336200,
+      "long": 144200,
+      "short_fallback": 192000,
+      "long_share": 0.42891136228435456
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 1,
+      "length": 10000,
+      "all_annotations": [
+        179,
+        178
+      ],
+      "requested": 400000,
+      "short_eligible": 387240,
+      "long": 348840,
+      "short_fallback": 38400,
+      "long_share": 0.900836690424543
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 2,
+      "length": 1000,
+      "all_annotations": [
+        227,
+        224
+      ],
+      "requested": 400000,
+      "short_eligible": 272400,
+      "long": 0,
+      "short_fallback": 272400,
+      "long_share": 0.0
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 2,
+      "length": 2000,
+      "all_annotations": [
+        227,
+        224
+      ],
+      "requested": 400000,
+      "short_eligible": 336200,
+      "long": 144200,
+      "short_fallback": 192000,
+      "long_share": 0.42891136228435456
+    },
+    {
+      "seed": 42,
+      "role": "assessment",
+      "region": 2,
+      "length": 10000,
+      "all_annotations": [
+        227,
+        224
+      ],
+      "requested": 400000,
+      "short_eligible": 387240,
+      "long": 348840,
+      "short_fallback": 38400,
+      "long_share": 0.900836690424543
+    }
+  ]
+}

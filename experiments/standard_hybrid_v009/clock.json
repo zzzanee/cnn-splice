@@ -1,0 +1,11 @@
+{
+  "invocation_start_utc": "2026-12-18T23:03:30+00:00",
+  "start_note": "Conservative start before initial plan/protocol inspection; no reset on resume",
+  "deadline_utc": "2026-12-19T02:03:30+00:00",
+  "deadline_epoch": 1797645810.0,
+  "heavy_stop_epoch": 1797644310.0,
+  "recorded_epoch": 1797635052.8260748,
+  "recorded_monotonic": 195060.053368,
+  "hard_cap_seconds": 10800,
+  "remaining_at_record": 10757.173925161362
+}

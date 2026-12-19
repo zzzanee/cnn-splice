@@ -1,0 +1,198 @@
+{
+  "hardware": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "chip": "Apple M3",
+  "unified_memory_bytes": 17179869184,
+  "torch": "2.15.0",
+  "backend": "native MPS",
+  "precision": "float32",
+  "batch_size": 128,
+  "cpu_threads": 1,
+  "process_import_startup": "not measured",
+  "scanners": {
+    "hybrid": {
+      "loads": {
+        "short": {
+          "seconds": 0.024138125008903444,
+          "mps_current_allocated_bytes": 172032,
+          "mps_driver_allocated_bytes": 8880128
+        },
+        "long": {
+          "seconds": 0.021667458990123123,
+          "mps_current_allocated_bytes": 394240,
+          "mps_driver_allocated_bytes": 8880128
+        }
+      },
+      "baseline_mps_bytes": 0,
+      "lengths": {
+        "1000": {
+          "warmup_seconds": 0.19942333400831558,
+          "seconds": [
+            0.07296037499327213,
+            0.07257866699364968,
+            0.07055433301138692
+          ],
+          "median_seconds": 0.07257866699364968,
+          "call_counts": [
+            0,
+            0,
+            0
+          ],
+          "coverage": {
+            "requested_strand_positions": 2000,
+            "scored_strand_positions": 1362,
+            "executed_windows": {
+              "short": 1362,
+              "long": 0
+            },
+            "sequence_end": 638,
+            "ambiguous": 0
+          },
+          "mps_current_allocated_bytes": 394240,
+          "mps_driver_allocated_bytes": 42434560
+        },
+        "2000": {
+          "warmup_seconds": 0.4615277500124648,
+          "seconds": [
+            0.4207468329987023,
+            0.42427095901803114,
+            0.42763574997661635
+          ],
+          "median_seconds": 0.42427095901803114,
+          "call_counts": [
+            2,
+            2,
+            2
+          ],
+          "coverage": {
+            "requested_strand_positions": 4000,
+            "scored_strand_positions": 3362,
+            "executed_windows": {
+              "short": 1920,
+              "long": 1442
+            },
+            "sequence_end": 638,
+            "ambiguous": 0
+          },
+          "mps_current_allocated_bytes": 394240,
+          "mps_driver_allocated_bytes": 1116422144
+        },
+        "10000": {
+          "warmup_seconds": 3.98289087502053,
+          "seconds": [
+            4.0051122920122,
+            3.998064124985831,
+            4.009577499993611
+          ],
+          "median_seconds": 4.0051122920122,
+          "call_counts": [
+            131,
+            131,
+            131
+          ],
+          "coverage": {
+            "requested_strand_positions": 20000,
+            "scored_strand_positions": 19362,
+            "executed_windows": {
+              "short": 1920,
+              "long": 17442
+            },
+            "sequence_end": 638,
+            "ambiguous": 0
+          },
+          "mps_current_allocated_bytes": 394240,
+          "mps_driver_allocated_bytes": 1116422144
+        }
+      }
+    },
+    "incumbent": {
+      "loads": {
+        "short": {
+          "seconds": 0.02327075001085177,
+          "mps_current_allocated_bytes": 172032,
+          "mps_driver_allocated_bytes": 9125888
+        }
+      },
+      "baseline_mps_bytes": 0,
+      "lengths": {
+        "1000": {
+          "warmup_seconds": 0.08179087500320747,
+          "seconds": [
+            0.07507295798859559,
+            0.07523720798781142,
+            0.07541629200568423
+          ],
+          "median_seconds": 0.07523720798781142,
+          "call_counts": [
+            0,
+            0,
+            0
+          ],
+          "coverage": {
+            "requested_strand_positions": 2000,
+            "scored_strand_positions": 1362,
+            "executed_windows": {
+              "short": 1362,
+              "long": 0
+            },
+            "sequence_end": 638,
+            "ambiguous": 0
+          },
+          "mps_current_allocated_bytes": 172032,
+          "mps_driver_allocated_bytes": 42680320
+        },
+        "2000": {
+          "warmup_seconds": 0.179919374990277,
+          "seconds": [
+            0.17989391699666157,
+            0.18186124999192543,
+            0.17823841600329615
+          ],
+          "median_seconds": 0.17989391699666157,
+          "call_counts": [
+            14,
+            14,
+            14
+          ],
+          "coverage": {
+            "requested_strand_positions": 4000,
+            "scored_strand_positions": 3362,
+            "executed_windows": {
+              "short": 3362,
+              "long": 0
+            },
+            "sequence_end": 638,
+            "ambiguous": 0
+          },
+          "mps_current_allocated_bytes": 172032,
+          "mps_driver_allocated_bytes": 42680320
+        },
+        "10000": {
+          "warmup_seconds": 1.013247249997221,
+          "seconds": [
+            1.0176519169763196,
+            1.0158598340058234,
+            1.0171906250179745
+          ],
+          "median_seconds": 1.0171906250179745,
+          "call_counts": [
+            172,
+            172,
+            172
+          ],
+          "coverage": {
+            "requested_strand_positions": 20000,
+            "scored_strand_positions": 19362,
+            "executed_windows": {
+              "short": 19362,
+              "long": 0
+            },
+            "sequence_end": 638,
+            "ambiguous": 0
+          },
+          "mps_current_allocated_bytes": 172032,
+          "mps_driver_allocated_bytes": 42680320
+        }
+      }
+    }
+  }
+}

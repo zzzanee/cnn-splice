@@ -1,0 +1,1055 @@
+{
+  "stage": "standard_hybrid_v009",
+  "decision": "retain",
+  "status": "completed rejection; supported fallback verified",
+  "parent_stage": "standard_context_v008",
+  "parent_recipe_path": "experiments/standard_context_v008/recipe.json",
+  "parent_recipe_sha256": "4a8b5f0cd83ff05eebb51ca04be0a48d84cd0d7ac95b53bc8965bf53ba2526a3",
+  "incumbent": {
+    "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s42/window",
+    "model_sha256": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc",
+    "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s42_window/policy.json",
+    "policy_sha256": "5f9c0019b0d418e51cb076dd8eae4e09239d2c26561f31d0d152b9f1192a0992",
+    "representative_seed": 42,
+    "route": "Exact transcript-oriented ACGT320 only; otherwise unscored end/ambiguity; both strands",
+    "thresholds": {
+      "balanced": {
+        "donor": 0.9764421582221985,
+        "acceptor": 0.9899303913116455
+      },
+      "recall70": {
+        "donor": 0.9936913251876831,
+        "acceptor": 0.995895266532898
+      },
+      "recall80": {
+        "donor": 0.9860825538635254,
+        "acceptor": 0.9923474788665771
+      },
+      "recall90": {
+        "donor": 0.9591736793518066,
+        "acceptor": 0.976332426071167
+      },
+      "recall95": {
+        "donor": 0.8730836510658264,
+        "acceptor": 0.9445198178291321
+      }
+    }
+  },
+  "per_seed_artifacts": {
+    "42": {
+      "incumbent": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s42/window",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s42_window",
+        "model_sha256": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc",
+        "policy_sha256": "5f9c0019b0d418e51cb076dd8eae4e09239d2c26561f31d0d152b9f1192a0992",
+        "config": {
+          "model": "residual",
+          "recipe": "mined",
+          "seed": 42,
+          "epochs": 12,
+          "input_bases": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "loss": "cross_entropy",
+          "train_sha256": "740184a8b62c69cdb67eb662b03bb9cc0ddf670b714f076af8ff9535e214f3c2",
+          "validation_sha256": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482",
+          "audit_sha256": "4e6a8adfb67f067e4b2c8d2b1bc00845f2ef092f8006e2c2ceee92c4ee9c3b71",
+          "test_evaluated": false,
+          "checkpoint_selection": "window",
+          "selected_epoch": 7
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9764421582221985,
+            "acceptor": 0.9899303913116455
+          },
+          "recall70": {
+            "donor": 0.9936913251876831,
+            "acceptor": 0.995895266532898
+          },
+          "recall80": {
+            "donor": 0.9860825538635254,
+            "acceptor": 0.9923474788665771
+          },
+          "recall90": {
+            "donor": 0.9591736793518066,
+            "acceptor": 0.976332426071167
+          },
+          "recall95": {
+            "donor": 0.8730836510658264,
+            "acceptor": 0.9445198178291321
+          }
+        }
+      },
+      "matched": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/control_s42_e12/artifact",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/evaluations/control_s42_e12",
+        "model_sha256": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0",
+        "policy_sha256": "32f9ef3b4482465464ff0ff9fc54a0b8cbc43fa750a6ff55c4bc47645854a8b3",
+        "config": {
+          "length": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "name": "control",
+          "seed": 42,
+          "epochs": 12,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "shuffle_seed": 42,
+          "loss": "cross_entropy",
+          "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+          "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+          "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+          "source_hashes": {
+            "experiments/standard_residual_v007/run.py": "437a0ca7bdc385f5b6c664944399ccf466058775ee6e79dd6f32cb8ea1f84dbe",
+            "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+            "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+            "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+            "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+            "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+            "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+            "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+          },
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "selected_epoch": 9
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9714736342430115,
+            "acceptor": 0.968982994556427
+          },
+          "recall70": {
+            "donor": 0.9893578886985779,
+            "acceptor": 0.9809939861297607
+          },
+          "recall80": {
+            "donor": 0.9810428619384766,
+            "acceptor": 0.9650523066520691
+          },
+          "recall90": {
+            "donor": 0.9549282193183899,
+            "acceptor": 0.9174878597259521
+          },
+          "recall95": {
+            "donor": 0.9097979068756104,
+            "acceptor": 0.8247551918029785
+          }
+        }
+      },
+      "long": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/trials/context1280_s42_e12/artifact",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007/evaluations/context1280_s42_e12",
+        "model_sha256": "2677b74dfa7259109330a01aa30ddb6815113145242fc436e4626a6f43b4e585",
+        "policy_sha256": "c8de7dda299d15556fc3c6ca0229cfd7930ab426d972317d52096c5b1f35973a",
+        "config": {
+          "length": 1280,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "head": "anchor+mean",
+          "name": "context1280",
+          "seed": 42,
+          "epochs": 12,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "shuffle_seed": 42,
+          "loss": "cross_entropy",
+          "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+          "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+          "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+          "source_hashes": {
+            "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+            "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+            "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+            "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+            "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+            "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+            "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+            "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+            "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+            "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+          },
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "selected_epoch": 7
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9769560694694519,
+            "acceptor": 0.972660481929779
+          },
+          "recall70": {
+            "donor": 0.9951724410057068,
+            "acceptor": 0.9939894676208496
+          },
+          "recall80": {
+            "donor": 0.989651620388031,
+            "acceptor": 0.9885741472244263
+          },
+          "recall90": {
+            "donor": 0.965781033039093,
+            "acceptor": 0.9768491387367249
+          },
+          "recall95": {
+            "donor": 0.9077064990997314,
+            "acceptor": 0.9403784275054932
+          }
+        }
+      }
+    },
+    "73": {
+      "incumbent": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s73/window",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s73_window",
+        "model_sha256": "88d5086059d2f42570da481917e4d121f5ac13c1837f5b0d152d355b32520c96",
+        "policy_sha256": "6c1de2251bd881928a2e69e52f7d1d5ed6521559e8e24d27513dcf8d73642cd3",
+        "config": {
+          "model": "residual",
+          "recipe": "mined",
+          "seed": 73,
+          "epochs": 12,
+          "input_bases": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "loss": "cross_entropy",
+          "train_sha256": "740184a8b62c69cdb67eb662b03bb9cc0ddf670b714f076af8ff9535e214f3c2",
+          "validation_sha256": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482",
+          "audit_sha256": "4e6a8adfb67f067e4b2c8d2b1bc00845f2ef092f8006e2c2ceee92c4ee9c3b71",
+          "test_evaluated": false,
+          "checkpoint_selection": "window",
+          "selected_epoch": 6
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.940005362033844,
+            "acceptor": 0.9789090156555176
+          },
+          "recall70": {
+            "donor": 0.981162428855896,
+            "acceptor": 0.9929081201553345
+          },
+          "recall80": {
+            "donor": 0.966084361076355,
+            "acceptor": 0.9854108095169067
+          },
+          "recall90": {
+            "donor": 0.9209269881248474,
+            "acceptor": 0.9603071212768555
+          },
+          "recall95": {
+            "donor": 0.8550209403038025,
+            "acceptor": 0.896117627620697
+          }
+        }
+      },
+      "matched": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/control_s73_e12/artifact",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/evaluations/control_s73_e12",
+        "model_sha256": "1d2e2112f32a8ddecc4c556f355b711a8f2c08d55d7a5e822085b1a534161dd7",
+        "policy_sha256": "7ed0609be5b45f49428bda3e977b85d7fff0d9e4c8f40445913ef63402245272",
+        "config": {
+          "length": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "name": "control",
+          "seed": 73,
+          "epochs": 12,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "shuffle_seed": 42,
+          "loss": "cross_entropy",
+          "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+          "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+          "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+          "source_hashes": {
+            "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+            "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+            "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+            "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+            "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+            "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+            "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+            "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+            "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+            "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+          },
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "selected_epoch": 8
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.947108805179596,
+            "acceptor": 0.9653477072715759
+          },
+          "recall70": {
+            "donor": 0.9749871492385864,
+            "acceptor": 0.9850067496299744
+          },
+          "recall80": {
+            "donor": 0.9547458291053772,
+            "acceptor": 0.974098265171051
+          },
+          "recall90": {
+            "donor": 0.9011553525924683,
+            "acceptor": 0.9356508851051331
+          },
+          "recall95": {
+            "donor": 0.7620075345039368,
+            "acceptor": 0.8723532557487488
+          }
+        }
+      },
+      "long": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/context1280_s73_e12/artifact",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/evaluations/context1280_s73_e12",
+        "model_sha256": "968cf01c8386b6d07bf9608d72f0986650099bfb2c2c9232f9b6f2a6080edc8a",
+        "policy_sha256": "70c86bfcb3a81f68476b91aa0b6a846e92793fa40ea5623e4b795f9738f93c92",
+        "config": {
+          "length": 1280,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "head": "anchor+mean",
+          "name": "context1280",
+          "seed": 73,
+          "epochs": 12,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "shuffle_seed": 42,
+          "loss": "cross_entropy",
+          "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+          "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+          "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+          "source_hashes": {
+            "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+            "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+            "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+            "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+            "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+            "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+            "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+            "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+            "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+            "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+          },
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "selected_epoch": 7
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9784987568855286,
+            "acceptor": 0.9832888245582581
+          },
+          "recall70": {
+            "donor": 0.9963356256484985,
+            "acceptor": 0.9961007833480835
+          },
+          "recall80": {
+            "donor": 0.9930042624473572,
+            "acceptor": 0.992546021938324
+          },
+          "recall90": {
+            "donor": 0.9785714745521545,
+            "acceptor": 0.9841742515563965
+          },
+          "recall95": {
+            "donor": 0.9335817098617554,
+            "acceptor": 0.9450870752334595
+          }
+        }
+      }
+    },
+    "101": {
+      "incumbent": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s101/window",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s101_window",
+        "model_sha256": "31e6a08af0487a3109e5ebcdbc741e2dc483ad66a2a02a181dbf2d189da5cd69",
+        "policy_sha256": "941e9d84e1e376784fab9e5bba824bbceacfe695147afd48b9bbe72ec5a24afd",
+        "config": {
+          "model": "residual",
+          "recipe": "mined",
+          "seed": 101,
+          "epochs": 12,
+          "input_bases": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "loss": "cross_entropy",
+          "train_sha256": "740184a8b62c69cdb67eb662b03bb9cc0ddf670b714f076af8ff9535e214f3c2",
+          "validation_sha256": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482",
+          "audit_sha256": "4e6a8adfb67f067e4b2c8d2b1bc00845f2ef092f8006e2c2ceee92c4ee9c3b71",
+          "test_evaluated": false,
+          "checkpoint_selection": "window",
+          "selected_epoch": 12
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9876317381858826,
+            "acceptor": 0.9799296259880066
+          },
+          "recall70": {
+            "donor": 0.994541347026825,
+            "acceptor": 0.9914507269859314
+          },
+          "recall80": {
+            "donor": 0.987984299659729,
+            "acceptor": 0.9844852685928345
+          },
+          "recall90": {
+            "donor": 0.9644151329994202,
+            "acceptor": 0.9654883742332458
+          },
+          "recall95": {
+            "donor": 0.916828453540802,
+            "acceptor": 0.9250715374946594
+          }
+        }
+      },
+      "matched": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/control_s101_e12/artifact",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/evaluations/control_s101_e12",
+        "model_sha256": "0d6867847466a8783b0583cd2569625165176d57490dd3aee67f3ce75e2b165e",
+        "policy_sha256": "5b65dc33aa99da4493e7f0f514532209612a235c66c526a00d61148d2378a1e0",
+        "config": {
+          "length": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "name": "control",
+          "seed": 101,
+          "epochs": 12,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "shuffle_seed": 42,
+          "loss": "cross_entropy",
+          "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+          "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+          "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+          "source_hashes": {
+            "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+            "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+            "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+            "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+            "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+            "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+            "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+            "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+            "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+            "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+          },
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "selected_epoch": 11
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9789268374443054,
+            "acceptor": 0.9423952698707581
+          },
+          "recall70": {
+            "donor": 0.9921013712882996,
+            "acceptor": 0.9775621294975281
+          },
+          "recall80": {
+            "donor": 0.9855914115905762,
+            "acceptor": 0.9588615298271179
+          },
+          "recall90": {
+            "donor": 0.9620747566223145,
+            "acceptor": 0.912505567073822
+          },
+          "recall95": {
+            "donor": 0.8577736616134644,
+            "acceptor": 0.8143243789672852
+          }
+        }
+      },
+      "long": {
+        "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/trials/context1280_s101_e12/artifact",
+        "evaluation": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_residual_v007_confirmation/evaluations/context1280_s101_e12",
+        "model_sha256": "6b3647d8c0b6670c60dffecda73c95aa73c9837a5c1323cf1f1c67f61b367cb6",
+        "policy_sha256": "ed7e746a9d3590c1ed6d7cac60fecdcfd6994515821e214dca5e814c0c1b597d",
+        "config": {
+          "length": 1280,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "head": "anchor+mean",
+          "name": "context1280",
+          "seed": 101,
+          "epochs": 12,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "shuffle_seed": 42,
+          "loss": "cross_entropy",
+          "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+          "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+          "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+          "source_hashes": {
+            "experiments/standard_residual_v007/run.py": "bb129f23afd81820f430ca0e1aff7085d7020a7ecd2fd0ecec9738236463ddbd",
+            "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+            "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+            "experiments/standard_residual_v007/finalize.py": "eebecb02a313c03aaaea96ae2eb0c5d0a395e3e8cb709094bf409487eeb7a311",
+            "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+            "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+            "experiments/standard_residual_v007/finish.py": "669342d35ce8dfa5330b78cb0d6902a67d712899a451366aedde077d693acd99",
+            "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+            "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+            "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+          },
+          "precision": "float32",
+          "device": "mps",
+          "cpu_threads": 1,
+          "selected_epoch": 8
+        },
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9545508623123169,
+            "acceptor": 0.9760352373123169
+          },
+          "recall70": {
+            "donor": 0.9899632334709167,
+            "acceptor": 0.9928569793701172
+          },
+          "recall80": {
+            "donor": 0.9799526333808899,
+            "acceptor": 0.9868391156196594
+          },
+          "recall90": {
+            "donor": 0.9414250254631042,
+            "acceptor": 0.9704325199127197
+          },
+          "recall95": {
+            "donor": 0.8570220470428467,
+            "acceptor": 0.9251365065574646
+          }
+        }
+      }
+    }
+  },
+  "research_only_lead": {
+    "short": "v006 mined32/window",
+    "long": "v007 context1280/12epoch",
+    "route": "At each transcript-oriented anchor use exact real ACGT1280 if eligible, else exact real ACGT320, else unscored end/ambiguity. Own per-branch frozen thresholds. No motif/confidence switch.",
+    "promoted": false,
+    "reason": "Frozen matched-control per-class/short-crop safeguards fail despite positive F1 and native latency",
+    "measured_warm10kb_median_seconds": 4.0051122920122,
+    "verified_fixtures": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_hybrid_v009",
+    "remaining_question": "Can a prospectively justified context policy preserve matched-control acceptor recall across seeds and short-crop safeguards without assessment retuning? Existing long-context ranking/precision evidence remains valid development evidence."
+  },
+  "data_roles": {
+    "train": "Inherited I-IV fits only; no training this stage",
+    "checkpoint_validation": "Inherited sampled X",
+    "calibration": "Inherited tune X policies, frozen unchanged",
+    "selection": "Exposed select X fixed crops",
+    "assessment": "Exposed assessment X fixed crops; not independent biological test",
+    "locked_test": "Not accessed; v014 only"
+  },
+  "settings": {
+    "profiles": [
+      "balanced",
+      "recall70",
+      "recall80",
+      "recall90",
+      "recall95"
+    ],
+    "crop_offsets": {
+      "1000": [
+        0,
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000,
+        12000,
+        13000,
+        14000,
+        15000,
+        16000,
+        17000,
+        18000,
+        19000,
+        20000,
+        21000,
+        22000,
+        23000,
+        24000,
+        25000,
+        26000,
+        27000,
+        28000,
+        29000,
+        30000,
+        31000,
+        32000,
+        33000,
+        34000,
+        35000,
+        36000,
+        37000,
+        38000,
+        39000,
+        40000,
+        41000,
+        42000,
+        43000,
+        44000,
+        45000,
+        46000,
+        47000,
+        48000,
+        49000,
+        50000,
+        51000,
+        52000,
+        53000,
+        54000,
+        55000,
+        56000,
+        57000,
+        58000,
+        59000,
+        60000,
+        61000,
+        62000,
+        63000,
+        64000,
+        65000,
+        66000,
+        67000,
+        68000,
+        69000,
+        70000,
+        71000,
+        72000,
+        73000,
+        74000,
+        75000,
+        76000,
+        77000,
+        78000,
+        79000,
+        80000,
+        81000,
+        82000,
+        83000,
+        84000,
+        85000,
+        86000,
+        87000,
+        88000,
+        89000,
+        90000,
+        91000,
+        92000,
+        93000,
+        94000,
+        95000,
+        96000,
+        97000,
+        98000,
+        99000,
+        100000,
+        101000,
+        102000,
+        103000,
+        104000,
+        105000,
+        106000,
+        107000,
+        108000,
+        109000,
+        110000,
+        111000,
+        112000,
+        113000,
+        114000,
+        115000,
+        116000,
+        117000,
+        118000,
+        119000,
+        120000,
+        121000,
+        122000,
+        123000,
+        124000,
+        125000,
+        126000,
+        127000,
+        128000,
+        129000,
+        130000,
+        131000,
+        132000,
+        133000,
+        134000,
+        135000,
+        136000,
+        137000,
+        138000,
+        139000,
+        140000,
+        141000,
+        142000,
+        143000,
+        144000,
+        145000,
+        146000,
+        147000,
+        148000,
+        149000,
+        150000,
+        151000,
+        152000,
+        153000,
+        154000,
+        155000,
+        156000,
+        157000,
+        158000,
+        159000,
+        160000,
+        161000,
+        162000,
+        163000,
+        164000,
+        165000,
+        166000,
+        167000,
+        168000,
+        169000,
+        170000,
+        171000,
+        172000,
+        173000,
+        174000,
+        175000,
+        176000,
+        177000,
+        178000,
+        179000,
+        180000,
+        181000,
+        182000,
+        183000,
+        184000,
+        185000,
+        186000,
+        187000,
+        188000,
+        189000,
+        190000,
+        191000,
+        192000,
+        193000,
+        194000,
+        195000,
+        196000,
+        197000,
+        198000,
+        199000
+      ],
+      "2000": [
+        0,
+        2000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        14000,
+        16000,
+        18000,
+        20000,
+        22000,
+        24000,
+        26000,
+        28000,
+        30000,
+        32000,
+        34000,
+        36000,
+        38000,
+        40000,
+        42000,
+        44000,
+        46000,
+        48000,
+        50000,
+        52000,
+        54000,
+        56000,
+        58000,
+        60000,
+        62000,
+        64000,
+        66000,
+        68000,
+        70000,
+        72000,
+        74000,
+        76000,
+        78000,
+        80000,
+        82000,
+        84000,
+        86000,
+        88000,
+        90000,
+        92000,
+        94000,
+        96000,
+        98000,
+        100000,
+        102000,
+        104000,
+        106000,
+        108000,
+        110000,
+        112000,
+        114000,
+        116000,
+        118000,
+        120000,
+        122000,
+        124000,
+        126000,
+        128000,
+        130000,
+        132000,
+        134000,
+        136000,
+        138000,
+        140000,
+        142000,
+        144000,
+        146000,
+        148000,
+        150000,
+        152000,
+        154000,
+        156000,
+        158000,
+        160000,
+        162000,
+        164000,
+        166000,
+        168000,
+        170000,
+        172000,
+        174000,
+        176000,
+        178000,
+        180000,
+        182000,
+        184000,
+        186000,
+        188000,
+        190000,
+        192000,
+        194000,
+        196000,
+        198000
+      ],
+      "10000": [
+        0,
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000,
+        110000,
+        120000,
+        130000,
+        140000,
+        150000,
+        160000,
+        170000,
+        180000,
+        190000
+      ]
+    },
+    "panels": {
+      "tune": [
+        [
+          1000001,
+          1200000
+        ],
+        [
+          6000001,
+          6200000
+        ],
+        [
+          11000001,
+          11200000
+        ]
+      ],
+      "select": [
+        [
+          2000001,
+          2200000
+        ],
+        [
+          7000001,
+          7200000
+        ],
+        [
+          12000001,
+          12200000
+        ]
+      ],
+      "assessment": [
+        [
+          3000001,
+          3200000
+        ],
+        [
+          9000001,
+          9200000
+        ],
+        [
+          15000001,
+          15200000
+        ]
+      ]
+    },
+    "batch_size": 128,
+    "backend": "native Apple M3 MPS",
+    "precision": "float32",
+    "cpu_threads": 1,
+    "no_padding": true,
+    "no_confidence_cutoff": true
+  },
+  "reproduction_command": "See experiments/standard_hybrid_v009/README.md; use a fresh authorized clock/root, never overwrite this completed run",
+  "manifest_path": "experiments/standard_hybrid_v009/manifest.json",
+  "manifest_sha256": "e59a9e3400fe33734fc5cf647845471eb38d94d1092583258aec9e9313be1b8f",
+  "results_path": "experiments/standard_hybrid_v009/results.json",
+  "results_sha256": "180655c782d8052a6623bb6465b0eeff2f917bcfccc068c0dbe79679a128131c",
+  "limitations": [
+    "All X and prior seed42 hybrid replay exposed",
+    "Seeds are not biological independence",
+    "v006/v007 cross-cohort scanner comparison, not architecture isolation",
+    "Incomplete provider/release provenance; no homology independence",
+    "Annotation-unmatched not verified biological errors",
+    "No WebGPU/ONNX/browser or locked-test evidence",
+    "Native timing measured representative seed42 only; rejection decided by quality"
+  ],
+  "next_stage": "v010",
+  "next_stage_started": false,
+  "default_changed": false,
+  "automatic_promotion": false
+}
