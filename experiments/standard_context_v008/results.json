@@ -1,0 +1,1656 @@
+{
+  "stage": "standard_context_v008",
+  "decision": "Retain inherited v006 mined32 no-attention residual for v009; no architecture promotion",
+  "selection": {
+    "frozen_epoch": 1797627960.653165,
+    "control": "control_s42_e12",
+    "candidate": null,
+    "trials": [
+      "control_s42_e12",
+      "attention_s42_e12",
+      "pool_s42_e12"
+    ],
+    "confirmation_trials": [],
+    "assessment_trials": [
+      "control_s42_e12",
+      "attention_s42_e12",
+      "pool_s42_e12"
+    ],
+    "gates": {
+      "attention_s42_e12": {
+        "pass_gate": false,
+        "failures": [
+          "acceptor unmatched limit"
+        ],
+        "mean_ap_gain": -0.013540970225574378,
+        "mean_f1_gain": 0.010788886335685921
+      },
+      "pool_s42_e12": {
+        "pass_gate": false,
+        "failures": [
+          "minimum useful gain",
+          "acceptor unmatched limit"
+        ],
+        "mean_ap_gain": -0.00123657111969655,
+        "mean_f1_gain": 0.0043203201813376
+      }
+    },
+    "artifact_hashes": {
+      "control_s42_e12": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0",
+      "attention_s42_e12": "dcb4c74dd0fdb934db468163477556856a5cdfc178a8105a08befb18e4d8799b",
+      "pool_s42_e12": "91d0cad737aaad757edb4e833eb4083ef6f51a67fe9a8f05064a8df5fa831ebc"
+    },
+    "policy_hashes": {
+      "control_s42_e12": "32f9ef3b4482465464ff0ff9fc54a0b8cbc43fa750a6ff55c4bc47645854a8b3",
+      "attention_s42_e12": "df2de70ff52915388e2a28a53ee12d401a0563fbce6fa73309cb28a7902fca33",
+      "pool_s42_e12": "045e24354887d95ea77f923f947f7ee37ca23061dddb2da751d878bc64bc4b46"
+    },
+    "selection_metrics_hashes": {
+      "control_s42_e12": "9a100154922168ad1dacb1e91d9c015e8e4a99b862b44fe5a47944b8d6646868",
+      "attention_s42_e12": "ab5a909e6ec45c0181ab83e52f57650a9f357cfcac53ca42d667071846ce8d55",
+      "pool_s42_e12": "9b417f1f33437ab2e13e82519ccfb6b543c134ba83d43b3e3f8a7b84c732dd6d"
+    },
+    "skipped": {
+      "confirmation": "neither seed42 candidate passes frozen safeguards; retain control and finish early",
+      "radii_heads": "no additional sweep: matched confirmation prioritized; no justified extra variant"
+    }
+  },
+  "assessment_gates": {
+    "attention_s42_e12": {
+      "pass_gate": false,
+      "failures": [
+        "minimum useful gain",
+        "acceptor unmatched limit",
+        "pooled unmatched limit",
+        "region1 donor F1 safeguard"
+      ],
+      "mean_ap_gain": 0.0006219636953061491,
+      "mean_f1_gain": -0.006952506456234908
+    },
+    "pool_s42_e12": {
+      "pass_gate": false,
+      "failures": [
+        "minimum useful gain",
+        "donor unmatched limit",
+        "acceptor unmatched limit",
+        "pooled unmatched limit"
+      ],
+      "mean_ap_gain": 0.006767711262603726,
+      "mean_f1_gain": 0.007362331301756009
+    }
+  },
+  "paired_confirmation": [],
+  "paired_variability": {},
+  "trials": {
+    "control_s42_e12": {
+      "config": {
+        "length": 320,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "name": "control",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_residual_v007/run.py": "437a0ca7bdc385f5b6c664944399ccf466058775ee6e79dd6f32cb8ea1f84dbe",
+          "experiments/standard_residual_v007/backbone.py": "13dd2226169f40f674b658d7928f35ebd17042496de217ba80e37c84564c5d3c",
+          "experiments/standard_residual_v007/execute.py": "378a624b11eadd2a264124320e7373634360614d5593a13e8e61bc417b89efa3",
+          "experiments/standard_residual_v007/supervise.py": "7c73d95f07495ed27bc774ab67aff842bd1aeafbcef389dee4ce004c4bac7f50",
+          "experiments/standard_residual_v007/test_standard_residual_v007.py": "07d7b6ce8bfadb9888c999f4e1041054781d80b56ea70caa708fac044348c32a",
+          "experiments/standard_residual_v007/plan.md": "7b6cc02a208ae0c561aac69e616e740b74a86d9adea0f7dd5fc917e0c24f4d0b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 9,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 623.7707914170023,
+        "parameters": 42531,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 9.5367431640625e-07
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7760252365930599,
+          "recall": 0.8241206030150754,
+          "f1": 0.7993501218521527,
+          "tp": 492,
+          "unmatched": 142,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.23666666666666666,
+          "threshold": 0.9714736342430115,
+          "ap": 0.8732952120623332
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8155515370705244,
+          "recall": 0.7592592592592593,
+          "f1": 0.7863993025283348,
+          "tp": 451,
+          "unmatched": 102,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.8677384236918487
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8036253776435045,
+          "recall": 0.8391167192429022,
+          "f1": 0.8209876543209876,
+          "tp": 532,
+          "unmatched": 130,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.21666666666666667,
+          "threshold": 0.9714736342430115,
+          "ap": 0.9011871685418752
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8256410256410256,
+          "recall": 0.7691082802547771,
+          "f1": 0.7963726298433635,
+          "tp": 483,
+          "unmatched": 102,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.876626195957153
+        }
+      },
+      "canonical_assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "canonical",
+          "profile": "balanced",
+          "precision": 0.802731411229135,
+          "recall": 0.8410174880763116,
+          "f1": 0.8214285714285714,
+          "tp": 529,
+          "unmatched": 130,
+          "reference_sites": 629,
+          "eligible_positions": 62243,
+          "unmatched_per_genomic_kb": 0.21666666666666667,
+          "threshold": 0.9714736342430115,
+          "ap": 0.9019636614973519
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "canonical",
+          "profile": "balanced",
+          "precision": 0.8256410256410256,
+          "recall": 0.7715654952076677,
+          "f1": 0.7976878612716763,
+          "tp": 483,
+          "unmatched": 102,
+          "reference_sites": 626,
+          "eligible_positions": 62184,
+          "unmatched_per_genomic_kb": 0.17,
+          "threshold": 0.968982994556427,
+          "ap": 0.8801057076967882
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9714736342430115,
+            "acceptor": 0.968982994556427
+          },
+          "recall70": {
+            "donor": 0.9893578886985779,
+            "acceptor": 0.9809939861297607
+          },
+          "recall80": {
+            "donor": 0.9810428619384766,
+            "acceptor": 0.9650523066520691
+          },
+          "recall90": {
+            "donor": 0.9549282193183899,
+            "acceptor": 0.9174878597259521
+          },
+          "recall95": {
+            "donor": 0.9097979068756104,
+            "acceptor": 0.8247551918029785
+          }
+        },
+        "model_sha256": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.11458758301159833,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.08612633300072048,
+            "seconds": [
+              0.07789687499462161,
+              0.07654779199219774,
+              0.07613575000141282
+            ],
+            "median_seconds": 0.07654779199219774,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.0538460000097984,
+            "seconds": [
+              1.0721543749968987,
+              1.0597339579981053,
+              1.0626968750002561
+            ],
+            "median_seconds": 1.0626968750002561,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              180,
+              180,
+              180
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.098033125002985,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 20.95734833399183,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.356332457988174,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.783485249994555,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.525458166986937,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.7084232079942,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.20825141700334,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.10089445800986,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 21.889095250022365,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_context_v008/trials/control_s42_e12/artifact",
+      "model_sha256": "48c8bf110ee4e7cab13f237f8cc8f9df3fc7e273f65fb409146b257c176062a0"
+    },
+    "attention_s42_e12": {
+      "config": {
+        "length": 320,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "context": "attention",
+        "name": "attention",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_context_v008/execute.py": "285f1405a51de5e2b5ce52f835bd12b8b8e7a8d4653cd450943c03ae5b219f90",
+          "experiments/standard_context_v008/test_standard_context_v008.py": "de0ce205307a8341e59ed317b281bab849344457fbf4698f3a13184288deaf12",
+          "experiments/standard_context_v008/context.py": "5683514278c2ad5dc5e415b573d79645931a4eb0bbe19728364169e0a8466fcd",
+          "experiments/standard_context_v008/supervise.py": "500fc67cccb1e5a5cdf8c9b29a4a294f54803296aaf52474d84a1daa83545886",
+          "experiments/standard_context_v008/study.py": "32843f3bbbbfeb79d4a1a0596cce8342b24b22d1652a569cb0f76a70039ffc3a",
+          "experiments/standard_context_v008/plan.md": "604b102b765efeb9af4018e4a8fe58d124ca862f154890cb0e000d18ac1e2f5b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 7,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 719.0862367910158,
+        "parameters": 50883,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 7.62939453125e-06
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8080133555926544,
+          "recall": 0.8107202680067002,
+          "f1": 0.8093645484949833,
+          "tp": 484,
+          "unmatched": 115,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.19166666666666668,
+          "threshold": 0.9831565022468567,
+          "ap": 0.8548006634184344
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8047945205479452,
+          "recall": 0.7912457912457912,
+          "f1": 0.797962648556876,
+          "tp": 470,
+          "unmatched": 114,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.19,
+          "threshold": 0.9848647117614746,
+          "ap": 0.8591510318845987
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7927382753403933,
+          "recall": 0.8264984227129337,
+          "f1": 0.8092664092664092,
+          "tp": 524,
+          "unmatched": 137,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.22833333333333333,
+          "threshold": 0.9831565022468567,
+          "ap": 0.8973920939716765
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8052373158756138,
+          "recall": 0.7834394904458599,
+          "f1": 0.7941888619854721,
+          "tp": 492,
+          "unmatched": 119,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.19833333333333333,
+          "threshold": 0.9848647117614746,
+          "ap": 0.8816651979179639
+        }
+      },
+      "canonical_assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "canonical",
+          "profile": "balanced",
+          "precision": 0.7947932618683001,
+          "recall": 0.8251192368839427,
+          "f1": 0.8096723868954758,
+          "tp": 519,
+          "unmatched": 134,
+          "reference_sites": 629,
+          "eligible_positions": 62243,
+          "unmatched_per_genomic_kb": 0.22333333333333333,
+          "threshold": 0.9831565022468567,
+          "ap": 0.8979417690450521
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "canonical",
+          "profile": "balanced",
+          "precision": 0.8078817733990148,
+          "recall": 0.7859424920127795,
+          "f1": 0.7967611336032389,
+          "tp": 492,
+          "unmatched": 117,
+          "reference_sites": 626,
+          "eligible_positions": 62184,
+          "unmatched_per_genomic_kb": 0.195,
+          "threshold": 0.9848647117614746,
+          "ap": 0.8854093871095882
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.9831565022468567,
+            "acceptor": 0.9848647117614746
+          },
+          "recall70": {
+            "donor": 0.9944591522216797,
+            "acceptor": 0.9917175769805908
+          },
+          "recall80": {
+            "donor": 0.9879701733589172,
+            "acceptor": 0.9835737943649292
+          },
+          "recall90": {
+            "donor": 0.9693834185600281,
+            "acceptor": 0.9563577771186829
+          },
+          "recall95": {
+            "donor": 0.9162207245826721,
+            "acceptor": 0.8954399824142456
+          }
+        },
+        "model_sha256": "dcb4c74dd0fdb934db468163477556856a5cdfc178a8105a08befb18e4d8799b",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.18819141597487032,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.10162770899478346,
+            "seconds": [
+              0.08359374999417923,
+              0.08407345798332244,
+              0.08685299998614937
+            ],
+            "median_seconds": 0.08407345798332244,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.179980417015031,
+            "seconds": [
+              1.1767775420157705,
+              1.1781496249896009,
+              1.169668416987406
+            ],
+            "median_seconds": 1.1767775420157705,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              174,
+              174,
+              174
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 25.117632791982032,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 25.010064208996482,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 24.99680287501542,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 25.24193183297757,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 24.98903408300248,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 25.108728332997998,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 25.100615833012853,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 25.149898875009967,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 25.052913041989086,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_context_v008/trials/attention_s42_e12/artifact",
+      "model_sha256": "dcb4c74dd0fdb934db468163477556856a5cdfc178a8105a08befb18e4d8799b"
+    },
+    "pool_s42_e12": {
+      "config": {
+        "length": 320,
+        "channels": 32,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "head": "anchor+mean",
+        "context": "pool",
+        "name": "pool",
+        "seed": 42,
+        "epochs": 12,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "shuffle_seed": 42,
+        "loss": "cross_entropy",
+        "checkpoint_selector": "sampled_validation_macro_f1_earliest_tie",
+        "train_sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5",
+        "validation_sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b",
+        "source_hashes": {
+          "experiments/standard_context_v008/diagnostics.py": "0a4959db38ec5f76a84edb8d0479e7701a497072f270aa26b40e7bda3aea4142",
+          "experiments/standard_context_v008/execute.py": "285f1405a51de5e2b5ce52f835bd12b8b8e7a8d4653cd450943c03ae5b219f90",
+          "experiments/standard_context_v008/finalize.py": "7561751bce6e91cfe1d3c4d5d5cc0a77ffe5202871eb48587a2a2b8cdc437177",
+          "experiments/standard_context_v008/test_standard_context_v008.py": "ccc65a69a901a5b2900a987e9450f1c131c252efa7ecee00529bae202062ff36",
+          "experiments/standard_context_v008/context.py": "5683514278c2ad5dc5e415b573d79645931a4eb0bbe19728364169e0a8466fcd",
+          "experiments/standard_context_v008/supervise.py": "500fc67cccb1e5a5cdf8c9b29a4a294f54803296aaf52474d84a1daa83545886",
+          "experiments/standard_context_v008/study.py": "32843f3bbbbfeb79d4a1a0596cce8342b24b22d1652a569cb0f76a70039ffc3a",
+          "experiments/standard_context_v008/plan.md": "604b102b765efeb9af4018e4a8fe58d124ca862f154890cb0e000d18ac1e2f5b",
+          "experiments/model_comparison_v005/scanner.py": "1d0fcf0479a774271a3123650653ca104553a70845fbc13a02cb9f29780b2f4f",
+          "experiments/standard_methodology_v006/common.py": "7dcbef00ecf23f27ba0af445688d646788e7915bfee28d9ccfa926c04612e4ee"
+        },
+        "precision": "float32",
+        "device": "mps",
+        "cpu_threads": 1
+      },
+      "budget": {
+        "status": "complete",
+        "epochs_completed": 12,
+        "selected_epoch": 6,
+        "updates": 25536,
+        "training_examples_seen": 3267300,
+        "train_rows": 272275,
+        "validation_rows": 69898,
+        "training_seconds": 648.0504857919877,
+        "parameters": 43587,
+        "reload": {
+          "cpu_max_logit_error": 0.0,
+          "mps_max_logit_error": 1.9073486328125e-06
+        }
+      },
+      "select": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.786833855799373,
+          "recall": 0.8408710217755444,
+          "f1": 0.8129554655870446,
+          "tp": 502,
+          "unmatched": 136,
+          "reference_sites": 597,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.22666666666666666,
+          "threshold": 0.938816487789154,
+          "ap": 0.8811130186568479
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7834179357021996,
+          "recall": 0.7794612794612794,
+          "f1": 0.7814345991561181,
+          "tp": 463,
+          "unmatched": 128,
+          "reference_sites": 594,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.21333333333333335,
+          "threshold": 0.9701593518257141,
+          "ap": 0.8574474748579409
+        }
+      },
+      "assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.7860262008733624,
+          "recall": 0.8517350157728707,
+          "f1": 0.817562452687358,
+          "tp": 540,
+          "unmatched": 147,
+          "reference_sites": 634,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.245,
+          "threshold": 0.938816487789154,
+          "ap": 0.9091587004723017
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "all",
+          "profile": "balanced",
+          "precision": 0.8075117370892019,
+          "recall": 0.821656050955414,
+          "f1": 0.8145224940805051,
+          "tp": 516,
+          "unmatched": 123,
+          "reference_sites": 628,
+          "eligible_positions": 1200000,
+          "unmatched_per_genomic_kb": 0.205,
+          "threshold": 0.9701593518257141,
+          "ap": 0.8821900865519339
+        }
+      },
+      "canonical_assessment": {
+        "donor": {
+          "label": "donor",
+          "stratum": "canonical",
+          "profile": "balanced",
+          "precision": 0.7847730600292826,
+          "recall": 0.8521462639109698,
+          "f1": 0.8170731707317073,
+          "tp": 536,
+          "unmatched": 147,
+          "reference_sites": 629,
+          "eligible_positions": 62243,
+          "unmatched_per_genomic_kb": 0.245,
+          "threshold": 0.938816487789154,
+          "ap": 0.9092281278024499
+        },
+        "acceptor": {
+          "label": "acceptor",
+          "stratum": "canonical",
+          "profile": "balanced",
+          "precision": 0.8075117370892019,
+          "recall": 0.8242811501597445,
+          "f1": 0.8158102766798419,
+          "tp": 516,
+          "unmatched": 123,
+          "reference_sites": 626,
+          "eligible_positions": 62184,
+          "unmatched_per_genomic_kb": 0.205,
+          "threshold": 0.9701593518257141,
+          "ap": 0.8854140093864099
+        }
+      },
+      "policy": {
+        "thresholds": {
+          "balanced": {
+            "donor": 0.938816487789154,
+            "acceptor": 0.9701593518257141
+          },
+          "recall70": {
+            "donor": 0.9815894961357117,
+            "acceptor": 0.9858338236808777
+          },
+          "recall80": {
+            "donor": 0.9683989882469177,
+            "acceptor": 0.974626898765564
+          },
+          "recall90": {
+            "donor": 0.9218321442604065,
+            "acceptor": 0.9387828707695007
+          },
+          "recall95": {
+            "donor": 0.8229057788848877,
+            "acceptor": 0.8778274655342102
+          }
+        },
+        "model_sha256": "91d0cad737aaad757edb4e833eb4083ef6f51a67fe9a8f05064a8df5fa831ebc",
+        "panel_hashes": {
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_1.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_0.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1",
+          "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/panels/tune_2.npz": "e9d8b22d0e38ebe1bfa5ab16bd44f25e75160e673d5a0be06b095af05c515fa1"
+        }
+      },
+      "timing": {
+        "load_seconds": 0.12002116598887369,
+        "measurements": {
+          "1000": {
+            "warmup_seconds": 0.09113208399503492,
+            "seconds": [
+              0.0780248329974711,
+              0.07778870800393634,
+              0.0774159170105122
+            ],
+            "median_seconds": 0.07778870800393634,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.0624204170017038,
+            "seconds": [
+              1.0752597080136184,
+              1.0595923750079237,
+              1.0519965419953223
+            ],
+            "median_seconds": 1.0595923750079237,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              154,
+              154,
+              154
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "hardware": "Apple M3",
+        "backend": "MPS",
+        "precision": "float32",
+        "batch_size": 128,
+        "cpu_threads": 1,
+        "startup": "process import/startup excluded; load and first warmup separate"
+      },
+      "coverage": {
+        "tune": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.655479874985758,
+            "reference_sites_all": [
+              249,
+              247
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.520074083004147,
+            "reference_sites_all": [
+              257,
+              255
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.614634041005047,
+            "reference_sites_all": [
+              293,
+              291
+            ]
+          }
+        ],
+        "select": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.555359958001645,
+            "reference_sites_all": [
+              183,
+              182
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.477965083991876,
+            "reference_sites_all": [
+              210,
+              208
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.575795916985953,
+            "reference_sites_all": [
+              204,
+              204
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.708295457996428,
+            "reference_sites_all": [
+              228,
+              226
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.58065758299199,
+            "reference_sites_all": [
+              179,
+              178
+            ]
+          },
+          {
+            "requested_strand_positions": 400000,
+            "scored_strand_positions": 400000,
+            "sequence_end": 0,
+            "ambiguous": 0,
+            "exact_context_cross_role_excluded": 0,
+            "evaluated_positions": 400000,
+            "seconds": 22.398474582994822,
+            "reference_sites_all": [
+              227,
+              224
+            ]
+          }
+        ]
+      },
+      "artifact": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_context_v008/trials/pool_s42_e12/artifact",
+      "model_sha256": "91d0cad737aaad757edb4e833eb4083ef6f51a67fe9a8f05064a8df5fa831ebc"
+    }
+  },
+  "preflight": {
+    "hardware": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "torch": "2.15.0",
+    "device": "Apple M3 MPS",
+    "precision": "float32",
+    "batch_size": 128,
+    "cpu_threads": 1,
+    "variants": {
+      "control": {
+        "config": {
+          "length": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "context": "none"
+        },
+        "parameters": 42531,
+        "anchor_receptive_field": 259,
+        "head_shape": [
+          64,
+          64
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 320,
+        "forward_batch128_seconds": [
+          0.0057037090009544045,
+          0.005860167002538219,
+          0.00582329198368825
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.08056366699747741,
+            "seconds": [
+              0.07286654200288467,
+              0.07428279099985957,
+              0.07453812498715706
+            ],
+            "median_seconds": 0.07428279099985957,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.0221143339877017,
+            "seconds": [
+              1.0308031660097186,
+              1.0115775410085917,
+              1.0302223330072593
+            ],
+            "median_seconds": 1.0302223330072593,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 828928,
+        "mps_driver_allocated_bytes": 42418176
+      },
+      "attention": {
+        "config": {
+          "length": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "context": "attention"
+        },
+        "parameters": 50883,
+        "anchor_receptive_field": 259,
+        "head_shape": [
+          64,
+          64
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 320,
+        "forward_batch128_seconds": [
+          0.006873165984870866,
+          0.006710916990414262,
+          0.006703916995320469
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.096040082979016,
+            "seconds": [
+              0.08440920797875151,
+              0.08267883400549181,
+              0.08280291699338704
+            ],
+            "median_seconds": 0.08280291699338704,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.1783254579931963,
+            "seconds": [
+              1.1753766250039916,
+              1.158143749984447,
+              1.1613328329985961
+            ],
+            "median_seconds": 1.1613328329985961,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 862976,
+        "mps_driver_allocated_bytes": 44777472
+      },
+      "pool": {
+        "config": {
+          "length": 320,
+          "channels": 32,
+          "dilations": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "head": "anchor+mean",
+          "context": "pool"
+        },
+        "parameters": 43587,
+        "anchor_receptive_field": 259,
+        "head_shape": [
+          64,
+          64
+        ],
+        "logit_input_dependency": "whole input via mean readout",
+        "minimum_query_length": 320,
+        "forward_batch128_seconds": [
+          0.006751665991032496,
+          0.006234458996914327,
+          0.0056265829771291465
+        ],
+        "timing": {
+          "1000": {
+            "warmup_seconds": 0.08209900002111681,
+            "seconds": [
+              0.07277212498593144,
+              0.0717899169831071,
+              0.07023824998759665
+            ],
+            "median_seconds": 0.0717899169831071,
+            "coverage": [
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 2000,
+                "scored_strand_positions": 1362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.681
+          },
+          "10000": {
+            "warmup_seconds": 1.0159669580170885,
+            "seconds": [
+              1.028159165987745,
+              1.0388637500000186,
+              1.0212217920052353
+            ],
+            "median_seconds": 1.028159165987745,
+            "coverage": [
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              },
+              {
+                "requested_strand_positions": 20000,
+                "scored_strand_positions": 19362,
+                "sequence_end": 638,
+                "ambiguous": 0
+              }
+            ],
+            "call_counts": [
+              0,
+              0,
+              0
+            ],
+            "coverage_fraction": 0.9681
+          }
+        },
+        "eligible_latency": true,
+        "mps_current_allocated_bytes": 833280,
+        "mps_driver_allocated_bytes": 44777472
+      }
+    },
+    "elapsed_seconds": 15.08707929198863,
+    "onnx": "unavailable: onnx package absent; no installation solely for optional export",
+    "optional96": "not attempted: prioritize matched confirmation and mandatory context factors"
+  },
+  "diagnostics": "diagnostics.json",
+  "inherited_recipe_sha256": "d7dd0f24181a78848c3ef10071a0754ddfeffae6e3fa6033fbac6cee95fdd079",
+  "roles": {
+    "tune": [
+      [
+        1000001,
+        1200000
+      ],
+      [
+        6000001,
+        6200000
+      ],
+      [
+        11000001,
+        11200000
+      ]
+    ],
+    "select": [
+      [
+        2000001,
+        2200000
+      ],
+      [
+        7000001,
+        7200000
+      ],
+      [
+        12000001,
+        12200000
+      ]
+    ],
+    "assessment": [
+      [
+        3000001,
+        3200000
+      ],
+      [
+        9000001,
+        9200000
+      ],
+      [
+        15000001,
+        15200000
+      ]
+    ]
+  },
+  "cohorts": {
+    "train": {
+      "source_rows": 272286,
+      "rows": 272275,
+      "removed": {
+        "missing_or_ambiguous_1280_context": 11
+      },
+      "labels": {
+        "none": 136843,
+        "donor": 67746,
+        "acceptor": 67686
+      },
+      "source_sha256": "740184a8b62c69cdb67eb662b03bb9cc0ddf670b714f076af8ff9535e214f3c2",
+      "sha256": "c296f0e86530f368bfd67cc9dbea5db4cdf3a0b42de39fb93f6fc53cb968e0d5"
+    },
+    "validation": {
+      "source_rows": 69986,
+      "rows": 69898,
+      "removed": {
+        "expanded_panel_context_overlap": 83,
+        "missing_or_ambiguous_1280_context": 5
+      },
+      "labels": {
+        "none": 36374,
+        "donor": 16794,
+        "acceptor": 16730
+      },
+      "source_sha256": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482",
+      "sha256": "b0a3ff54909c14d571960a9af1ce73b4931dde4424ce6ae8c8caffc512e52b8b"
+    }
+  }
+}

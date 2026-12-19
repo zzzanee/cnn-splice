@@ -39,6 +39,22 @@ to make it disappear.
 - [Confirmation report](../experiments/standard_residual_v007/confirmation/report.md)
 - [Confirmation handoff](../experiments/standard_residual_v007/confirmation/recipe.json)
 
+## 3. v008: test attention and local pooling without changing the input
+
+Next we kept the 320-base backbone and compared local attention and local mean
+pooling with the matched no-attention control. Neither candidate passed the
+frozen screen. Attention increased acceptor annotation-unmatched calls beyond
+the allowance; pooling also fell short of the minimum useful average gain.
+Neither was promoted.
+
+The diagnostic tables go beyond a single F1 score: they include achieved recall,
+canonical and noncanonical sites, intron/exon lengths, regions and high-scoring
+annotation discrepancies. Those breakdowns help explain the results, but they
+are not new rules for choosing a winner after seeing the outcomes.
+
+- [Attention/pooling report](../experiments/standard_context_v008/report.md)
+- [Unchanged incumbent recipe](../experiments/standard_context_v008/recipe.json)
+
 ## Reading these results
 
 “Assessment” here means an already-exposed development panel, not an untouched
