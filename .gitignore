@@ -30,8 +30,10 @@ env/
 *.swp
 *.swo
 
-# In development
+# Private dispatch notes (the public roadmap is docs/roadmap.md)
 /docs/plans/
+
+# Legacy local inputs and wrapper superseded by scripts/train_multi.py
 /scripts/train_multi.sh
 /genomes_table.csv
 

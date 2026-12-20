@@ -102,9 +102,9 @@ round trips pass. Python 3.12 remains the conservative recommendation.
 
 ### 1. Inventory and prepare
 
-The older `genomes_table.csv` is untouched. `species_references_v001.csv` describes
-actual local animal references; `plant_reference_v001.csv` is a separate optional
-plant inventory. Training/benchmarks are nuclear-only: C. elegans explicitly excludes
+[Animal references](../species_references_v001.csv) and the optional
+[plant inventory](../plant_reference_v001.csv) list files from the original local
+study. The tables are tracked; the FASTA and annotation files are not. Training/benchmarks are nuclear-only: C. elegans explicitly excludes
 `NC_001328.1`; the other supplied animal pairs were already filtered upstream (including
 C. briggsae `MtDNA` and zebrafish/mouse `MT`), with excluded IDs in their source manifests.
 The optional plant pair also excludes mitochondria/plastids upstream. These exclusions

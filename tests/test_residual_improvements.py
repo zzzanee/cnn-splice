@@ -5,7 +5,6 @@ from pathlib import Path
 import random
 import sys
 
-import numpy as np
 import pytest
 import torch
 from Bio.Seq import Seq
