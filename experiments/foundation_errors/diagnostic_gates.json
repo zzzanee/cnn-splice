@@ -1,0 +1,213 @@
+[
+  {
+    "role": "select",
+    "length": 1000,
+    "control": "42",
+    "mean_ap_gain": 0.01344391337623596,
+    "mean_f1_gain": 0.005014014745005346,
+    "predictive_checks_pass": false,
+    "failures": [
+      "acceptor unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "select",
+    "length": 1000,
+    "control": "73",
+    "mean_ap_gain": 0.029312166963854247,
+    "mean_f1_gain": 0.021928970668124048,
+    "predictive_checks_pass": false,
+    "failures": [
+      "donor recall loss>.02"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "select",
+    "length": 1000,
+    "control": "101",
+    "mean_ap_gain": 0.017947014905307868,
+    "mean_f1_gain": 0.028535678234889506,
+    "predictive_checks_pass": false,
+    "failures": [
+      "donor unmatched increase>10%",
+      "pooled unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "select",
+    "length": 2000,
+    "control": "42",
+    "mean_ap_gain": 0.0136663358916011,
+    "mean_f1_gain": 0.007923211372996009,
+    "predictive_checks_pass": false,
+    "failures": [
+      "acceptor unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "select",
+    "length": 2000,
+    "control": "73",
+    "mean_ap_gain": 0.026684911063627026,
+    "mean_f1_gain": 0.02263635597947916,
+    "predictive_checks_pass": false,
+    "failures": [
+      "donor recall loss>.02"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "select",
+    "length": 2000,
+    "control": "101",
+    "mean_ap_gain": 0.017971180440212897,
+    "mean_f1_gain": 0.027634663221486944,
+    "predictive_checks_pass": false,
+    "failures": [
+      "donor unmatched increase>10%",
+      "pooled unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "select",
+    "length": 10000,
+    "control": "42",
+    "mean_ap_gain": 0.01265989388284744,
+    "mean_f1_gain": 0.007048585678295416,
+    "predictive_checks_pass": false,
+    "failures": [
+      "acceptor unmatched increase>10%",
+      "pooled unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "select",
+    "length": 10000,
+    "control": "73",
+    "mean_ap_gain": 0.029638141456732825,
+    "mean_f1_gain": 0.02545989962631212,
+    "predictive_checks_pass": false,
+    "failures": [
+      "donor recall loss>.02"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "select",
+    "length": 10000,
+    "control": "101",
+    "mean_ap_gain": 0.02038819678914011,
+    "mean_f1_gain": 0.030130978897194627,
+    "predictive_checks_pass": false,
+    "failures": [
+      "donor unmatched increase>10%",
+      "pooled unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 1000,
+    "control": "42",
+    "mean_ap_gain": 0.009180704663658057,
+    "mean_f1_gain": 0.007408916157947865,
+    "predictive_checks_pass": false,
+    "failures": [
+      "acceptor unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 1000,
+    "control": "73",
+    "mean_ap_gain": 0.020658330791381074,
+    "mean_f1_gain": 0.027806342041220344,
+    "predictive_checks_pass": true,
+    "failures": [],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 1000,
+    "control": "101",
+    "mean_ap_gain": 0.01763732195012291,
+    "mean_f1_gain": 0.023739897272601396,
+    "predictive_checks_pass": true,
+    "failures": [],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 2000,
+    "control": "42",
+    "mean_ap_gain": 0.008759342268356562,
+    "mean_f1_gain": 0.009566054347887765,
+    "predictive_checks_pass": false,
+    "failures": [
+      "acceptor unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 2000,
+    "control": "73",
+    "mean_ap_gain": 0.01990852149394068,
+    "mean_f1_gain": 0.024887634996521024,
+    "predictive_checks_pass": true,
+    "failures": [],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 2000,
+    "control": "101",
+    "mean_ap_gain": 0.018099587666686456,
+    "mean_f1_gain": 0.02287436319629671,
+    "predictive_checks_pass": false,
+    "failures": [
+      "acceptor unmatched increase>10%",
+      "pooled unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 10000,
+    "control": "42",
+    "mean_ap_gain": 0.008233567585189117,
+    "mean_f1_gain": 0.011822542655206048,
+    "predictive_checks_pass": false,
+    "failures": [
+      "acceptor unmatched increase>10%"
+    ],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 10000,
+    "control": "73",
+    "mean_ap_gain": 0.02036362396610447,
+    "mean_f1_gain": 0.02620777329537305,
+    "predictive_checks_pass": true,
+    "failures": [],
+    "latency_gate": "unmeasured; no promotion"
+  },
+  {
+    "role": "assessment",
+    "length": 10000,
+    "control": "101",
+    "mean_ap_gain": 0.01788196649835777,
+    "mean_f1_gain": 0.023501578247407562,
+    "predictive_checks_pass": true,
+    "failures": [],
+    "latency_gate": "unmeasured; no promotion"
+  }
+]

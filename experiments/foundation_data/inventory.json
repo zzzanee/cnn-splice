@@ -1,0 +1,369 @@
+{
+  "references": [
+    {
+      "species_id": "c_briggsae",
+      "assembly_id": "CGC2",
+      "status": "passed",
+      "fasta_sha256": "e2152c9b835814a2c5a27a4067758bf632bc9e7a3768e2c0179791470d552fb0",
+      "annotation_sha256": "92c152a833daaf64bcce1894b6898aeb7e90caa5f5d9781c3dc2065b42c90890",
+      "source_sha256": "b99eb4a721f455f5136a18c456a84c20e322ab7b4e750c998ec2d9653f57a711",
+      "annotation_directives": [],
+      "source_manifest": "data/c_briggsae/reference_source.json",
+      "release": "CaeNDR 20261102",
+      "genome.fna_bytes": 108560654,
+      "annotation.gff3_bytes": 66521866,
+      "current_source_sha256": "b99eb4a721f455f5136a18c456a84c20e322ab7b4e750c998ec2d9653f57a711"
+    },
+    {
+      "species_id": "c_elegans",
+      "assembly_id": "WBcel235",
+      "status": "passed",
+      "fasta_sha256": "739d1fb774ef9f5a2de12fd16de3e559201d00d69502b7013d820584d9369220",
+      "annotation_sha256": "8d5ee9ffb5d33868b28f9c4471dacf6d014139dc04563cac2836cf4e96455544",
+      "source_sha256": null,
+      "annotation_directives": [],
+      "source_manifest": null,
+      "release": null,
+      "genome.fna_bytes": 101540352,
+      "annotation.gff3_bytes": 174278301
+    },
+    {
+      "species_id": "d_melanogaster",
+      "assembly_id": "GCF_000001215_4",
+      "status": "failed",
+      "fasta_sha256": "836030e2ac8dcdf548f86edb71f62a74fd22b6ecb02937ed67a02c288a905443",
+      "annotation_sha256": "c5662c57a9836fee68f93a88ff3cc58c36a73580d3a8db1a7eb49c66bc9f5795",
+      "source_sha256": null,
+      "annotation_directives": null,
+      "source_manifest": "data/d_melanogaster/reference_source.json",
+      "release": "NCBI RefSeq",
+      "genome.fna_bytes": 139267666,
+      "annotation.gff3_bytes": 164311889,
+      "current_source_sha256": "febc12ac879809f9aa3e4cbf1d72aec357167659423a2354db025388247b823b",
+      "source_hash_limitation": "Historical failed-preflight record omitted source hash; current hash newly recorded"
+    },
+    {
+      "species_id": "d_rerio",
+      "assembly_id": "GRCz11",
+      "status": "passed",
+      "fasta_sha256": "63d668eec043093a5f04d6356e3cbc073f166acc97fbf90e09fc2547f3548f07",
+      "annotation_sha256": "d43be80413c287f41ad00988b7773fa406dda0bc3d34e739a2683031736339c5",
+      "source_sha256": "fed39d9404568dca97b970be1607812ff8f882b18a454c114988fa1090582e7e",
+      "annotation_directives": [
+        "#!genome-build  GRCz11",
+        "#!genome-version GRCz11",
+        "#!genome-date 2017-05",
+        "#!genome-build-accession GCA_000002035.4",
+        "#!genebuild-last-updated 2018-04"
+      ],
+      "source_manifest": "data/d_rerio/reference_source.json",
+      "release": "Ensembl 116",
+      "genome.fna_bytes": 1367521617,
+      "annotation.gff3_bytes": 188350726,
+      "current_source_sha256": "fed39d9404568dca97b970be1607812ff8f882b18a454c114988fa1090582e7e"
+    },
+    {
+      "species_id": "m_musculus",
+      "assembly_id": "GRCm39",
+      "status": "passed",
+      "fasta_sha256": "2da87afe2c8760e60795c5d2b672841bb6071a1a86812b0aa3553a62ccbfce1f",
+      "annotation_sha256": "bb0ab71bd82f0d4bf395f7387eb8dc364aae2217e68c52ddf054abb1e21d8e57",
+      "source_sha256": "ff05f1fea3fcc685bfb6c0e144ec83bd654335d5f0b19d9e92434357df22270c",
+      "annotation_directives": [
+        "#!genome-build Genome Reference Consortium GRCm39",
+        "#!genome-version GRCm39",
+        "#!genome-date 2020-06",
+        "#!genome-build-accession GCA_000001635.9",
+        "#!genebuild-last-updated 2025-11"
+      ],
+      "source_manifest": "data/m_musculus/reference_source.json",
+      "release": "Ensembl 116",
+      "genome.fna_bytes": 2768806290,
+      "annotation.gff3_bytes": 1352713275,
+      "current_source_sha256": "ff05f1fea3fcc685bfb6c0e144ec83bd654335d5f0b19d9e92434357df22270c"
+    },
+    {
+      "species_id": "a_thaliana",
+      "assembly_id": "TAIR10",
+      "status": "passed",
+      "fasta_sha256": "39c9e638e1418e22a4811c534d197806bd3dcdb7a18d863c612be0786ed11ea7",
+      "annotation_sha256": "c72229b95221b36c956db453bd936ac1c96d3710736979d5b3a919f12bf91d27",
+      "source_sha256": "6d7180e517bd6cf3b93e6bb7507ca904cd0705635694d63bc2c453c80121bc20",
+      "annotation_directives": [
+        "#!genome-build The Arabidopsis Information Resource TAIR10",
+        "#!genome-version TAIR10",
+        "#!genome-date 2008-04",
+        "#!genome-build-accession GCA_000001735.1",
+        "#!genebuild-last-updated 2010-09"
+      ],
+      "source_manifest": "data/plant/a_thaliana/reference_source.json",
+      "release": "Ensembl Plants 63",
+      "genome.fna_bytes": 121132397,
+      "annotation.gff3_bytes": 112597655,
+      "current_source_sha256": "6d7180e517bd6cf3b93e6bb7507ca904cd0705635694d63bc2c453c80121bc20"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/d_melanogaster/reference_source.json",
+      "bytes": 83156
+    },
+    {
+      "path": "data/d_melanogaster/annotation.gff3",
+      "bytes": 164311889
+    },
+    {
+      "path": "data/d_melanogaster/genome.fna",
+      "bytes": 139267666
+    },
+    {
+      "path": "data/c_briggsae/reference_source.json",
+      "bytes": 863
+    },
+    {
+      "path": "data/c_briggsae/annotation.gff3",
+      "bytes": 66521866
+    },
+    {
+      "path": "data/c_briggsae/genome.fna",
+      "bytes": 108560654
+    },
+    {
+      "path": "data/c_elegans/annotation.gff3",
+      "bytes": 174278301
+    },
+    {
+      "path": "data/c_elegans/features.csv",
+      "bytes": 379144991
+    },
+    {
+      "path": "data/c_elegans/genome.fna",
+      "bytes": 101540352
+    },
+    {
+      "path": "data/m_musculus/reference_source.json",
+      "bytes": 2516
+    },
+    {
+      "path": "data/m_musculus/annotation.gff3",
+      "bytes": 1352713275
+    },
+    {
+      "path": "data/m_musculus/genome.fna",
+      "bytes": 2768806290
+    },
+    {
+      "path": "data/d_rerio/reference_source.json",
+      "bytes": 55666
+    },
+    {
+      "path": "data/d_rerio/annotation.gff3",
+      "bytes": 188350726
+    },
+    {
+      "path": "data/d_rerio/genome.fna",
+      "bytes": 1367521617
+    },
+    {
+      "path": "data/plant/a_thaliana/reference_source.json",
+      "bytes": 876
+    },
+    {
+      "path": "data/plant/a_thaliana/annotation.gff3",
+      "bytes": 112597655
+    },
+    {
+      "path": "data/plant/a_thaliana/genome.fna",
+      "bytes": 121132397
+    },
+    {
+      "path": "data/prepared/scanner_sampling_v002_legacy/c_briggsae/CGC2/windows.csv",
+      "bytes": 149047977
+    },
+    {
+      "path": "data/prepared/scanner_sampling_v002_legacy/c_briggsae/CGC2/manifest.json",
+      "bytes": 1993
+    },
+    {
+      "path": "data/prepared/scanner_sampling_v002_legacy/c_briggsae/CGC2/windows.sampling.json",
+      "bytes": 8653
+    },
+    {
+      "path": "data/prepared/scanner_sampling_v002_legacy/c_briggsae/CGC2/annotation.gffdb",
+      "bytes": 243646464
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v002_w40/m_musculus/GRCm39/windows.csv",
+      "bytes": 211356223
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v002_w40/m_musculus/GRCm39/manifest.json",
+      "bytes": 2397
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v002_w40/m_musculus/GRCm39/annotation.gffdb",
+      "bytes": 5506117632
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v002_w40/c_elegans/WBcel235/windows.csv",
+      "bytes": 66449035
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v002_w40/c_elegans/WBcel235/manifest.json",
+      "bytes": 2325
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v002_w40/c_elegans/WBcel235/annotation.gffdb",
+      "bytes": 449236992
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/windows.csv",
+      "bytes": 149047977
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/manifest.json",
+      "bytes": 1838
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w160/c_briggsae/CGC2/annotation.gffdb",
+      "bytes": 243646464
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w40/c_elegans/WBcel235/windows.csv",
+      "bytes": 66524650
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w40/c_elegans/WBcel235/manifest.json",
+      "bytes": 2325
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w40/c_elegans/WBcel235/annotation.gffdb",
+      "bytes": 449236992
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w40/c_briggsae/CGC2/windows.csv",
+      "bytes": 53574117
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w40/c_briggsae/CGC2/manifest.json",
+      "bytes": 1835
+    },
+    {
+      "path": "data/prepared/scanner_pilot_v001_w40/c_briggsae/CGC2/annotation.gffdb",
+      "bytes": 243646464
+    },
+    {
+      "path": "data/prepared/scanner_final_code_smoke_w40/c_briggsae/CGC2/windows.csv",
+      "bytes": 53574117
+    },
+    {
+      "path": "data/prepared/scanner_final_code_smoke_w40/c_briggsae/CGC2/manifest.json",
+      "bytes": 1841
+    },
+    {
+      "path": "data/prepared/scanner_final_code_smoke_w40/c_briggsae/CGC2/annotation.gffdb",
+      "bytes": 243646464
+    },
+    {
+      "path": "data/prepared/scanner_final_code_smoke_w160/c_briggsae/CGC2/windows.csv",
+      "bytes": 149047977
+    },
+    {
+      "path": "data/prepared/scanner_final_code_smoke_w160/c_briggsae/CGC2/manifest.json",
+      "bytes": 1844
+    },
+    {
+      "path": "data/prepared/scanner_final_code_smoke_w160/c_briggsae/CGC2/annotation.gffdb",
+      "bytes": 243646464
+    },
+    {
+      "path": "data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/windows.csv",
+      "bytes": 149194230
+    },
+    {
+      "path": "data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/manifest.json",
+      "bytes": 2005
+    },
+    {
+      "path": "data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/windows.sampling.json",
+      "bytes": 15662
+    },
+    {
+      "path": "data/prepared/scanner_sampling_v002_near/c_briggsae/CGC2/annotation.gffdb",
+      "bytes": 243646464
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001/weights.pt",
+      "bytes": 671885
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001/metadata.json",
+      "bytes": 2641
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001/test_per_class.csv",
+      "bytes": 393
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001/model.ts",
+      "bytes": 683415
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001/training_history.csv",
+      "bytes": 579
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001_run/training.log",
+      "bytes": 40080
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001_run/best_weights.pt",
+      "bytes": 672253
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001_run/gc_by_class.png",
+      "bytes": 25698
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001_run/run_config.json",
+      "bytes": 755
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001_run/test_confusion_matrix.png",
+      "bytes": 29377
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001_run/training_history.csv",
+      "bytes": 579
+    },
+    {
+      "path": "artifacts/c_elegans/WBcel235/cnn_poc_v001_run/latest_checkpoint.pt",
+      "bytes": 2016945
+    },
+    {
+      "path": "personal_ref/reference.md",
+      "bytes": 38262
+    },
+    {
+      "path": "personal_ref/PROJECT_STATUS.md",
+      "bytes": 61211
+    },
+    {
+      "path": "personal_ref/spliceAI.pdf",
+      "bytes": 4719612
+    },
+    {
+      "path": "personal_ref/splam.pdf",
+      "bytes": 12453395
+    },
+    {
+      "path": "personal_ref/VAST_AI.md",
+      "bytes": 14869
+    },
+    {
+      "path": "personal_ref/AGENTS.md",
+      "bytes": 7234
+    }
+  ],
+  "policy": "Other species: source/identity/exposure records only; no new labels, predictions or sequence analysis"
+}

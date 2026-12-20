@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "verified_epoch": 1797644756.128222,
+  "policy_precedes_evaluation": true,
+  "exact_member_operating_rows": 3240,
+  "independent_mean_and_tune_refit": true,
+  "overlap_partition_conservation": true,
+  "parent_handoff_verified": true,
+  "locked_test_accessed": false
+}

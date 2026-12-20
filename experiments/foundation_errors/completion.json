@@ -1,0 +1,83 @@
+{
+  "stage": "foundation_errors",
+  "completed": true,
+  "completed_utc": "2026-12-19T01:50:58.005270+00:00",
+  "elapsed_seconds": 1274.3926389217377,
+  "deadline_epoch": 1797650983.612638,
+  "within_deadline": true,
+  "owned_processes_remaining": 0,
+  "failed_attempts": {
+    "assess": "unsupported precision null presentation; fixed with regression and replay; original preserved"
+  },
+  "jobs": {
+    "final_tests": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 101.64794962501037
+    },
+    "evaluate_null_fix": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 315.22654354199767
+    },
+    "assess_null_fix": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 6.1056369169964455
+    },
+    "assess": {
+      "complete": false,
+      "returncode": 1,
+      "elapsed_seconds": 5.070762165996712
+    },
+    "evaluate": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 314.8147388329962
+    },
+    "unsupported_regression": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.033757000026526
+    },
+    "calibrate": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 5.064474832994165
+    },
+    "focused_tests": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 1.0209024579962716
+    },
+    "errors": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 10.128606042009778
+    },
+    "assess_transitions": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 8.14669954200508
+    }
+  },
+  "tests": "189 passed,140 warnings,2 subtests; F01 legacy diagnostics separately passed",
+  "output_sha256": {
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/policy_freeze.json": "66c7ce45350f9a78c8be071cff571b9dc8e82a72c23967b5d23515f87b2e9796",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/run.py": "1c38eb4202ff714113f630644d8f822f6cb2ccb21f2e6933fa5afb3baf22e14c",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/report.md": "6747cf0744278726118db08c3f716cd465a707e1cad209f7e755c0d7daf6f4c7",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/ensemble_error_transitions.json": "32d8576e85d6328c6f5ac17c6f1a91570926f454f66962e00009660912233706",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/test_diagnostic.py": "43000a00567f5807d7ce72cb847e9fce64ef5812b5eb02acb4eee5a99daf2b8d",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/recipe.json": "37afc509f1db50a67a2e3a0d3179d3eca8bdb153832b3e4dd2f888f3915a0cb1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/high_confidence_examples.csv": "6f29bc6dd808a03170213a603542d768c31feb37aead0242f21991ae9130d15f",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/diagnostic.py": "76eb48ee63c99d32e3f4747683ef23020d6f1927444d5d88fe62780136dc2518",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/overlap.json": "3db8cbfb5b0424b69b5331488ce0e4021bacf82f0c6b792cf5db97218bfe7658",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/assess.py": "d17daa48f5e4b32104ee56330fbbed18bd1c3b5cb9306d575305a5d15bf51c1e",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/comparisons.csv": "ea0804283dcec8c29a5c92ae995ad85e14f59d45005ae4c65ae8eee2883a2220",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/plan.md": "68ac88015fe2c10fce0737954c9d9c4b506f30494cf4b7bb839f1bfe6bcbfa15",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/verification.json": "e4ab0fc329782603ab9b547c7561f2af2e748882ba10f1d5a3d80f113b55bf59",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/overlap.csv": "75afacfaf99ac2438c4522d25634ce89660610e6b95fe7634e10a0f597cec2d9",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/scorecard.csv": "39b003d89faf47a3c5cc45e349ec68588b6d99fcc105b735340ab3692058d973",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/diagnostic_gates.json": "09ca085529dade5c1af92022b714281337682656bcc1062b441107772e61ff4c"
+  }
+}

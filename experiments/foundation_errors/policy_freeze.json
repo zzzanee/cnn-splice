@@ -1,0 +1,18 @@
+{
+  "created_epoch": 1797643927.659637,
+  "policy_path": "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/foundation_errors/ensemble_policy.json",
+  "policy_sha256": "e3413856528c61f76f45ce083ecbf99a1619b6c3397dba5e94bdcd972af1ed22",
+  "source_sha256": {
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/run.py": "1c38eb4202ff714113f630644d8f822f6cb2ccb21f2e6933fa5afb3baf22e14c",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/diagnostic.py": "76eb48ee63c99d32e3f4747683ef23020d6f1927444d5d88fe62780136dc2518",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/test_diagnostic.py": "43000a00567f5807d7ce72cb847e9fce64ef5812b5eb02acb4eee5a99daf2b8d",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_errors/plan.md": "68ac88015fe2c10fce0737954c9d9c4b506f30494cf4b7bb839f1bfe6bcbfa15"
+  },
+  "parent_recipe_sha256": "b9d83d3cc54f15fae82fd3ff19a841637de006bd542e92cab48ecbc72c07cf7f",
+  "source_correction": {
+    "epoch": 1797644367.964158,
+    "reason": "Independent replay check found unsupported zero-positive motif-stratum precision was 0 instead of unavailable. Preserve counts, AP, thresholds and supported metrics; correct null presentation only.",
+    "prior_freeze_path": "results/foundation_errors/pre_precision_fix/policy_freeze.json",
+    "prior_freeze_sha256": "3033c3940bb87194f6df9690e87220db2c05a15cb0cbd0041856a987d17af3d0"
+  }
+}

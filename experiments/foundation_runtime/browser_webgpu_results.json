@@ -1,0 +1,231 @@
+{
+  "provider_requested": "webgpu",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "secure_context": true,
+  "cross_origin_isolated": true,
+  "webgpu_api": true,
+  "status": "passed",
+  "timings": [
+    {
+      "length": 1000,
+      "first_complete_warmup_ms": 86.0450000166893,
+      "repetitions_ms": [
+        94.2199999988079,
+        98.53999999165535,
+        115.22999998927116
+      ],
+      "median_ms": 98.53999999165535,
+      "coverage": {
+        "requested_strand_positions": 2000,
+        "scored_strand_positions": 1362,
+        "sequence_end": 638,
+        "ambiguous": 0
+      },
+      "calls": 1
+    },
+    {
+      "length": 10000,
+      "first_complete_warmup_ms": 1714.7999999821186,
+      "repetitions_ms": [
+        1557.530000001192,
+        1901.8549999892712,
+        1748.2650000154972
+      ],
+      "median_ms": 1748.2650000154972,
+      "coverage": {
+        "requested_strand_positions": 20000,
+        "scored_strand_positions": 19362,
+        "sequence_end": 638,
+        "ambiguous": 0
+      },
+      "calls": 38
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "short319",
+      "ms": 0.23500001430511475,
+      "max_score_abs_error": 0,
+      "calls": 0,
+      "coverage": {
+        "requested_strand_positions": 638,
+        "scored_strand_positions": 0,
+        "sequence_end": 638,
+        "ambiguous": 0
+      }
+    },
+    {
+      "name": "exact320",
+      "ms": 130.77500000596046,
+      "max_score_abs_error": 2.9190839079262787e-8,
+      "calls": 0,
+      "coverage": {
+        "requested_strand_positions": 640,
+        "scored_strand_positions": 2,
+        "sequence_end": 638,
+        "ambiguous": 0
+      }
+    },
+    {
+      "name": "edge321",
+      "ms": 7.680000007152557,
+      "max_score_abs_error": 5.965562233090083e-8,
+      "calls": 0,
+      "coverage": {
+        "requested_strand_positions": 642,
+        "scored_strand_positions": 4,
+        "sequence_end": 638,
+        "ambiguous": 0
+      }
+    },
+    {
+      "name": "random1000",
+      "ms": 122.17500001192093,
+      "max_score_abs_error": 6.716548361929142e-7,
+      "calls": 1,
+      "coverage": {
+        "requested_strand_positions": 2000,
+        "scored_strand_positions": 1362,
+        "sequence_end": 638,
+        "ambiguous": 0
+      }
+    },
+    {
+      "name": "ambiguity1000",
+      "ms": 49.50999999046326,
+      "max_score_abs_error": 6.716548361929142e-7,
+      "calls": 1,
+      "coverage": {
+        "requested_strand_positions": 2000,
+        "scored_strand_positions": 722,
+        "sequence_end": 638,
+        "ambiguous": 640
+      }
+    },
+    {
+      "name": "iupac1000",
+      "ms": 44.73499998450279,
+      "max_score_abs_error": 6.716548361929142e-7,
+      "calls": 1,
+      "coverage": {
+        "requested_strand_positions": 2000,
+        "scored_strand_positions": 722,
+        "sequence_end": 638,
+        "ambiguous": 640
+      }
+    },
+    {
+      "name": "lowercase1000",
+      "ms": 85.93500000238419,
+      "max_score_abs_error": 6.716548361929142e-7,
+      "calls": 1,
+      "coverage": {
+        "requested_strand_positions": 2000,
+        "scored_strand_positions": 1362,
+        "sequence_end": 638,
+        "ambiguous": 0
+      }
+    }
+  ],
+  "memory_note": "JS heap only, not total browser/GPU memory",
+  "adapter_available": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false,
+    "features": [
+      "depth32float-stencil8",
+      "rg11b10ufloat-renderable",
+      "texture-formats-tier1",
+      "bgra8unorm-storage",
+      "texture-compression-bc",
+      "dual-source-blending",
+      "core-features-and-limits",
+      "float32-filterable",
+      "indirect-first-instance",
+      "texture-compression-astc-sliced-3d",
+      "float32-blendable",
+      "atomic-vec2u-min-max",
+      "subgroup-size-control",
+      "texture-compression-unaligned",
+      "texture-compression-astc",
+      "texture-compression-etc2",
+      "depth-clip-control",
+      "texture-compression-bc-sliced-3d",
+      "clip-distances",
+      "texture-formats-tier2",
+      "shader-f16",
+      "timestamp-query",
+      "primitive-index",
+      "texture-component-swizzle",
+      "subgroups"
+    ]
+  },
+  "fixture_fetch_ms": 3.7999999821186066,
+  "model_fetch_ms": 1.0799999833106995,
+  "model_bytes": 178334,
+  "cpu_ep_fallback_disabled": true,
+  "session_create_ms": 249.9849999845028,
+  "runtime_version": {
+    "common": "1.23.2",
+    "web": "1.23.2"
+  },
+  "profile10kb": {
+    "stage_ms": {
+      "validation": 0.030000001192092896,
+      "orientation": 0.6700000166893005,
+      "eligibility": 0.6649999916553497,
+      "window_encoding_tensor": 120.3299997150898,
+      "session_run_upload_forward_download": 1634.2600001692772,
+      "softmax_score_motif_assembly": 4.21000000834465,
+      "sort": 1.1850000023841858,
+      "call_assembly_all_profiles": 0.945000022649765
+    },
+    "profiled_total_ms": 1762.719999998808
+  },
+  "memory": {
+    "js_heap_limit": 4395630592,
+    "total_js_heap": 72397754,
+    "used_js_heap": 60977998
+  },
+  "runner_elapsed_seconds": 9.799,
+  "chrome_pid": 83850,
+  "local_only": true,
+  "external_name_resolution_blocked": true,
+  "served_assets": [
+    {
+      "url": "/",
+      "bytes": 177
+    },
+    {
+      "url": "/ort/ort.webgpu.min.js",
+      "bytes": 66329
+    },
+    {
+      "url": "/probe.js",
+      "bytes": 8127
+    },
+    {
+      "url": "/fixtures.json",
+      "bytes": 699018
+    },
+    {
+      "url": "/model.onnx",
+      "bytes": 178334
+    },
+    {
+      "url": "/ort/ort-wasm-simd-threaded.asyncify.mjs",
+      "bytes": 51913
+    },
+    {
+      "url": "/ort/ort-wasm-simd-threaded.asyncify.wasm",
+      "bytes": 25499390
+    },
+    {
+      "url": "/timing_sequences.json",
+      "bytes": 14582
+    }
+  ]
+}

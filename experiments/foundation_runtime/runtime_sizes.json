@@ -1,0 +1,37 @@
+{
+  "actual_shared_probe_assets": [
+    {
+      "file": "ort.webgpu.min.js",
+      "bytes": 66329,
+      "gzip_bytes": 20572
+    },
+    {
+      "file": "ort-wasm-simd-threaded.asyncify.mjs",
+      "bytes": 51913,
+      "gzip_bytes": 18077
+    },
+    {
+      "file": "ort-wasm-simd-threaded.asyncify.wasm",
+      "bytes": 25499390,
+      "gzip_bytes": 6030438
+    }
+  ],
+  "unbenchmarked_wasm_only_alternative_assets": [
+    {
+      "file": "ort.wasm.min.js",
+      "bytes": 49926,
+      "gzip_bytes": 16010
+    },
+    {
+      "file": "ort-wasm-simd-threaded.mjs",
+      "bytes": 20321,
+      "gzip_bytes": 8208
+    },
+    {
+      "file": "ort-wasm-simd-threaded.wasm",
+      "bytes": 11905541,
+      "gzip_bytes": 3072815
+    }
+  ],
+  "note": "gzip compression measured on local bytes, not WAN transfer time; alternate package not used for measurements"
+}

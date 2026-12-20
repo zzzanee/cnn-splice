@@ -1,0 +1,56 @@
+{
+  "stage": "foundation_data",
+  "completed": true,
+  "completed_utc": "2026-12-19T03:01:11.752765+00:00",
+  "elapsed_seconds": 493.7522089481354,
+  "deadline_epoch": 1797657778.0,
+  "within_deadline": true,
+  "owned_processes_remaining": 0,
+  "jobs": {
+    "verify": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 1.0207560409908183
+    },
+    "tests": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 1.0199841250141617
+    },
+    "audit": {
+      "complete": false,
+      "returncode": 1,
+      "elapsed_seconds": 1.0195026670116931
+    },
+    "audit_distance": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 14.174969375017099
+    },
+    "audit_retry": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 14.17087362500024
+    }
+  },
+  "output_sha256": {
+    "experiments/foundation_data/role_exposure_ledger.md": "81ddd2f8ef4571fe5b74b1fbc53e4b52c286a30a9bcfa1fbbde78c54b1b2a541",
+    "experiments/foundation_data/audit.py": "7ead9e147fa39ecd15a0559ad3cd1b87f1d078f525e486e7da8bc8873b9f2daa",
+    "experiments/foundation_data/systematic_disagreements.json": "d8788ffeb26dc825934b3e8eef640a92275f2088e2c7768caf44a23dcdfc868a",
+    "experiments/foundation_data/report.md": "72d4e166cabb0b038f53f58d441149ecda7dbb8011bc91eec60f6509d2fa8961",
+    "experiments/foundation_data/recipe.json": "00f22251dd95490c5a32dbfb6c23f4b36c42e8c66be9da03cc08823e3e1b5bd0",
+    "experiments/foundation_data/audit_results.json": "fb525ebf0458ec1bd8e4007f4704ac21f0872ddff2f51a41faeb7fb9a324edae",
+    "experiments/foundation_data/test_audit.py": "daa534aa25f89429dc83424a8ac09b4fa0c75625b3e7dd1ce720e6c6b2892172",
+    "experiments/foundation_data/plan.md": "0a2ed975bc7c31395a807b564312f543a21a524687c603af09e514435510a33d",
+    "experiments/foundation_data/inventory.json": "33c644345a1644aff7a6ec107efbc6ace9acd8ccff347a11384ed5f6909be6c3",
+    "experiments/foundation_data/verification.json": "57879765b826299e9cef82fc54b879bde8e0c314b8f7379bc1f10c25c6e231a1",
+    "experiments/foundation_data/verify.py": "4764d77ef783346405772fd6225670575f4f852070ec32c1ce0ac1bbdf992c3b",
+    "experiments/foundation_data/supervise.py": "c704ecdea97020e098cf228eb88d55899dc7c5336a1bbbbf2751dd39d9d6f7d4"
+  },
+  "final_documentation_correction": {
+    "utc": "2026-12-19T03:27:48.833310+00:00",
+    "description": "Corrected descriptive I\u2013VI typo to six chromosomes I\u2013IV,V,X; no accession, data, metrics, roles or decisions changed",
+    "original_completion_and_ledger": "results/foundation_data/pre_ledger_typo_fix",
+    "original_completion_sha256": "58bd927a0993f7fb0616e15a1e8ffbfe17745591b1fa236add4fe08aa3cfe8b0"
+  }
+}

@@ -1,0 +1,4970 @@
+[
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.042460710462871254,
+    "recall_delta": 0.023076923076923106,
+    "control": {
+      "tp": 669,
+      "unmatched": 117,
+      "reference_sites": 780,
+      "recall": 0.8576923076923076,
+      "f1": 0.8544061302681992
+    },
+    "candidate": {
+      "tp": 687,
+      "unmatched": 65,
+      "reference_sites": 780,
+      "recall": 0.8807692307692307,
+      "f1": 0.8968668407310705
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.03812543285376402,
+    "recall_delta": 0.06005221932114879,
+    "control": {
+      "tp": 643,
+      "unmatched": 137,
+      "reference_sites": 766,
+      "recall": 0.839425587467363,
+      "f1": 0.8318240620957309
+    },
+    "candidate": {
+      "tp": 689,
+      "unmatched": 129,
+      "reference_sites": 766,
+      "recall": 0.8994778067885117,
+      "f1": 0.8699494949494949
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.04237961351363417,
+    "recall_delta": 0.027932960893854664,
+    "control": {
+      "tp": 455,
+      "unmatched": 75,
+      "reference_sites": 537,
+      "recall": 0.8472998137802608,
+      "f1": 0.8528584817244611
+    },
+    "candidate": {
+      "tp": 470,
+      "unmatched": 43,
+      "reference_sites": 537,
+      "recall": 0.8752327746741154,
+      "f1": 0.8952380952380953
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.04519455381605375,
+    "recall_delta": 0.06831119544592024,
+    "control": {
+      "tp": 433,
+      "unmatched": 98,
+      "reference_sites": 527,
+      "recall": 0.8216318785578748,
+      "f1": 0.8185255198487713
+    },
+    "candidate": {
+      "tp": 469,
+      "unmatched": 90,
+      "reference_sites": 527,
+      "recall": 0.889943074003795,
+      "f1": 0.8637200736648251
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.04570511201702798,
+    "recall_delta": 0.03402646502835538,
+    "control": {
+      "tp": 447,
+      "unmatched": 84,
+      "reference_sites": 529,
+      "recall": 0.8449905482041588,
+      "f1": 0.8433962264150944
+    },
+    "candidate": {
+      "tp": 465,
+      "unmatched": 52,
+      "reference_sites": 529,
+      "recall": 0.8790170132325141,
+      "f1": 0.8891013384321224
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.040537502347451015,
+    "recall_delta": 0.04798464491362764,
+    "control": {
+      "tp": 442,
+      "unmatched": 98,
+      "reference_sites": 521,
+      "recall": 0.8483685220729367,
+      "f1": 0.8331762488218661
+    },
+    "candidate": {
+      "tp": 467,
+      "unmatched": 81,
+      "reference_sites": 521,
+      "recall": 0.8963531669865643,
+      "f1": 0.8737137511693172
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.039363101846141224,
+    "recall_delta": 0.006072874493927127,
+    "control": {
+      "tp": 436,
+      "unmatched": 75,
+      "reference_sites": 494,
+      "recall": 0.8825910931174089,
+      "f1": 0.8676616915422886
+    },
+    "candidate": {
+      "tp": 439,
+      "unmatched": 35,
+      "reference_sites": 494,
+      "recall": 0.888663967611336,
+      "f1": 0.9070247933884298
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.027845612383312845,
+    "recall_delta": 0.06404958677685946,
+    "control": {
+      "tp": 411,
+      "unmatched": 78,
+      "reference_sites": 484,
+      "recall": 0.8491735537190083,
+      "f1": 0.8448098663926003
+    },
+    "candidate": {
+      "tp": 442,
+      "unmatched": 87,
+      "reference_sites": 484,
+      "recall": 0.9132231404958677,
+      "f1": 0.8726554787759131
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.04021618110966785,
+    "recall_delta": 0.015384615384615441,
+    "control": {
+      "tp": 690,
+      "unmatched": 162,
+      "reference_sites": 780,
+      "recall": 0.8846153846153846,
+      "f1": 0.8455882352941176
+    },
+    "candidate": {
+      "tp": 702,
+      "unmatched": 103,
+      "reference_sites": 780,
+      "recall": 0.9,
+      "f1": 0.8858044164037855
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.0384313962021372,
+    "recall_delta": 0.04177545691906004,
+    "control": {
+      "tp": 653,
+      "unmatched": 156,
+      "reference_sites": 766,
+      "recall": 0.8524804177545692,
+      "f1": 0.8292063492063492
+    },
+    "candidate": {
+      "tp": 685,
+      "unmatched": 128,
+      "reference_sites": 766,
+      "recall": 0.8942558746736292,
+      "f1": 0.8676377454084864
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.037926550752663046,
+    "recall_delta": 0.007448789571694592,
+    "control": {
+      "tp": 469,
+      "unmatched": 109,
+      "reference_sites": 537,
+      "recall": 0.8733705772811918,
+      "f1": 0.841255605381166
+    },
+    "candidate": {
+      "tp": 473,
+      "unmatched": 66,
+      "reference_sites": 537,
+      "recall": 0.8808193668528864,
+      "f1": 0.879182156133829
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.051657239629183116,
+    "recall_delta": 0.05123339658444026,
+    "control": {
+      "tp": 441,
+      "unmatched": 111,
+      "reference_sites": 527,
+      "recall": 0.8368121442125237,
+      "f1": 0.8174235403151066
+    },
+    "candidate": {
+      "tp": 468,
+      "unmatched": 82,
+      "reference_sites": 527,
+      "recall": 0.888045540796964,
+      "f1": 0.8690807799442897
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.03529169875743421,
+    "recall_delta": 0.009451795841209809,
+    "control": {
+      "tp": 467,
+      "unmatched": 110,
+      "reference_sites": 529,
+      "recall": 0.8827977315689981,
+      "f1": 0.8444846292947559
+    },
+    "candidate": {
+      "tp": 472,
+      "unmatched": 72,
+      "reference_sites": 529,
+      "recall": 0.8922495274102079,
+      "f1": 0.8797763280521901
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.03236558603447626,
+    "recall_delta": 0.03646833013435702,
+    "control": {
+      "tp": 445,
+      "unmatched": 101,
+      "reference_sites": 521,
+      "recall": 0.8541266794625719,
+      "f1": 0.8341143392689785
+    },
+    "candidate": {
+      "tp": 464,
+      "unmatched": 86,
+      "reference_sites": 521,
+      "recall": 0.8905950095969289,
+      "f1": 0.8664799253034547
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.04772829074572993,
+    "recall_delta": 0.030364372469635637,
+    "control": {
+      "tp": 444,
+      "unmatched": 105,
+      "reference_sites": 494,
+      "recall": 0.8987854251012146,
+      "f1": 0.8513902205177373
+    },
+    "candidate": {
+      "tp": 459,
+      "unmatched": 68,
+      "reference_sites": 494,
+      "recall": 0.9291497975708503,
+      "f1": 0.8991185112634672
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.03067334621908402,
+    "recall_delta": 0.037190082644628086,
+    "control": {
+      "tp": 420,
+      "unmatched": 100,
+      "reference_sites": 484,
+      "recall": 0.8677685950413223,
+      "f1": 0.8366533864541833
+    },
+    "candidate": {
+      "tp": 438,
+      "unmatched": 88,
+      "reference_sites": 484,
+      "recall": 0.9049586776859504,
+      "f1": 0.8673267326732673
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.03663460176701927,
+    "recall_delta": 0.05769230769230771,
+    "control": {
+      "tp": 631,
+      "unmatched": 84,
+      "reference_sites": 780,
+      "recall": 0.808974358974359,
+      "f1": 0.8441471571906355
+    },
+    "candidate": {
+      "tp": 676,
+      "unmatched": 79,
+      "reference_sites": 780,
+      "recall": 0.8666666666666667,
+      "f1": 0.8807817589576548
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.0302577840056083,
+    "recall_delta": 0.028720626631853707,
+    "control": {
+      "tp": 645,
+      "unmatched": 156,
+      "reference_sites": 766,
+      "recall": 0.8420365535248042,
+      "f1": 0.8232291001914487
+    },
+    "candidate": {
+      "tp": 667,
+      "unmatched": 130,
+      "reference_sites": 766,
+      "recall": 0.8707571801566579,
+      "f1": 0.853486884197057
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.04409086190462708,
+    "recall_delta": 0.06703910614525133,
+    "control": {
+      "tp": 424,
+      "unmatched": 53,
+      "reference_sites": 537,
+      "recall": 0.7895716945996276,
+      "f1": 0.8362919132149902
+    },
+    "candidate": {
+      "tp": 460,
+      "unmatched": 48,
+      "reference_sites": 537,
+      "recall": 0.8566108007448789,
+      "f1": 0.8803827751196173
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.05064065007514584,
+    "recall_delta": 0.04174573055028463,
+    "control": {
+      "tp": 435,
+      "unmatched": 111,
+      "reference_sites": 527,
+      "recall": 0.825426944971537,
+      "f1": 0.8108108108108109
+    },
+    "candidate": {
+      "tp": 457,
+      "unmatched": 77,
+      "reference_sites": 527,
+      "recall": 0.8671726755218216,
+      "f1": 0.8614514608859567
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.03382746919092694,
+    "recall_delta": 0.05482041587901698,
+    "control": {
+      "tp": 427,
+      "unmatched": 62,
+      "reference_sites": 529,
+      "recall": 0.8071833648393195,
+      "f1": 0.8388998035363457
+    },
+    "candidate": {
+      "tp": 456,
+      "unmatched": 60,
+      "reference_sites": 529,
+      "recall": 0.8620037807183365,
+      "f1": 0.8727272727272727
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.021377790593772206,
+    "recall_delta": 0.0249520153550864,
+    "control": {
+      "tp": 436,
+      "unmatched": 101,
+      "reference_sites": 521,
+      "recall": 0.836852207293666,
+      "f1": 0.8241965973534972
+    },
+    "candidate": {
+      "tp": 449,
+      "unmatched": 92,
+      "reference_sites": 521,
+      "recall": 0.8618042226487524,
+      "f1": 0.8455743879472694
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.031758340079246716,
+    "recall_delta": 0.05060728744939269,
+    "control": {
+      "tp": 411,
+      "unmatched": 53,
+      "reference_sites": 494,
+      "recall": 0.8319838056680162,
+      "f1": 0.8580375782881002
+    },
+    "candidate": {
+      "tp": 436,
+      "unmatched": 50,
+      "reference_sites": 494,
+      "recall": 0.8825910931174089,
+      "f1": 0.889795918367347
+    }
+  },
+  {
+    "role": "tune",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.017946161515453696,
+    "recall_delta": 0.018595041322314154,
+    "control": {
+      "tp": 419,
+      "unmatched": 100,
+      "reference_sites": 484,
+      "recall": 0.8657024793388429,
+      "f1": 0.8354935194416749
+    },
+    "candidate": {
+      "tp": 428,
+      "unmatched": 91,
+      "reference_sites": 484,
+      "recall": 0.8842975206611571,
+      "f1": 0.8534396809571286
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.03954063269948216,
+    "recall_delta": 0.0064102564102563875,
+    "control": {
+      "tp": 680,
+      "unmatched": 129,
+      "reference_sites": 780,
+      "recall": 0.8717948717948718,
+      "f1": 0.8558842039018251
+    },
+    "candidate": {
+      "tp": 685,
+      "unmatched": 65,
+      "reference_sites": 780,
+      "recall": 0.8782051282051282,
+      "f1": 0.8954248366013072
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.05835322462292469,
+    "recall_delta": 0.11357702349869458,
+    "control": {
+      "tp": 599,
+      "unmatched": 111,
+      "reference_sites": 766,
+      "recall": 0.7819843342036553,
+      "f1": 0.8116531165311653
+    },
+    "candidate": {
+      "tp": 686,
+      "unmatched": 125,
+      "reference_sites": 766,
+      "recall": 0.8955613577023499,
+      "f1": 0.87000634115409
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.04175362420337558,
+    "recall_delta": 0.007448789571694592,
+    "control": {
+      "tp": 464,
+      "unmatched": 89,
+      "reference_sites": 537,
+      "recall": 0.8640595903165735,
+      "f1": 0.8513761467889909
+    },
+    "candidate": {
+      "tp": 468,
+      "unmatched": 43,
+      "reference_sites": 537,
+      "recall": 0.8715083798882681,
+      "f1": 0.8931297709923665
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.06401480111008317,
+    "recall_delta": 0.1195445920303605,
+    "control": {
+      "tp": 404,
+      "unmatched": 79,
+      "reference_sites": 527,
+      "recall": 0.7666034155597723,
+      "f1": 0.8
+    },
+    "candidate": {
+      "tp": 467,
+      "unmatched": 87,
+      "reference_sites": 527,
+      "recall": 0.8861480075901328,
+      "f1": 0.8640148011100832
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.029612073222189284,
+    "recall_delta": 0.005671077504725841,
+    "control": {
+      "tp": 458,
+      "unmatched": 83,
+      "reference_sites": 529,
+      "recall": 0.8657844990548205,
+      "f1": 0.8560747663551402
+    },
+    "candidate": {
+      "tp": 461,
+      "unmatched": 51,
+      "reference_sites": 529,
+      "recall": 0.8714555765595463,
+      "f1": 0.8856868395773295
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.06489782788089005,
+    "recall_delta": 0.1113243761996161,
+    "control": {
+      "tp": 407,
+      "unmatched": 79,
+      "reference_sites": 521,
+      "recall": 0.781190019193858,
+      "f1": 0.8083416087388282
+    },
+    "candidate": {
+      "tp": 465,
+      "unmatched": 79,
+      "reference_sites": 521,
+      "recall": 0.8925143953934741,
+      "f1": 0.8732394366197183
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.04783111004999596,
+    "recall_delta": 0.006072874493927127,
+    "control": {
+      "tp": 438,
+      "unmatched": 86,
+      "reference_sites": 494,
+      "recall": 0.8866396761133604,
+      "f1": 0.8605108055009824
+    },
+    "candidate": {
+      "tp": 441,
+      "unmatched": 36,
+      "reference_sites": 494,
+      "recall": 0.8927125506072875,
+      "f1": 0.9083419155509783
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.045208386384857024,
+    "recall_delta": 0.10950413223140498,
+    "control": {
+      "tp": 387,
+      "unmatched": 64,
+      "reference_sites": 484,
+      "recall": 0.7995867768595041,
+      "f1": 0.827807486631016
+    },
+    "candidate": {
+      "tp": 440,
+      "unmatched": 84,
+      "reference_sites": 484,
+      "recall": 0.9090909090909091,
+      "f1": 0.873015873015873
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.03785136544494361,
+    "recall_delta": 0.05769230769230771,
+    "control": {
+      "tp": 651,
+      "unmatched": 104,
+      "reference_sites": 780,
+      "recall": 0.8346153846153846,
+      "f1": 0.8482084690553746
+    },
+    "candidate": {
+      "tp": 696,
+      "unmatched": 95,
+      "reference_sites": 780,
+      "recall": 0.8923076923076924,
+      "f1": 0.8860598345003182
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.047431958961975496,
+    "recall_delta": 0.05744125326370764,
+    "control": {
+      "tp": 642,
+      "unmatched": 154,
+      "reference_sites": 766,
+      "recall": 0.8381201044386423,
+      "f1": 0.8220230473751601
+    },
+    "candidate": {
+      "tp": 686,
+      "unmatched": 126,
+      "reference_sites": 766,
+      "recall": 0.8955613577023499,
+      "f1": 0.8694550063371356
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.036165899112501565,
+    "recall_delta": 0.048417132216014847,
+    "control": {
+      "tp": 442,
+      "unmatched": 70,
+      "reference_sites": 537,
+      "recall": 0.8230912476722533,
+      "f1": 0.8427073403241182
+    },
+    "candidate": {
+      "tp": 468,
+      "unmatched": 60,
+      "reference_sites": 537,
+      "recall": 0.8715083798882681,
+      "f1": 0.8788732394366198
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.06043122355371833,
+    "recall_delta": 0.0702087286527514,
+    "control": {
+      "tp": 432,
+      "unmatched": 107,
+      "reference_sites": 527,
+      "recall": 0.8197343453510436,
+      "f1": 0.8105065666041276
+    },
+    "candidate": {
+      "tp": 469,
+      "unmatched": 81,
+      "reference_sites": 527,
+      "recall": 0.889943074003795,
+      "f1": 0.8709377901578459
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.04024585424562588,
+    "recall_delta": 0.05860113421550095,
+    "control": {
+      "tp": 435,
+      "unmatched": 75,
+      "reference_sites": 529,
+      "recall": 0.8223062381852552,
+      "f1": 0.8373435996150145
+    },
+    "candidate": {
+      "tp": 466,
+      "unmatched": 67,
+      "reference_sites": 529,
+      "recall": 0.8809073724007561,
+      "f1": 0.8775894538606404
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.03619854936246436,
+    "recall_delta": 0.0499040307101728,
+    "control": {
+      "tp": 437,
+      "unmatched": 96,
+      "reference_sites": 521,
+      "recall": 0.8387715930902111,
+      "f1": 0.8292220113851992
+    },
+    "candidate": {
+      "tp": 463,
+      "unmatched": 86,
+      "reference_sites": 521,
+      "recall": 0.8886756238003839,
+      "f1": 0.8654205607476636
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.03688260612201899,
+    "recall_delta": 0.0668016194331984,
+    "control": {
+      "tp": 425,
+      "unmatched": 63,
+      "reference_sites": 494,
+      "recall": 0.8603238866396761,
+      "f1": 0.8655804480651731
+    },
+    "candidate": {
+      "tp": 458,
+      "unmatched": 63,
+      "reference_sites": 494,
+      "recall": 0.9271255060728745,
+      "f1": 0.9024630541871921
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.04545741711054685,
+    "recall_delta": 0.051652892561983466,
+    "control": {
+      "tp": 415,
+      "unmatched": 105,
+      "reference_sites": 484,
+      "recall": 0.8574380165289256,
+      "f1": 0.8266932270916335
+    },
+    "candidate": {
+      "tp": 440,
+      "unmatched": 85,
+      "reference_sites": 484,
+      "recall": 0.9090909090909091,
+      "f1": 0.8721506442021804
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.022638360990080653,
+    "recall_delta": 0.02179487179487183,
+    "control": {
+      "tp": 665,
+      "unmatched": 96,
+      "reference_sites": 780,
+      "recall": 0.8525641025641025,
+      "f1": 0.863075924724205
+    },
+    "candidate": {
+      "tp": 682,
+      "unmatched": 78,
+      "reference_sites": 780,
+      "recall": 0.8743589743589744,
+      "f1": 0.8857142857142857
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.01651528855429063,
+    "recall_delta": 0.010443864229764954,
+    "control": {
+      "tp": 659,
+      "unmatched": 160,
+      "reference_sites": 766,
+      "recall": 0.860313315926893,
+      "f1": 0.8315457413249211
+    },
+    "candidate": {
+      "tp": 667,
+      "unmatched": 140,
+      "reference_sites": 766,
+      "recall": 0.8707571801566579,
+      "f1": 0.8480610298792117
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.027205681507784685,
+    "recall_delta": 0.029795158286778478,
+    "control": {
+      "tp": 449,
+      "unmatched": 60,
+      "reference_sites": 537,
+      "recall": 0.8361266294227188,
+      "f1": 0.858508604206501
+    },
+    "candidate": {
+      "tp": 465,
+      "unmatched": 48,
+      "reference_sites": 537,
+      "recall": 0.8659217877094972,
+      "f1": 0.8857142857142857
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.03245384547549923,
+    "recall_delta": 0.022770398481973486,
+    "control": {
+      "tp": 445,
+      "unmatched": 110,
+      "reference_sites": 527,
+      "recall": 0.8444022770398482,
+      "f1": 0.822550831792976
+    },
+    "candidate": {
+      "tp": 457,
+      "unmatched": 85,
+      "reference_sites": 527,
+      "recall": 0.8671726755218216,
+      "f1": 0.8550046772684752
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.02542176943148744,
+    "recall_delta": 0.028355387523629427,
+    "control": {
+      "tp": 444,
+      "unmatched": 69,
+      "reference_sites": 529,
+      "recall": 0.8393194706994329,
+      "f1": 0.8522072936660269
+    },
+    "candidate": {
+      "tp": 459,
+      "unmatched": 58,
+      "reference_sites": 529,
+      "recall": 0.8676748582230623,
+      "f1": 0.8776290630975143
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.012451211251249927,
+    "recall_delta": 0.009596928982725572,
+    "control": {
+      "tp": 444,
+      "unmatched": 108,
+      "reference_sites": 521,
+      "recall": 0.8522072936660269,
+      "f1": 0.8275862068965517
+    },
+    "candidate": {
+      "tp": 449,
+      "unmatched": 99,
+      "reference_sites": 521,
+      "recall": 0.8618042226487524,
+      "f1": 0.8400374181478016
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.01503328916588964,
+    "recall_delta": 0.006072874493927127,
+    "control": {
+      "tp": 437,
+      "unmatched": 63,
+      "reference_sites": 494,
+      "recall": 0.8846153846153846,
+      "f1": 0.8792756539235412
+    },
+    "candidate": {
+      "tp": 440,
+      "unmatched": 50,
+      "reference_sites": 494,
+      "recall": 0.8906882591093117,
+      "f1": 0.8943089430894309
+    }
+  },
+  {
+    "role": "tune",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.003886152162014267,
+    "recall_delta": -0.0020661157024792765,
+    "control": {
+      "tp": 429,
+      "unmatched": 102,
+      "reference_sites": 484,
+      "recall": 0.8863636363636364,
+      "f1": 0.8453201970443349
+    },
+    "candidate": {
+      "tp": 428,
+      "unmatched": 96,
+      "reference_sites": 484,
+      "recall": 0.8842975206611571,
+      "f1": 0.8492063492063492
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.04098263682924541,
+    "recall_delta": 0.008974358974358942,
+    "control": {
+      "tp": 680,
+      "unmatched": 129,
+      "reference_sites": 780,
+      "recall": 0.8717948717948718,
+      "f1": 0.8558842039018251
+    },
+    "candidate": {
+      "tp": 687,
+      "unmatched": 65,
+      "reference_sites": 780,
+      "recall": 0.8807692307692307,
+      "f1": 0.8968668407310705
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.058296378418329575,
+    "recall_delta": 0.11749347258485643,
+    "control": {
+      "tp": 599,
+      "unmatched": 111,
+      "reference_sites": 766,
+      "recall": 0.7819843342036553,
+      "f1": 0.8116531165311653
+    },
+    "candidate": {
+      "tp": 689,
+      "unmatched": 129,
+      "reference_sites": 766,
+      "recall": 0.8994778067885117,
+      "f1": 0.8699494949494949
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.043861948449104404,
+    "recall_delta": 0.011173184357541888,
+    "control": {
+      "tp": 464,
+      "unmatched": 89,
+      "reference_sites": 537,
+      "recall": 0.8640595903165735,
+      "f1": 0.8513761467889909
+    },
+    "candidate": {
+      "tp": 470,
+      "unmatched": 43,
+      "reference_sites": 537,
+      "recall": 0.8752327746741154,
+      "f1": 0.8952380952380953
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.06372007366482502,
+    "recall_delta": 0.12333965844402273,
+    "control": {
+      "tp": 404,
+      "unmatched": 79,
+      "reference_sites": 527,
+      "recall": 0.7666034155597723,
+      "f1": 0.8
+    },
+    "candidate": {
+      "tp": 469,
+      "unmatched": 90,
+      "reference_sites": 527,
+      "recall": 0.889943074003795,
+      "f1": 0.8637200736648251
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.03302657207698212,
+    "recall_delta": 0.013232514177693666,
+    "control": {
+      "tp": 458,
+      "unmatched": 83,
+      "reference_sites": 529,
+      "recall": 0.8657844990548205,
+      "f1": 0.8560747663551402
+    },
+    "candidate": {
+      "tp": 465,
+      "unmatched": 52,
+      "reference_sites": 529,
+      "recall": 0.8790170132325141,
+      "f1": 0.8891013384321224
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.06537214243048894,
+    "recall_delta": 0.11516314779270631,
+    "control": {
+      "tp": 407,
+      "unmatched": 79,
+      "reference_sites": 521,
+      "recall": 0.781190019193858,
+      "f1": 0.8083416087388282
+    },
+    "candidate": {
+      "tp": 467,
+      "unmatched": 81,
+      "reference_sites": 521,
+      "recall": 0.8963531669865643,
+      "f1": 0.8737137511693172
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.04651398788744743,
+    "recall_delta": 0.002024291497975672,
+    "control": {
+      "tp": 438,
+      "unmatched": 86,
+      "reference_sites": 494,
+      "recall": 0.8866396761133604,
+      "f1": 0.8605108055009824
+    },
+    "candidate": {
+      "tp": 439,
+      "unmatched": 35,
+      "reference_sites": 494,
+      "recall": 0.888663967611336,
+      "f1": 0.9070247933884298
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.0448479921448971,
+    "recall_delta": 0.11363636363636365,
+    "control": {
+      "tp": 387,
+      "unmatched": 64,
+      "reference_sites": 484,
+      "recall": 0.7995867768595041,
+      "f1": 0.827807486631016
+    },
+    "candidate": {
+      "tp": 442,
+      "unmatched": 87,
+      "reference_sites": 484,
+      "recall": 0.9132231404958677,
+      "f1": 0.8726554787759131
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.037595947348410874,
+    "recall_delta": 0.06538461538461537,
+    "control": {
+      "tp": 651,
+      "unmatched": 104,
+      "reference_sites": 780,
+      "recall": 0.8346153846153846,
+      "f1": 0.8482084690553746
+    },
+    "candidate": {
+      "tp": 702,
+      "unmatched": 103,
+      "reference_sites": 780,
+      "recall": 0.9,
+      "f1": 0.8858044164037855
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.045614698033326295,
+    "recall_delta": 0.05613577023498695,
+    "control": {
+      "tp": 642,
+      "unmatched": 154,
+      "reference_sites": 766,
+      "recall": 0.8381201044386423,
+      "f1": 0.8220230473751601
+    },
+    "candidate": {
+      "tp": 685,
+      "unmatched": 128,
+      "reference_sites": 766,
+      "recall": 0.8942558746736292,
+      "f1": 0.8676377454084864
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.03647481580971079,
+    "recall_delta": 0.05772811918063314,
+    "control": {
+      "tp": 442,
+      "unmatched": 70,
+      "reference_sites": 537,
+      "recall": 0.8230912476722533,
+      "f1": 0.8427073403241182
+    },
+    "candidate": {
+      "tp": 473,
+      "unmatched": 66,
+      "reference_sites": 537,
+      "recall": 0.8808193668528864,
+      "f1": 0.879182156133829
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.05857421334016211,
+    "recall_delta": 0.06831119544592035,
+    "control": {
+      "tp": 432,
+      "unmatched": 107,
+      "reference_sites": 527,
+      "recall": 0.8197343453510436,
+      "f1": 0.8105065666041276
+    },
+    "candidate": {
+      "tp": 468,
+      "unmatched": 82,
+      "reference_sites": 527,
+      "recall": 0.888045540796964,
+      "f1": 0.8690807799442897
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.042432728437175604,
+    "recall_delta": 0.06994328922495274,
+    "control": {
+      "tp": 435,
+      "unmatched": 75,
+      "reference_sites": 529,
+      "recall": 0.8223062381852552,
+      "f1": 0.8373435996150145
+    },
+    "candidate": {
+      "tp": 472,
+      "unmatched": 72,
+      "reference_sites": 529,
+      "recall": 0.8922495274102079,
+      "f1": 0.8797763280521901
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.0372579139182555,
+    "recall_delta": 0.051823416506717845,
+    "control": {
+      "tp": 437,
+      "unmatched": 96,
+      "reference_sites": 521,
+      "recall": 0.8387715930902111,
+      "f1": 0.8292220113851992
+    },
+    "candidate": {
+      "tp": 464,
+      "unmatched": 86,
+      "reference_sites": 521,
+      "recall": 0.8905950095969289,
+      "f1": 0.8664799253034547
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.03353806319829411,
+    "recall_delta": 0.06882591093117418,
+    "control": {
+      "tp": 425,
+      "unmatched": 63,
+      "reference_sites": 494,
+      "recall": 0.8603238866396761,
+      "f1": 0.8655804480651731
+    },
+    "candidate": {
+      "tp": 459,
+      "unmatched": 68,
+      "reference_sites": 494,
+      "recall": 0.9291497975708503,
+      "f1": 0.8991185112634672
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.04063350558163381,
+    "recall_delta": 0.0475206611570248,
+    "control": {
+      "tp": 415,
+      "unmatched": 105,
+      "reference_sites": 484,
+      "recall": 0.8574380165289256,
+      "f1": 0.8266932270916335
+    },
+    "candidate": {
+      "tp": 438,
+      "unmatched": 88,
+      "reference_sites": 484,
+      "recall": 0.9049586776859504,
+      "f1": 0.8673267326732673
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.017705834233449735,
+    "recall_delta": 0.014102564102564163,
+    "control": {
+      "tp": 665,
+      "unmatched": 96,
+      "reference_sites": 780,
+      "recall": 0.8525641025641025,
+      "f1": 0.863075924724205
+    },
+    "candidate": {
+      "tp": 676,
+      "unmatched": 79,
+      "reference_sites": 780,
+      "recall": 0.8666666666666667,
+      "f1": 0.8807817589576548
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.021941142872135888,
+    "recall_delta": 0.010443864229764954,
+    "control": {
+      "tp": 659,
+      "unmatched": 160,
+      "reference_sites": 766,
+      "recall": 0.860313315926893,
+      "f1": 0.8315457413249211
+    },
+    "candidate": {
+      "tp": 667,
+      "unmatched": 130,
+      "reference_sites": 766,
+      "recall": 0.8707571801566579,
+      "f1": 0.853486884197057
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.021874170913116275,
+    "recall_delta": 0.020484171322160183,
+    "control": {
+      "tp": 449,
+      "unmatched": 60,
+      "reference_sites": 537,
+      "recall": 0.8361266294227188,
+      "f1": 0.858508604206501
+    },
+    "candidate": {
+      "tp": 460,
+      "unmatched": 48,
+      "reference_sites": 537,
+      "recall": 0.8566108007448789,
+      "f1": 0.8803827751196173
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.038900629092980754,
+    "recall_delta": 0.022770398481973486,
+    "control": {
+      "tp": 445,
+      "unmatched": 110,
+      "reference_sites": 527,
+      "recall": 0.8444022770398482,
+      "f1": 0.822550831792976
+    },
+    "candidate": {
+      "tp": 457,
+      "unmatched": 77,
+      "reference_sites": 527,
+      "recall": 0.8671726755218216,
+      "f1": 0.8614514608859567
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.020519979061245808,
+    "recall_delta": 0.022684310018903586,
+    "control": {
+      "tp": 444,
+      "unmatched": 69,
+      "reference_sites": 529,
+      "recall": 0.8393194706994329,
+      "f1": 0.8522072936660269
+    },
+    "candidate": {
+      "tp": 456,
+      "unmatched": 60,
+      "reference_sites": 529,
+      "recall": 0.8620037807183365,
+      "f1": 0.8727272727272727
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.017988181050717644,
+    "recall_delta": 0.009596928982725572,
+    "control": {
+      "tp": 444,
+      "unmatched": 108,
+      "reference_sites": 521,
+      "recall": 0.8522072936660269,
+      "f1": 0.8275862068965517
+    },
+    "candidate": {
+      "tp": 449,
+      "unmatched": 92,
+      "reference_sites": 521,
+      "recall": 0.8618042226487524,
+      "f1": 0.8455743879472694
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.010520264443805716,
+    "recall_delta": -0.002024291497975672,
+    "control": {
+      "tp": 437,
+      "unmatched": 63,
+      "reference_sites": 494,
+      "recall": 0.8846153846153846,
+      "f1": 0.8792756539235412
+    },
+    "candidate": {
+      "tp": 436,
+      "unmatched": 50,
+      "reference_sites": 494,
+      "recall": 0.8825910931174089,
+      "f1": 0.889795918367347
+    }
+  },
+  {
+    "role": "tune",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.008119483912793712,
+    "recall_delta": -0.0020661157024792765,
+    "control": {
+      "tp": 429,
+      "unmatched": 102,
+      "reference_sites": 484,
+      "recall": 0.8863636363636364,
+      "f1": 0.8453201970443349
+    },
+    "candidate": {
+      "tp": 428,
+      "unmatched": 91,
+      "reference_sites": 484,
+      "recall": 0.8842975206611571,
+      "f1": 0.8534396809571286
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.053120443277923535,
+    "recall_delta": 0.005291005291005346,
+    "control": {
+      "tp": 466,
+      "unmatched": 110,
+      "reference_sites": 567,
+      "recall": 0.8218694885361552,
+      "f1": 0.8153980752405949
+    },
+    "candidate": {
+      "tp": 469,
+      "unmatched": 44,
+      "reference_sites": 567,
+      "recall": 0.8271604938271605,
+      "f1": 0.8685185185185185
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.02237331315561697,
+    "recall_delta": 0.01232394366197187,
+    "control": {
+      "tp": 457,
+      "unmatched": 116,
+      "reference_sites": 568,
+      "recall": 0.8045774647887324,
+      "f1": 0.8010517090271692
+    },
+    "candidate": {
+      "tp": 464,
+      "unmatched": 95,
+      "reference_sites": 568,
+      "recall": 0.8169014084507042,
+      "f1": 0.8234250221827861
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.058940831464550536,
+    "recall_delta": 0.027918781725888353,
+    "control": {
+      "tp": 317,
+      "unmatched": 64,
+      "reference_sites": 394,
+      "recall": 0.8045685279187818,
+      "f1": 0.8180645161290323
+    },
+    "candidate": {
+      "tp": 328,
+      "unmatched": 26,
+      "reference_sites": 394,
+      "recall": 0.8324873096446701,
+      "f1": 0.8770053475935828
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.01803502570694082,
+    "recall_delta": 0.027918781725888353,
+    "control": {
+      "tp": 306,
+      "unmatched": 68,
+      "reference_sites": 394,
+      "recall": 0.7766497461928934,
+      "f1": 0.796875
+    },
+    "candidate": {
+      "tp": 317,
+      "unmatched": 67,
+      "reference_sites": 394,
+      "recall": 0.8045685279187818,
+      "f1": 0.8149100257069408
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.05496004677450783,
+    "recall_delta": 0.008174386920980936,
+    "control": {
+      "tp": 294,
+      "unmatched": 72,
+      "reference_sites": 367,
+      "recall": 0.8010899182561307,
+      "f1": 0.8021828103683493
+    },
+    "candidate": {
+      "tp": 297,
+      "unmatched": 29,
+      "reference_sites": 367,
+      "recall": 0.8092643051771117,
+      "f1": 0.8571428571428571
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.02414770871173011,
+    "recall_delta": 0.0,
+    "control": {
+      "tp": 294,
+      "unmatched": 81,
+      "reference_sites": 368,
+      "recall": 0.7989130434782609,
+      "f1": 0.7913862718707941
+    },
+    "candidate": {
+      "tp": 294,
+      "unmatched": 59,
+      "reference_sites": 368,
+      "recall": 0.7989130434782609,
+      "f1": 0.8155339805825242
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.04546088361799261,
+    "recall_delta": -0.02144772117962468,
+    "control": {
+      "tp": 321,
+      "unmatched": 84,
+      "reference_sites": 373,
+      "recall": 0.8605898123324397,
+      "f1": 0.8251928020565553
+    },
+    "candidate": {
+      "tp": 313,
+      "unmatched": 33,
+      "reference_sites": 373,
+      "recall": 0.839142091152815,
+      "f1": 0.8706536856745479
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.025208510492093383,
+    "recall_delta": 0.008021390374331472,
+    "control": {
+      "tp": 314,
+      "unmatched": 83,
+      "reference_sites": 374,
+      "recall": 0.839572192513369,
+      "f1": 0.814526588845655
+    },
+    "candidate": {
+      "tp": 317,
+      "unmatched": 64,
+      "reference_sites": 374,
+      "recall": 0.8475935828877005,
+      "f1": 0.8397350993377484
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.04653497219783431,
+    "recall_delta": 0.003527336860670194,
+    "control": {
+      "tp": 482,
+      "unmatched": 151,
+      "reference_sites": 567,
+      "recall": 0.8500881834215167,
+      "f1": 0.8033333333333333
+    },
+    "candidate": {
+      "tp": 484,
+      "unmatched": 88,
+      "reference_sites": 567,
+      "recall": 0.8536155202821869,
+      "f1": 0.8498683055311677
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.051352721143579916,
+    "recall_delta": 0.014084507042253502,
+    "control": {
+      "tp": 465,
+      "unmatched": 165,
+      "reference_sites": 568,
+      "recall": 0.8186619718309859,
+      "f1": 0.7762938230383973
+    },
+    "candidate": {
+      "tp": 473,
+      "unmatched": 102,
+      "reference_sites": 568,
+      "recall": 0.8327464788732394,
+      "f1": 0.8276465441819773
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.04359377338721748,
+    "recall_delta": 0.012690355329949332,
+    "control": {
+      "tp": 330,
+      "unmatched": 92,
+      "reference_sites": 394,
+      "recall": 0.8375634517766497,
+      "f1": 0.8088235294117647
+    },
+    "candidate": {
+      "tp": 335,
+      "unmatched": 57,
+      "reference_sites": 394,
+      "recall": 0.850253807106599,
+      "f1": 0.8524173027989822
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.04774518439987219,
+    "recall_delta": 0.020304568527918843,
+    "control": {
+      "tp": 314,
+      "unmatched": 107,
+      "reference_sites": 394,
+      "recall": 0.7969543147208121,
+      "f1": 0.7705521472392638
+    },
+    "candidate": {
+      "tp": 322,
+      "unmatched": 71,
+      "reference_sites": 394,
+      "recall": 0.817258883248731,
+      "f1": 0.818297331639136
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.032778064738292034,
+    "recall_delta": -0.013623978201634857,
+    "control": {
+      "tp": 309,
+      "unmatched": 92,
+      "reference_sites": 367,
+      "recall": 0.8419618528610354,
+      "f1": 0.8046875
+    },
+    "candidate": {
+      "tp": 304,
+      "unmatched": 55,
+      "reference_sites": 367,
+      "recall": 0.8283378746594006,
+      "f1": 0.837465564738292
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.06234817813765181,
+    "recall_delta": 0.021739130434782594,
+    "control": {
+      "tp": 302,
+      "unmatched": 110,
+      "reference_sites": 368,
+      "recall": 0.8206521739130435,
+      "f1": 0.7743589743589744
+    },
+    "candidate": {
+      "tp": 310,
+      "unmatched": 63,
+      "reference_sites": 368,
+      "recall": 0.842391304347826,
+      "f1": 0.8367071524966262
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.06243920544719195,
+    "recall_delta": 0.01072386058981234,
+    "control": {
+      "tp": 325,
+      "unmatched": 118,
+      "reference_sites": 373,
+      "recall": 0.871313672922252,
+      "f1": 0.7965686274509803
+    },
+    "candidate": {
+      "tp": 329,
+      "unmatched": 64,
+      "reference_sites": 373,
+      "recall": 0.8820375335120644,
+      "f1": 0.8590078328981723
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.04447606718514785,
+    "recall_delta": 0.0,
+    "control": {
+      "tp": 314,
+      "unmatched": 113,
+      "reference_sites": 374,
+      "recall": 0.839572192513369,
+      "f1": 0.784019975031211
+    },
+    "candidate": {
+      "tp": 314,
+      "unmatched": 70,
+      "reference_sites": 374,
+      "recall": 0.839572192513369,
+      "f1": 0.8284960422163589
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.06721069466087104,
+    "recall_delta": 0.08465608465608465,
+    "control": {
+      "tp": 426,
+      "unmatched": 75,
+      "reference_sites": 567,
+      "recall": 0.7513227513227513,
+      "f1": 0.797752808988764
+    },
+    "candidate": {
+      "tp": 474,
+      "unmatched": 55,
+      "reference_sites": 567,
+      "recall": 0.8359788359788359,
+      "f1": 0.864963503649635
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.039402711701293835,
+    "recall_delta": -0.0017605633802817433,
+    "control": {
+      "tp": 450,
+      "unmatched": 147,
+      "reference_sites": 568,
+      "recall": 0.7922535211267606,
+      "f1": 0.7725321888412017
+    },
+    "candidate": {
+      "tp": 449,
+      "unmatched": 89,
+      "reference_sites": 568,
+      "recall": 0.7904929577464789,
+      "f1": 0.8119349005424955
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.08290513034804414,
+    "recall_delta": 0.10152284263959399,
+    "control": {
+      "tp": 288,
+      "unmatched": 53,
+      "reference_sites": 394,
+      "recall": 0.7309644670050761,
+      "f1": 0.7836734693877551
+    },
+    "candidate": {
+      "tp": 328,
+      "unmatched": 35,
+      "reference_sites": 394,
+      "recall": 0.8324873096446701,
+      "f1": 0.8665785997357992
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.05625086319721673,
+    "recall_delta": 0.027918781725888353,
+    "control": {
+      "tp": 299,
+      "unmatched": 101,
+      "reference_sites": 394,
+      "recall": 0.7588832487309645,
+      "f1": 0.7531486146095718
+    },
+    "candidate": {
+      "tp": 310,
+      "unmatched": 62,
+      "reference_sites": 394,
+      "recall": 0.7868020304568528,
+      "f1": 0.8093994778067886
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.06634962129114386,
+    "recall_delta": 0.08991825613079019,
+    "control": {
+      "tp": 265,
+      "unmatched": 41,
+      "reference_sites": 367,
+      "recall": 0.7220708446866485,
+      "f1": 0.787518573551263
+    },
+    "candidate": {
+      "tp": 298,
+      "unmatched": 33,
+      "reference_sites": 367,
+      "recall": 0.8119891008174387,
+      "f1": 0.8538681948424068
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.028768956289027647,
+    "recall_delta": -0.02717391304347816,
+    "control": {
+      "tp": 295,
+      "unmatched": 97,
+      "reference_sites": 368,
+      "recall": 0.8016304347826086,
+      "f1": 0.7763157894736842
+    },
+    "candidate": {
+      "tp": 285,
+      "unmatched": 55,
+      "reference_sites": 368,
+      "recall": 0.7744565217391305,
+      "f1": 0.8050847457627118
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.05238418298119796,
+    "recall_delta": 0.06166219839142095,
+    "control": {
+      "tp": 299,
+      "unmatched": 56,
+      "reference_sites": 373,
+      "recall": 0.8016085790884718,
+      "f1": 0.8214285714285714
+    },
+    "candidate": {
+      "tp": 322,
+      "unmatched": 42,
+      "reference_sites": 373,
+      "recall": 0.8632707774798928,
+      "f1": 0.8738127544097694
+    }
+  },
+  {
+    "role": "select",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.032478417567680884,
+    "recall_delta": -0.008021390374331583,
+    "control": {
+      "tp": 306,
+      "unmatched": 96,
+      "reference_sites": 374,
+      "recall": 0.8181818181818182,
+      "f1": 0.788659793814433
+    },
+    "candidate": {
+      "tp": 303,
+      "unmatched": 61,
+      "reference_sites": 374,
+      "recall": 0.8101604278074866,
+      "f1": 0.8211382113821138
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.06721970032999558,
+    "recall_delta": 0.0017636684303350414,
+    "control": {
+      "tp": 467,
+      "unmatched": 139,
+      "reference_sites": 567,
+      "recall": 0.8236331569664903,
+      "f1": 0.7962489343563512
+    },
+    "candidate": {
+      "tp": 468,
+      "unmatched": 49,
+      "reference_sites": 567,
+      "recall": 0.8253968253968254,
+      "f1": 0.8634686346863468
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.04382839738546418,
+    "recall_delta": 0.059859154929577496,
+    "control": {
+      "tp": 430,
+      "unmatched": 101,
+      "reference_sites": 568,
+      "recall": 0.7570422535211268,
+      "f1": 0.7825295723384895
+    },
+    "candidate": {
+      "tp": 464,
+      "unmatched": 91,
+      "reference_sites": 568,
+      "recall": 0.8169014084507042,
+      "f1": 0.8263579697239537
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.06681878098883232,
+    "recall_delta": 0.017766497461928932,
+    "control": {
+      "tp": 320,
+      "unmatched": 82,
+      "reference_sites": 394,
+      "recall": 0.8121827411167513,
+      "f1": 0.8040201005025126
+    },
+    "candidate": {
+      "tp": 327,
+      "unmatched": 30,
+      "reference_sites": 394,
+      "recall": 0.8299492385786802,
+      "f1": 0.8708388814913449
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.03987487960997893,
+    "recall_delta": 0.060913705583756306,
+    "control": {
+      "tp": 292,
+      "unmatched": 69,
+      "reference_sites": 394,
+      "recall": 0.7411167512690355,
+      "f1": 0.7735099337748345
+    },
+    "candidate": {
+      "tp": 316,
+      "unmatched": 67,
+      "reference_sites": 394,
+      "recall": 0.8020304568527918,
+      "f1": 0.8133848133848134
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.0681908250385721,
+    "recall_delta": 0.00544959128065392,
+    "control": {
+      "tp": 295,
+      "unmatched": 87,
+      "reference_sites": 367,
+      "recall": 0.8038147138964578,
+      "f1": 0.787716955941255
+    },
+    "candidate": {
+      "tp": 297,
+      "unmatched": 30,
+      "reference_sites": 367,
+      "recall": 0.8092643051771117,
+      "f1": 0.8559077809798271
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.04022503516174403,
+    "recall_delta": 0.048913043478260865,
+    "control": {
+      "tp": 278,
+      "unmatched": 65,
+      "reference_sites": 368,
+      "recall": 0.7554347826086957,
+      "f1": 0.7819971870604782
+    },
+    "candidate": {
+      "tp": 296,
+      "unmatched": 56,
+      "reference_sites": 368,
+      "recall": 0.8043478260869565,
+      "f1": 0.8222222222222222
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.06656616988100983,
+    "recall_delta": -0.018766756032171594,
+    "control": {
+      "tp": 319,
+      "unmatched": 109,
+      "reference_sites": 373,
+      "recall": 0.8552278820375335,
+      "f1": 0.7965043695380774
+    },
+    "candidate": {
+      "tp": 312,
+      "unmatched": 38,
+      "reference_sites": 373,
+      "recall": 0.8364611260053619,
+      "f1": 0.8630705394190872
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.05144199552043893,
+    "recall_delta": 0.06951871657754016,
+    "control": {
+      "tp": 290,
+      "unmatched": 68,
+      "reference_sites": 374,
+      "recall": 0.7754010695187166,
+      "f1": 0.7923497267759563
+    },
+    "candidate": {
+      "tp": 316,
+      "unmatched": 59,
+      "reference_sites": 374,
+      "recall": 0.8449197860962567,
+      "f1": 0.8437917222963952
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.04838622470723686,
+    "recall_delta": 0.061728395061728336,
+    "control": {
+      "tp": 447,
+      "unmatched": 98,
+      "reference_sites": 567,
+      "recall": 0.7883597883597884,
+      "f1": 0.8039568345323741
+    },
+    "candidate": {
+      "tp": 482,
+      "unmatched": 82,
+      "reference_sites": 567,
+      "recall": 0.8500881834215167,
+      "f1": 0.852343059239611
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.05562993937146821,
+    "recall_delta": 0.03345070422535201,
+    "control": {
+      "tp": 450,
+      "unmatched": 143,
+      "reference_sites": 568,
+      "recall": 0.7922535211267606,
+      "f1": 0.7751937984496124
+    },
+    "candidate": {
+      "tp": 469,
+      "unmatched": 92,
+      "reference_sites": 568,
+      "recall": 0.8257042253521126,
+      "f1": 0.8308237378210807
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.05220526298055861,
+    "recall_delta": 0.07106598984771573,
+    "control": {
+      "tp": 306,
+      "unmatched": 61,
+      "reference_sites": 394,
+      "recall": 0.7766497461928934,
+      "f1": 0.8042049934296978
+    },
+    "candidate": {
+      "tp": 334,
+      "unmatched": 52,
+      "reference_sites": 394,
+      "recall": 0.8477157360406091,
+      "f1": 0.8564102564102564
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.052296066653749196,
+    "recall_delta": 0.038071065989847774,
+    "control": {
+      "tp": 306,
+      "unmatched": 94,
+      "reference_sites": 394,
+      "recall": 0.7766497461928934,
+      "f1": 0.7707808564231738
+    },
+    "candidate": {
+      "tp": 321,
+      "unmatched": 65,
+      "reference_sites": 394,
+      "recall": 0.8147208121827412,
+      "f1": 0.823076923076923
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.04331620792717461,
+    "recall_delta": 0.05449591280653954,
+    "control": {
+      "tp": 283,
+      "unmatched": 60,
+      "reference_sites": 367,
+      "recall": 0.771117166212534,
+      "f1": 0.7971830985915493
+    },
+    "candidate": {
+      "tp": 303,
+      "unmatched": 51,
+      "reference_sites": 367,
+      "recall": 0.8256130790190735,
+      "f1": 0.840499306518724
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.0726590377753169,
+    "recall_delta": 0.04619565217391308,
+    "control": {
+      "tp": 289,
+      "unmatched": 99,
+      "reference_sites": 368,
+      "recall": 0.7853260869565217,
+      "f1": 0.7645502645502645
+    },
+    "candidate": {
+      "tp": 306,
+      "unmatched": 57,
+      "reference_sites": 368,
+      "recall": 0.8315217391304348,
+      "f1": 0.8372093023255814
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.049302570707097204,
+    "recall_delta": 0.05898123324396787,
+    "control": {
+      "tp": 305,
+      "unmatched": 75,
+      "reference_sites": 373,
+      "recall": 0.8176943699731903,
+      "f1": 0.8100929614873837
+    },
+    "candidate": {
+      "tp": 327,
+      "unmatched": 61,
+      "reference_sites": 373,
+      "recall": 0.8766756032171582,
+      "f1": 0.859395532194481
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.04250854887598754,
+    "recall_delta": 0.016042780748663055,
+    "control": {
+      "tp": 305,
+      "unmatched": 93,
+      "reference_sites": 374,
+      "recall": 0.8155080213903744,
+      "f1": 0.7901554404145078
+    },
+    "candidate": {
+      "tp": 311,
+      "unmatched": 62,
+      "reference_sites": 374,
+      "recall": 0.8315508021390374,
+      "f1": 0.8326639892904953
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.05859893839661623,
+    "recall_delta": 0.03880070546737213,
+    "control": {
+      "tp": 450,
+      "unmatched": 102,
+      "reference_sites": 567,
+      "recall": 0.7936507936507936,
+      "f1": 0.8042895442359249
+    },
+    "candidate": {
+      "tp": 472,
+      "unmatched": 55,
+      "reference_sites": 567,
+      "recall": 0.8324514991181657,
+      "f1": 0.8628884826325411
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.020772866427574033,
+    "recall_delta": -0.03873239436619713,
+    "control": {
+      "tp": 473,
+      "unmatched": 157,
+      "reference_sites": 568,
+      "recall": 0.8327464788732394,
+      "f1": 0.7896494156928213
+    },
+    "candidate": {
+      "tp": 451,
+      "unmatched": 94,
+      "reference_sites": 568,
+      "recall": 0.7940140845070423,
+      "f1": 0.8104222821203954
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.0703081232492998,
+    "recall_delta": 0.058375634517766506,
+    "control": {
+      "tp": 304,
+      "unmatched": 67,
+      "reference_sites": 394,
+      "recall": 0.7715736040609137,
+      "f1": 0.7947712418300653
+    },
+    "candidate": {
+      "tp": 327,
+      "unmatched": 35,
+      "reference_sites": 394,
+      "recall": 0.8299492385786802,
+      "f1": 0.8650793650793651
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.029284163146049647,
+    "recall_delta": -0.012690355329949221,
+    "control": {
+      "tp": 318,
+      "unmatched": 105,
+      "reference_sites": 394,
+      "recall": 0.8071065989847716,
+      "f1": 0.7784577723378213
+    },
+    "candidate": {
+      "tp": 313,
+      "unmatched": 68,
+      "reference_sites": 394,
+      "recall": 0.7944162436548223,
+      "f1": 0.807741935483871
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.04252005577588236,
+    "recall_delta": 0.027247956403269713,
+    "control": {
+      "tp": 288,
+      "unmatched": 56,
+      "reference_sites": 367,
+      "recall": 0.784741144414169,
+      "f1": 0.810126582278481
+    },
+    "candidate": {
+      "tp": 298,
+      "unmatched": 34,
+      "reference_sites": 367,
+      "recall": 0.8119891008174387,
+      "f1": 0.8526466380543634
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.01837265632008611,
+    "recall_delta": -0.0625,
+    "control": {
+      "tp": 309,
+      "unmatched": 108,
+      "reference_sites": 368,
+      "recall": 0.8396739130434783,
+      "f1": 0.7872611464968153
+    },
+    "candidate": {
+      "tp": 286,
+      "unmatched": 56,
+      "reference_sites": 368,
+      "recall": 0.7771739130434783,
+      "f1": 0.8056338028169014
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.06199668424802962,
+    "recall_delta": 0.029490616621983934,
+    "control": {
+      "tp": 308,
+      "unmatched": 81,
+      "reference_sites": 373,
+      "recall": 0.8257372654155496,
+      "f1": 0.8083989501312336
+    },
+    "candidate": {
+      "tp": 319,
+      "unmatched": 41,
+      "reference_sites": 373,
+      "recall": 0.8552278820375335,
+      "f1": 0.8703956343792633
+    }
+  },
+  {
+    "role": "select",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.014287316819465823,
+    "recall_delta": -0.04278074866310155,
+    "control": {
+      "tp": 319,
+      "unmatched": 101,
+      "reference_sites": 374,
+      "recall": 0.8529411764705882,
+      "f1": 0.8035264483627204
+    },
+    "candidate": {
+      "tp": 303,
+      "unmatched": 64,
+      "reference_sites": 374,
+      "recall": 0.8101604278074866,
+      "f1": 0.8178137651821862
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.07226958416216722,
+    "recall_delta": 0.003527336860670194,
+    "control": {
+      "tp": 467,
+      "unmatched": 139,
+      "reference_sites": 567,
+      "recall": 0.8236331569664903,
+      "f1": 0.7962489343563512
+    },
+    "candidate": {
+      "tp": 469,
+      "unmatched": 44,
+      "reference_sites": 567,
+      "recall": 0.8271604938271605,
+      "f1": 0.8685185185185185
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.040895449844296605,
+    "recall_delta": 0.059859154929577496,
+    "control": {
+      "tp": 430,
+      "unmatched": 101,
+      "reference_sites": 568,
+      "recall": 0.7570422535211268,
+      "f1": 0.7825295723384895
+    },
+    "candidate": {
+      "tp": 464,
+      "unmatched": 95,
+      "reference_sites": 568,
+      "recall": 0.8169014084507042,
+      "f1": 0.8234250221827861
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.07298524709107024,
+    "recall_delta": 0.020304568527918843,
+    "control": {
+      "tp": 320,
+      "unmatched": 82,
+      "reference_sites": 394,
+      "recall": 0.8121827411167513,
+      "f1": 0.8040201005025126
+    },
+    "candidate": {
+      "tp": 328,
+      "unmatched": 26,
+      "reference_sites": 394,
+      "recall": 0.8324873096446701,
+      "f1": 0.8770053475935828
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.041400091932106364,
+    "recall_delta": 0.06345177664974622,
+    "control": {
+      "tp": 292,
+      "unmatched": 69,
+      "reference_sites": 394,
+      "recall": 0.7411167512690355,
+      "f1": 0.7735099337748345
+    },
+    "candidate": {
+      "tp": 317,
+      "unmatched": 67,
+      "reference_sites": 394,
+      "recall": 0.8045685279187818,
+      "f1": 0.8149100257069408
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.06942590120160208,
+    "recall_delta": 0.00544959128065392,
+    "control": {
+      "tp": 295,
+      "unmatched": 87,
+      "reference_sites": 367,
+      "recall": 0.8038147138964578,
+      "f1": 0.787716955941255
+    },
+    "candidate": {
+      "tp": 297,
+      "unmatched": 29,
+      "reference_sites": 367,
+      "recall": 0.8092643051771117,
+      "f1": 0.8571428571428571
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.03353679352204608,
+    "recall_delta": 0.04347826086956519,
+    "control": {
+      "tp": 278,
+      "unmatched": 65,
+      "reference_sites": 368,
+      "recall": 0.7554347826086957,
+      "f1": 0.7819971870604782
+    },
+    "candidate": {
+      "tp": 294,
+      "unmatched": 59,
+      "reference_sites": 368,
+      "recall": 0.7989130434782609,
+      "f1": 0.8155339805825242
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.07414931613647058,
+    "recall_delta": -0.01608579088471851,
+    "control": {
+      "tp": 319,
+      "unmatched": 109,
+      "reference_sites": 373,
+      "recall": 0.8552278820375335,
+      "f1": 0.7965043695380774
+    },
+    "candidate": {
+      "tp": 313,
+      "unmatched": 33,
+      "reference_sites": 373,
+      "recall": 0.839142091152815,
+      "f1": 0.8706536856745479
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.047385372561792094,
+    "recall_delta": 0.07219251336898391,
+    "control": {
+      "tp": 290,
+      "unmatched": 68,
+      "reference_sites": 374,
+      "recall": 0.7754010695187166,
+      "f1": 0.7923497267759563
+    },
+    "candidate": {
+      "tp": 317,
+      "unmatched": 64,
+      "reference_sites": 374,
+      "recall": 0.8475935828877005,
+      "f1": 0.8397350993377484
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.04591147099879356,
+    "recall_delta": 0.06525573192239853,
+    "control": {
+      "tp": 447,
+      "unmatched": 98,
+      "reference_sites": 567,
+      "recall": 0.7883597883597884,
+      "f1": 0.8039568345323741
+    },
+    "candidate": {
+      "tp": 484,
+      "unmatched": 88,
+      "reference_sites": 567,
+      "recall": 0.8536155202821869,
+      "f1": 0.8498683055311677
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.0524527457323648,
+    "recall_delta": 0.040492957746478764,
+    "control": {
+      "tp": 450,
+      "unmatched": 143,
+      "reference_sites": 568,
+      "recall": 0.7922535211267606,
+      "f1": 0.7751937984496124
+    },
+    "candidate": {
+      "tp": 473,
+      "unmatched": 102,
+      "reference_sites": 568,
+      "recall": 0.8327464788732394,
+      "f1": 0.8276465441819773
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.048212309369284445,
+    "recall_delta": 0.07360406091370564,
+    "control": {
+      "tp": 306,
+      "unmatched": 61,
+      "reference_sites": 394,
+      "recall": 0.7766497461928934,
+      "f1": 0.8042049934296978
+    },
+    "candidate": {
+      "tp": 335,
+      "unmatched": 57,
+      "reference_sites": 394,
+      "recall": 0.850253807106599,
+      "f1": 0.8524173027989822
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.04751647521596214,
+    "recall_delta": 0.040609137055837574,
+    "control": {
+      "tp": 306,
+      "unmatched": 94,
+      "reference_sites": 394,
+      "recall": 0.7766497461928934,
+      "f1": 0.7707808564231738
+    },
+    "candidate": {
+      "tp": 322,
+      "unmatched": 71,
+      "reference_sites": 394,
+      "recall": 0.817258883248731,
+      "f1": 0.818297331639136
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.04028246614674269,
+    "recall_delta": 0.05722070844686655,
+    "control": {
+      "tp": 283,
+      "unmatched": 60,
+      "reference_sites": 367,
+      "recall": 0.771117166212534,
+      "f1": 0.7971830985915493
+    },
+    "candidate": {
+      "tp": 304,
+      "unmatched": 55,
+      "reference_sites": 367,
+      "recall": 0.8283378746594006,
+      "f1": 0.837465564738292
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.07215688794636166,
+    "recall_delta": 0.057065217391304324,
+    "control": {
+      "tp": 289,
+      "unmatched": 99,
+      "reference_sites": 368,
+      "recall": 0.7853260869565217,
+      "f1": 0.7645502645502645
+    },
+    "candidate": {
+      "tp": 310,
+      "unmatched": 63,
+      "reference_sites": 368,
+      "recall": 0.842391304347826,
+      "f1": 0.8367071524966262
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.04891487141078854,
+    "recall_delta": 0.06434316353887404,
+    "control": {
+      "tp": 305,
+      "unmatched": 75,
+      "reference_sites": 373,
+      "recall": 0.8176943699731903,
+      "f1": 0.8100929614873837
+    },
+    "candidate": {
+      "tp": 329,
+      "unmatched": 64,
+      "reference_sites": 373,
+      "recall": 0.8820375335120644,
+      "f1": 0.8590078328981723
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.03834060180185106,
+    "recall_delta": 0.024064171122994638,
+    "control": {
+      "tp": 305,
+      "unmatched": 93,
+      "reference_sites": 374,
+      "recall": 0.8155080213903744,
+      "f1": 0.7901554404145078
+    },
+    "candidate": {
+      "tp": 314,
+      "unmatched": 70,
+      "reference_sites": 374,
+      "recall": 0.839572192513369,
+      "f1": 0.8284960422163589
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.06067395941371012,
+    "recall_delta": 0.042328042328042326,
+    "control": {
+      "tp": 450,
+      "unmatched": 102,
+      "reference_sites": 567,
+      "recall": 0.7936507936507936,
+      "f1": 0.8042895442359249
+    },
+    "candidate": {
+      "tp": 474,
+      "unmatched": 55,
+      "reference_sites": 567,
+      "recall": 0.8359788359788359,
+      "f1": 0.864963503649635
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.022285484849674186,
+    "recall_delta": -0.04225352112676051,
+    "control": {
+      "tp": 473,
+      "unmatched": 157,
+      "reference_sites": 568,
+      "recall": 0.8327464788732394,
+      "f1": 0.7896494156928213
+    },
+    "candidate": {
+      "tp": 449,
+      "unmatched": 89,
+      "reference_sites": 568,
+      "recall": 0.7904929577464789,
+      "f1": 0.8119349005424955
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.07180735790573389,
+    "recall_delta": 0.06091370558375642,
+    "control": {
+      "tp": 304,
+      "unmatched": 67,
+      "reference_sites": 394,
+      "recall": 0.7715736040609137,
+      "f1": 0.7947712418300653
+    },
+    "candidate": {
+      "tp": 328,
+      "unmatched": 35,
+      "reference_sites": 394,
+      "recall": 0.8324873096446701,
+      "f1": 0.8665785997357992
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.03094170546896724,
+    "recall_delta": -0.02030456852791873,
+    "control": {
+      "tp": 318,
+      "unmatched": 105,
+      "reference_sites": 394,
+      "recall": 0.8071065989847716,
+      "f1": 0.7784577723378213
+    },
+    "candidate": {
+      "tp": 310,
+      "unmatched": 62,
+      "reference_sites": 394,
+      "recall": 0.7868020304568528,
+      "f1": 0.8093994778067886
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.043741612563925836,
+    "recall_delta": 0.027247956403269713,
+    "control": {
+      "tp": 288,
+      "unmatched": 56,
+      "reference_sites": 367,
+      "recall": 0.784741144414169,
+      "f1": 0.810126582278481
+    },
+    "candidate": {
+      "tp": 298,
+      "unmatched": 33,
+      "reference_sites": 367,
+      "recall": 0.8119891008174387,
+      "f1": 0.8538681948424068
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.017823599265896495,
+    "recall_delta": -0.06521739130434778,
+    "control": {
+      "tp": 309,
+      "unmatched": 108,
+      "reference_sites": 368,
+      "recall": 0.8396739130434783,
+      "f1": 0.7872611464968153
+    },
+    "candidate": {
+      "tp": 285,
+      "unmatched": 55,
+      "reference_sites": 368,
+      "recall": 0.7744565217391305,
+      "f1": 0.8050847457627118
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.06541380427853571,
+    "recall_delta": 0.03753351206434319,
+    "control": {
+      "tp": 308,
+      "unmatched": 81,
+      "reference_sites": 373,
+      "recall": 0.8257372654155496,
+      "f1": 0.8083989501312336
+    },
+    "candidate": {
+      "tp": 322,
+      "unmatched": 42,
+      "reference_sites": 373,
+      "recall": 0.8632707774798928,
+      "f1": 0.8738127544097694
+    }
+  },
+  {
+    "role": "select",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.01761176301939349,
+    "recall_delta": -0.04278074866310155,
+    "control": {
+      "tp": 319,
+      "unmatched": 101,
+      "reference_sites": 374,
+      "recall": 0.8529411764705882,
+      "f1": 0.8035264483627204
+    },
+    "candidate": {
+      "tp": 303,
+      "unmatched": 61,
+      "reference_sites": 374,
+      "recall": 0.8101604278074866,
+      "f1": 0.8211382113821138
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.04839069115914807,
+    "recall_delta": 0.025764895330112725,
+    "control": {
+      "tp": 518,
+      "unmatched": 105,
+      "reference_sites": 621,
+      "recall": 0.8341384863123994,
+      "f1": 0.8327974276527331
+    },
+    "candidate": {
+      "tp": 534,
+      "unmatched": 57,
+      "reference_sites": 621,
+      "recall": 0.8599033816425121,
+      "f1": 0.8811881188118812
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.029226171151130353,
+    "recall_delta": 0.032786885245901676,
+    "control": {
+      "tp": 509,
+      "unmatched": 102,
+      "reference_sites": 610,
+      "recall": 0.8344262295081967,
+      "f1": 0.8337428337428338
+    },
+    "candidate": {
+      "tp": 529,
+      "unmatched": 87,
+      "reference_sites": 610,
+      "recall": 0.8672131147540983,
+      "f1": 0.8629690048939641
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.05009523685698869,
+    "recall_delta": 0.025125628140703515,
+    "control": {
+      "tp": 324,
+      "unmatched": 74,
+      "reference_sites": 398,
+      "recall": 0.8140703517587939,
+      "f1": 0.8140703517587939
+    },
+    "candidate": {
+      "tp": 334,
+      "unmatched": 41,
+      "reference_sites": 398,
+      "recall": 0.8391959798994975,
+      "f1": 0.8641655886157826
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.02635981227652462,
+    "recall_delta": 0.02813299232736577,
+    "control": {
+      "tp": 313,
+      "unmatched": 67,
+      "reference_sites": 391,
+      "recall": 0.8005115089514067,
+      "f1": 0.8119325551232166
+    },
+    "candidate": {
+      "tp": 324,
+      "unmatched": 58,
+      "reference_sites": 391,
+      "recall": 0.8286445012787724,
+      "f1": 0.8382923673997412
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.052805194805194744,
+    "recall_delta": 0.046979865771812124,
+    "control": {
+      "tp": 370,
+      "unmatched": 63,
+      "reference_sites": 447,
+      "recall": 0.8277404921700223,
+      "f1": 0.8409090909090909
+    },
+    "candidate": {
+      "tp": 391,
+      "unmatched": 37,
+      "reference_sites": 447,
+      "recall": 0.8747203579418344,
+      "f1": 0.8937142857142857
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.027478665512733924,
+    "recall_delta": 0.0365296803652968,
+    "control": {
+      "tp": 372,
+      "unmatched": 68,
+      "reference_sites": 438,
+      "recall": 0.8493150684931506,
+      "f1": 0.8473804100227791
+    },
+    "candidate": {
+      "tp": 388,
+      "unmatched": 61,
+      "reference_sites": 438,
+      "recall": 0.8858447488584474,
+      "f1": 0.874859075535513
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.041656086536996595,
+    "recall_delta": 0.0025188916876573986,
+    "control": {
+      "tp": 342,
+      "unmatched": 73,
+      "reference_sites": 397,
+      "recall": 0.8614609571788413,
+      "f1": 0.8423645320197044
+    },
+    "candidate": {
+      "tp": 343,
+      "unmatched": 36,
+      "reference_sites": 397,
+      "recall": 0.8639798488664987,
+      "f1": 0.884020618556701
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.03388869782312398,
+    "recall_delta": 0.03324808184143224,
+    "control": {
+      "tp": 333,
+      "unmatched": 69,
+      "reference_sites": 391,
+      "recall": 0.8516624040920716,
+      "f1": 0.8398486759142497
+    },
+    "candidate": {
+      "tp": 346,
+      "unmatched": 55,
+      "reference_sites": 391,
+      "recall": 0.8849104859335039,
+      "f1": 0.8737373737373737
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.06045784736491766,
+    "recall_delta": 0.03542673107890493,
+    "control": {
+      "tp": 534,
+      "unmatched": 153,
+      "reference_sites": 621,
+      "recall": 0.8599033816425121,
+      "f1": 0.8165137614678899
+    },
+    "candidate": {
+      "tp": 556,
+      "unmatched": 91,
+      "reference_sites": 621,
+      "recall": 0.895330112721417,
+      "f1": 0.8769716088328076
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.0370501502777385,
+    "recall_delta": 0.02786885245901638,
+    "control": {
+      "tp": 510,
+      "unmatched": 122,
+      "reference_sites": 610,
+      "recall": 0.8360655737704918,
+      "f1": 0.821256038647343
+    },
+    "candidate": {
+      "tp": 527,
+      "unmatched": 91,
+      "reference_sites": 610,
+      "recall": 0.8639344262295082,
+      "f1": 0.8583061889250815
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.04650794906272249,
+    "recall_delta": 0.007537688442211143,
+    "control": {
+      "tp": 342,
+      "unmatched": 106,
+      "reference_sites": 398,
+      "recall": 0.8592964824120602,
+      "f1": 0.8085106382978723
+    },
+    "candidate": {
+      "tp": 345,
+      "unmatched": 64,
+      "reference_sites": 398,
+      "recall": 0.8668341708542714,
+      "f1": 0.8550185873605948
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.04061909416748122,
+    "recall_delta": 0.023017902813299185,
+    "control": {
+      "tp": 314,
+      "unmatched": 87,
+      "reference_sites": 391,
+      "recall": 0.80306905370844,
+      "f1": 0.7929292929292929
+    },
+    "candidate": {
+      "tp": 323,
+      "unmatched": 61,
+      "reference_sites": 391,
+      "recall": 0.8260869565217391,
+      "f1": 0.8335483870967741
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.056465905095613445,
+    "recall_delta": 0.055928411633109576,
+    "control": {
+      "tp": 382,
+      "unmatched": 88,
+      "reference_sites": 447,
+      "recall": 0.854586129753915,
+      "f1": 0.8331515812431843
+    },
+    "candidate": {
+      "tp": 407,
+      "unmatched": 61,
+      "reference_sites": 447,
+      "recall": 0.9105145413870246,
+      "f1": 0.8896174863387978
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.04269727533424639,
+    "recall_delta": 0.0365296803652968,
+    "control": {
+      "tp": 375,
+      "unmatched": 81,
+      "reference_sites": 438,
+      "recall": 0.8561643835616438,
+      "f1": 0.8389261744966443
+    },
+    "candidate": {
+      "tp": 391,
+      "unmatched": 58,
+      "reference_sites": 438,
+      "recall": 0.8926940639269406,
+      "f1": 0.8816234498308907
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.07795582004257262,
+    "recall_delta": 0.04030226700251882,
+    "control": {
+      "tp": 344,
+      "unmatched": 112,
+      "reference_sites": 397,
+      "recall": 0.8664987405541562,
+      "f1": 0.8065650644783119
+    },
+    "candidate": {
+      "tp": 360,
+      "unmatched": 57,
+      "reference_sites": 397,
+      "recall": 0.906801007556675,
+      "f1": 0.8845208845208845
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.026849238966433653,
+    "recall_delta": 0.023017902813299185,
+    "control": {
+      "tp": 331,
+      "unmatched": 76,
+      "reference_sites": 391,
+      "recall": 0.8465473145780051,
+      "f1": 0.8295739348370927
+    },
+    "candidate": {
+      "tp": 340,
+      "unmatched": 63,
+      "reference_sites": 391,
+      "recall": 0.8695652173913043,
+      "f1": 0.8564231738035264
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.05744567745365137,
+    "recall_delta": 0.06924315619967791,
+    "control": {
+      "tp": 488,
+      "unmatched": 83,
+      "reference_sites": 621,
+      "recall": 0.785829307568438,
+      "f1": 0.8187919463087249
+    },
+    "candidate": {
+      "tp": 531,
+      "unmatched": 60,
+      "reference_sites": 621,
+      "recall": 0.855072463768116,
+      "f1": 0.8762376237623762
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.023039275168871165,
+    "recall_delta": 0.006557377049180357,
+    "control": {
+      "tp": 507,
+      "unmatched": 113,
+      "reference_sites": 610,
+      "recall": 0.8311475409836065,
+      "f1": 0.824390243902439
+    },
+    "candidate": {
+      "tp": 511,
+      "unmatched": 85,
+      "reference_sites": 610,
+      "recall": 0.8377049180327869,
+      "f1": 0.8474295190713101
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.05948225145509756,
+    "recall_delta": 0.055276381909547756,
+    "control": {
+      "tp": 312,
+      "unmatched": 59,
+      "reference_sites": 398,
+      "recall": 0.7839195979899497,
+      "f1": 0.811443433029909
+    },
+    "candidate": {
+      "tp": 334,
+      "unmatched": 35,
+      "reference_sites": 398,
+      "recall": 0.8391959798994975,
+      "f1": 0.8709256844850065
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.01951973226997017,
+    "recall_delta": 0.002557544757033292,
+    "control": {
+      "tp": 313,
+      "unmatched": 74,
+      "reference_sites": 391,
+      "recall": 0.8005115089514067,
+      "f1": 0.8046272493573264
+    },
+    "candidate": {
+      "tp": 314,
+      "unmatched": 57,
+      "reference_sites": 391,
+      "recall": 0.80306905370844,
+      "f1": 0.8241469816272966
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.06156316052729238,
+    "recall_delta": 0.08501118568232668,
+    "control": {
+      "tp": 347,
+      "unmatched": 55,
+      "reference_sites": 447,
+      "recall": 0.7762863534675615,
+      "f1": 0.817432273262662
+    },
+    "candidate": {
+      "tp": 385,
+      "unmatched": 44,
+      "reference_sites": 447,
+      "recall": 0.8612975391498882,
+      "f1": 0.8789954337899544
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.028769182457928588,
+    "recall_delta": 0.0182648401826484,
+    "control": {
+      "tp": 371,
+      "unmatched": 78,
+      "reference_sites": 438,
+      "recall": 0.8470319634703196,
+      "f1": 0.8365276211950394
+    },
+    "candidate": {
+      "tp": 379,
+      "unmatched": 59,
+      "reference_sites": 438,
+      "recall": 0.865296803652968,
+      "f1": 0.865296803652968
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.050684835335296774,
+    "recall_delta": 0.06549118387909314,
+    "control": {
+      "tp": 317,
+      "unmatched": 52,
+      "reference_sites": 397,
+      "recall": 0.7984886649874056,
+      "f1": 0.8276762402088773
+    },
+    "candidate": {
+      "tp": 343,
+      "unmatched": 41,
+      "reference_sites": 397,
+      "recall": 0.8639798488664987,
+      "f1": 0.8783610755441741
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "A",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.019940519721125205,
+    "recall_delta": -0.002557544757033181,
+    "control": {
+      "tp": 330,
+      "unmatched": 74,
+      "reference_sites": 391,
+      "recall": 0.8439897698209718,
+      "f1": 0.8301886792452831
+    },
+    "candidate": {
+      "tp": 329,
+      "unmatched": 54,
+      "reference_sites": 391,
+      "recall": 0.8414322250639387,
+      "f1": 0.8501291989664083
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.05635493941341019,
+    "recall_delta": 0.024154589371980673,
+    "control": {
+      "tp": 520,
+      "unmatched": 124,
+      "reference_sites": 621,
+      "recall": 0.8373590982286635,
+      "f1": 0.8221343873517787
+    },
+    "candidate": {
+      "tp": 535,
+      "unmatched": 62,
+      "reference_sites": 621,
+      "recall": 0.8615136876006442,
+      "f1": 0.8784893267651889
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.05880436733060024,
+    "recall_delta": 0.09344262295081962,
+    "control": {
+      "tp": 472,
+      "unmatched": 96,
+      "reference_sites": 610,
+      "recall": 0.7737704918032787,
+      "f1": 0.801358234295416
+    },
+    "candidate": {
+      "tp": 529,
+      "unmatched": 91,
+      "reference_sites": 610,
+      "recall": 0.8672131147540983,
+      "f1": 0.8601626016260162
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.05547145466855741,
+    "recall_delta": 0.022613065326633208,
+    "control": {
+      "tp": 326,
+      "unmatched": 83,
+      "reference_sites": 398,
+      "recall": 0.8190954773869347,
+      "f1": 0.8079306071871127
+    },
+    "candidate": {
+      "tp": 335,
+      "unmatched": 43,
+      "reference_sites": 398,
+      "recall": 0.8417085427135679,
+      "f1": 0.8634020618556701
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.06050886735423899,
+    "recall_delta": 0.08695652173913038,
+    "control": {
+      "tp": 291,
+      "unmatched": 69,
+      "reference_sites": 391,
+      "recall": 0.7442455242966752,
+      "f1": 0.7749667110519307
+    },
+    "candidate": {
+      "tp": 325,
+      "unmatched": 62,
+      "reference_sites": 391,
+      "recall": 0.8312020460358056,
+      "f1": 0.8354755784061697
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.05903852418960742,
+    "recall_delta": 0.04026845637583887,
+    "control": {
+      "tp": 372,
+      "unmatched": 77,
+      "reference_sites": 447,
+      "recall": 0.8322147651006712,
+      "f1": 0.8303571428571429
+    },
+    "candidate": {
+      "tp": 390,
+      "unmatched": 40,
+      "reference_sites": 447,
+      "recall": 0.87248322147651,
+      "f1": 0.8893956670467503
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.05585497693860475,
+    "recall_delta": 0.09589041095890405,
+    "control": {
+      "tp": 346,
+      "unmatched": 65,
+      "reference_sites": 438,
+      "recall": 0.7899543378995434,
+      "f1": 0.8150765606595995
+    },
+    "candidate": {
+      "tp": 388,
+      "unmatched": 65,
+      "reference_sites": 438,
+      "recall": 0.8858447488584474,
+      "f1": 0.8709315375982043
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.054140201161007595,
+    "recall_delta": 0.007556675062972307,
+    "control": {
+      "tp": 342,
+      "unmatched": 88,
+      "reference_sites": 397,
+      "recall": 0.8614609571788413,
+      "f1": 0.8270858524788391
+    },
+    "candidate": {
+      "tp": 345,
+      "unmatched": 41,
+      "reference_sites": 397,
+      "recall": 0.8690176322418136,
+      "f1": 0.8812260536398467
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.0601442150114716,
+    "recall_delta": 0.09718670076726343,
+    "control": {
+      "tp": 307,
+      "unmatched": 58,
+      "reference_sites": 391,
+      "recall": 0.7851662404092071,
+      "f1": 0.8121693121693122
+    },
+    "candidate": {
+      "tp": 345,
+      "unmatched": 55,
+      "reference_sites": 391,
+      "recall": 0.8823529411764706,
+      "f1": 0.8723135271807838
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.056316148080853945,
+    "recall_delta": 0.07890499194847012,
+    "control": {
+      "tp": 504,
+      "unmatched": 100,
+      "reference_sites": 621,
+      "recall": 0.8115942028985508,
+      "f1": 0.8228571428571428
+    },
+    "candidate": {
+      "tp": 553,
+      "unmatched": 84,
+      "reference_sites": 621,
+      "recall": 0.8904991948470209,
+      "f1": 0.8791732909379968
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.0391996182731007,
+    "recall_delta": 0.02622950819672132,
+    "control": {
+      "tp": 510,
+      "unmatched": 132,
+      "reference_sites": 610,
+      "recall": 0.8360655737704918,
+      "f1": 0.8146964856230032
+    },
+    "candidate": {
+      "tp": 526,
+      "unmatched": 96,
+      "reference_sites": 610,
+      "recall": 0.8622950819672132,
+      "f1": 0.8538961038961039
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.05074219884990305,
+    "recall_delta": 0.07035175879396982,
+    "control": {
+      "tp": 316,
+      "unmatched": 68,
+      "reference_sites": 398,
+      "recall": 0.7939698492462312,
+      "f1": 0.8081841432225064
+    },
+    "candidate": {
+      "tp": 344,
+      "unmatched": 59,
+      "reference_sites": 398,
+      "recall": 0.864321608040201,
+      "f1": 0.8589263420724095
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.0313455682338909,
+    "recall_delta": 0.01790281329923271,
+    "control": {
+      "tp": 316,
+      "unmatched": 84,
+      "reference_sites": 391,
+      "recall": 0.8081841432225064,
+      "f1": 0.7989886219974716
+    },
+    "candidate": {
+      "tp": 323,
+      "unmatched": 64,
+      "reference_sites": 391,
+      "recall": 0.8260869565217391,
+      "f1": 0.8303341902313625
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.06105402425578832,
+    "recall_delta": 0.09172259507829983,
+    "control": {
+      "tp": 364,
+      "unmatched": 64,
+      "reference_sites": 447,
+      "recall": 0.814317673378076,
+      "f1": 0.832
+    },
+    "candidate": {
+      "tp": 405,
+      "unmatched": 55,
+      "reference_sites": 447,
+      "recall": 0.9060402684563759,
+      "f1": 0.8930540242557883
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.045049593157926004,
+    "recall_delta": 0.0365296803652968,
+    "control": {
+      "tp": 374,
+      "unmatched": 92,
+      "reference_sites": 438,
+      "recall": 0.8538812785388128,
+      "f1": 0.827433628318584
+    },
+    "candidate": {
+      "tp": 390,
+      "unmatched": 66,
+      "reference_sites": 438,
+      "recall": 0.8904109589041096,
+      "f1": 0.87248322147651
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.05642503090157691,
+    "recall_delta": 0.07304785894206545,
+    "control": {
+      "tp": 328,
+      "unmatched": 68,
+      "reference_sites": 397,
+      "recall": 0.8261964735516373,
+      "f1": 0.8272383354350568
+    },
+    "candidate": {
+      "tp": 357,
+      "unmatched": 54,
+      "reference_sites": 397,
+      "recall": 0.8992443324937027,
+      "f1": 0.8836633663366337
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.04023860358841824,
+    "recall_delta": 0.023017902813299296,
+    "control": {
+      "tp": 330,
+      "unmatched": 88,
+      "reference_sites": 391,
+      "recall": 0.8439897698209718,
+      "f1": 0.8158220024721878
+    },
+    "candidate": {
+      "tp": 339,
+      "unmatched": 62,
+      "reference_sites": 391,
+      "recall": 0.8670076726342711,
+      "f1": 0.8560606060606061
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.053912648469544466,
+    "recall_delta": 0.048309178743961345,
+    "control": {
+      "tp": 506,
+      "unmatched": 100,
+      "reference_sites": 621,
+      "recall": 0.8148148148148148,
+      "f1": 0.8247758761206194
+    },
+    "candidate": {
+      "tp": 536,
+      "unmatched": 63,
+      "reference_sites": 621,
+      "recall": 0.8631239935587761,
+      "f1": 0.8786885245901639
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.03666175659086135,
+    "recall_delta": -0.0016393442622950616,
+    "control": {
+      "tp": 514,
+      "unmatched": 153,
+      "reference_sites": 610,
+      "recall": 0.8426229508196721,
+      "f1": 0.8050117462803446
+    },
+    "candidate": {
+      "tp": 513,
+      "unmatched": 96,
+      "reference_sites": 610,
+      "recall": 0.840983606557377,
+      "f1": 0.8416735028712059
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.05363022334145906,
+    "recall_delta": 0.03768844221105527,
+    "control": {
+      "tp": 322,
+      "unmatched": 67,
+      "reference_sites": 398,
+      "recall": 0.8090452261306532,
+      "f1": 0.818297331639136
+    },
+    "candidate": {
+      "tp": 337,
+      "unmatched": 38,
+      "reference_sites": 398,
+      "recall": 0.8467336683417085,
+      "f1": 0.871927554980595
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.038724011557129345,
+    "recall_delta": -0.002557544757033181,
+    "control": {
+      "tp": 317,
+      "unmatched": 106,
+      "reference_sites": 391,
+      "recall": 0.8107416879795396,
+      "f1": 0.7788697788697788
+    },
+    "candidate": {
+      "tp": 316,
+      "unmatched": 66,
+      "reference_sites": 391,
+      "recall": 0.8081841432225064,
+      "f1": 0.8175937904269082
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.05942689252799782,
+    "recall_delta": 0.06487695749440714,
+    "control": {
+      "tp": 359,
+      "unmatched": 66,
+      "reference_sites": 447,
+      "recall": 0.8031319910514542,
+      "f1": 0.823394495412844
+    },
+    "candidate": {
+      "tp": 388,
+      "unmatched": 44,
+      "reference_sites": 447,
+      "recall": 0.8680089485458613,
+      "f1": 0.8828213879408419
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.03565026960378359,
+    "recall_delta": 0.0022831050228310223,
+    "control": {
+      "tp": 378,
+      "unmatched": 105,
+      "reference_sites": 438,
+      "recall": 0.863013698630137,
+      "f1": 0.8208469055374593
+    },
+    "candidate": {
+      "tp": 379,
+      "unmatched": 68,
+      "reference_sites": 438,
+      "recall": 0.865296803652968,
+      "f1": 0.8564971751412429
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.04800625738275388,
+    "recall_delta": 0.04030226700251893,
+    "control": {
+      "tp": 331,
+      "unmatched": 67,
+      "reference_sites": 397,
+      "recall": 0.8337531486146096,
+      "f1": 0.8327044025157233
+    },
+    "candidate": {
+      "tp": 347,
+      "unmatched": 44,
+      "reference_sites": 397,
+      "recall": 0.8740554156171285,
+      "f1": 0.8807106598984772
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "B",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.035531135531135516,
+    "recall_delta": -0.005115089514066473,
+    "control": {
+      "tp": 333,
+      "unmatched": 95,
+      "reference_sites": 391,
+      "recall": 0.8516624040920716,
+      "f1": 0.8131868131868132
+    },
+    "candidate": {
+      "tp": 331,
+      "unmatched": 58,
+      "reference_sites": 391,
+      "recall": 0.8465473145780051,
+      "f1": 0.8487179487179487
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.05905373146010251,
+    "recall_delta": 0.02254428341384862,
+    "control": {
+      "tp": 520,
+      "unmatched": 124,
+      "reference_sites": 621,
+      "recall": 0.8373590982286635,
+      "f1": 0.8221343873517787
+    },
+    "candidate": {
+      "tp": 534,
+      "unmatched": 57,
+      "reference_sites": 621,
+      "recall": 0.8599033816425121,
+      "f1": 0.8811881188118812
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.06161077059854814,
+    "recall_delta": 0.09344262295081962,
+    "control": {
+      "tp": 472,
+      "unmatched": 96,
+      "reference_sites": 610,
+      "recall": 0.7737704918032787,
+      "f1": 0.801358234295416
+    },
+    "candidate": {
+      "tp": 529,
+      "unmatched": 87,
+      "reference_sites": 610,
+      "recall": 0.8672131147540983,
+      "f1": 0.8629690048939641
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.056234981428669895,
+    "recall_delta": 0.02010050251256279,
+    "control": {
+      "tp": 326,
+      "unmatched": 83,
+      "reference_sites": 398,
+      "recall": 0.8190954773869347,
+      "f1": 0.8079306071871127
+    },
+    "candidate": {
+      "tp": 334,
+      "unmatched": 41,
+      "reference_sites": 398,
+      "recall": 0.8391959798994975,
+      "f1": 0.8641655886157826
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.06332565634781051,
+    "recall_delta": 0.0843989769820972,
+    "control": {
+      "tp": 291,
+      "unmatched": 69,
+      "reference_sites": 391,
+      "recall": 0.7442455242966752,
+      "f1": 0.7749667110519307
+    },
+    "candidate": {
+      "tp": 324,
+      "unmatched": 58,
+      "reference_sites": 391,
+      "recall": 0.8286445012787724,
+      "f1": 0.8382923673997412
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.06335714285714278,
+    "recall_delta": 0.04250559284116329,
+    "control": {
+      "tp": 372,
+      "unmatched": 77,
+      "reference_sites": 447,
+      "recall": 0.8322147651006712,
+      "f1": 0.8303571428571429
+    },
+    "candidate": {
+      "tp": 391,
+      "unmatched": 37,
+      "reference_sites": 447,
+      "recall": 0.8747203579418344,
+      "f1": 0.8937142857142857
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.05978251487591346,
+    "recall_delta": 0.09589041095890405,
+    "control": {
+      "tp": 346,
+      "unmatched": 65,
+      "reference_sites": 438,
+      "recall": 0.7899543378995434,
+      "f1": 0.8150765606595995
+    },
+    "candidate": {
+      "tp": 388,
+      "unmatched": 61,
+      "reference_sites": 438,
+      "recall": 0.8858447488584474,
+      "f1": 0.874859075535513
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.056934766077861854,
+    "recall_delta": 0.0025188916876573986,
+    "control": {
+      "tp": 342,
+      "unmatched": 88,
+      "reference_sites": 397,
+      "recall": 0.8614609571788413,
+      "f1": 0.8270858524788391
+    },
+    "candidate": {
+      "tp": 343,
+      "unmatched": 36,
+      "reference_sites": 397,
+      "recall": 0.8639798488664987,
+      "f1": 0.884020618556701
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 42,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.061568061568061494,
+    "recall_delta": 0.09974424552429673,
+    "control": {
+      "tp": 307,
+      "unmatched": 58,
+      "reference_sites": 391,
+      "recall": 0.7851662404092071,
+      "f1": 0.8121693121693122
+    },
+    "candidate": {
+      "tp": 346,
+      "unmatched": 55,
+      "reference_sites": 391,
+      "recall": 0.8849104859335039,
+      "f1": 0.8737373737373737
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.054114465975664716,
+    "recall_delta": 0.08373590982286627,
+    "control": {
+      "tp": 504,
+      "unmatched": 100,
+      "reference_sites": 621,
+      "recall": 0.8115942028985508,
+      "f1": 0.8228571428571428
+    },
+    "candidate": {
+      "tp": 556,
+      "unmatched": 91,
+      "reference_sites": 621,
+      "recall": 0.895330112721417,
+      "f1": 0.8769716088328076
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.04360970330207825,
+    "recall_delta": 0.02786885245901638,
+    "control": {
+      "tp": 510,
+      "unmatched": 132,
+      "reference_sites": 610,
+      "recall": 0.8360655737704918,
+      "f1": 0.8146964856230032
+    },
+    "candidate": {
+      "tp": 527,
+      "unmatched": 91,
+      "reference_sites": 610,
+      "recall": 0.8639344262295082,
+      "f1": 0.8583061889250815
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.04683444413808835,
+    "recall_delta": 0.07286432160804024,
+    "control": {
+      "tp": 316,
+      "unmatched": 68,
+      "reference_sites": 398,
+      "recall": 0.7939698492462312,
+      "f1": 0.8081841432225064
+    },
+    "candidate": {
+      "tp": 345,
+      "unmatched": 64,
+      "reference_sites": 398,
+      "recall": 0.8668341708542714,
+      "f1": 0.8550185873605948
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.034559765099302586,
+    "recall_delta": 0.01790281329923271,
+    "control": {
+      "tp": 316,
+      "unmatched": 84,
+      "reference_sites": 391,
+      "recall": 0.8081841432225064,
+      "f1": 0.7989886219974716
+    },
+    "candidate": {
+      "tp": 323,
+      "unmatched": 61,
+      "reference_sites": 391,
+      "recall": 0.8260869565217391,
+      "f1": 0.8335483870967741
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.05761748633879782,
+    "recall_delta": 0.09619686800894856,
+    "control": {
+      "tp": 364,
+      "unmatched": 64,
+      "reference_sites": 447,
+      "recall": 0.814317673378076,
+      "f1": 0.832
+    },
+    "candidate": {
+      "tp": 407,
+      "unmatched": 61,
+      "reference_sites": 447,
+      "recall": 0.9105145413870246,
+      "f1": 0.8896174863387978
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.05418982151230667,
+    "recall_delta": 0.038812785388127824,
+    "control": {
+      "tp": 374,
+      "unmatched": 92,
+      "reference_sites": 438,
+      "recall": 0.8538812785388128,
+      "f1": 0.827433628318584
+    },
+    "candidate": {
+      "tp": 391,
+      "unmatched": 58,
+      "reference_sites": 438,
+      "recall": 0.8926940639269406,
+      "f1": 0.8816234498308907
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.05728254908582775,
+    "recall_delta": 0.08060453400503775,
+    "control": {
+      "tp": 328,
+      "unmatched": 68,
+      "reference_sites": 397,
+      "recall": 0.8261964735516373,
+      "f1": 0.8272383354350568
+    },
+    "candidate": {
+      "tp": 360,
+      "unmatched": 57,
+      "reference_sites": 397,
+      "recall": 0.906801007556675,
+      "f1": 0.8845208845208845
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 73,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.04060117133133856,
+    "recall_delta": 0.025575447570332477,
+    "control": {
+      "tp": 330,
+      "unmatched": 88,
+      "reference_sites": 391,
+      "recall": 0.8439897698209718,
+      "f1": 0.8158220024721878
+    },
+    "candidate": {
+      "tp": 340,
+      "unmatched": 63,
+      "reference_sites": 391,
+      "recall": 0.8695652173913043,
+      "f1": 0.8564231738035264
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "donor",
+    "f1_delta": 0.051461747641756816,
+    "recall_delta": 0.040257648953301195,
+    "control": {
+      "tp": 506,
+      "unmatched": 100,
+      "reference_sites": 621,
+      "recall": 0.8148148148148148,
+      "f1": 0.8247758761206194
+    },
+    "candidate": {
+      "tp": 531,
+      "unmatched": 60,
+      "reference_sites": 621,
+      "recall": 0.855072463768116,
+      "f1": 0.8762376237623762
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": null,
+    "label": "acceptor",
+    "f1_delta": 0.04241777279096559,
+    "recall_delta": -0.004918032786885185,
+    "control": {
+      "tp": 514,
+      "unmatched": 153,
+      "reference_sites": 610,
+      "recall": 0.8426229508196721,
+      "f1": 0.8050117462803446
+    },
+    "candidate": {
+      "tp": 511,
+      "unmatched": 85,
+      "reference_sites": 610,
+      "recall": 0.8377049180327869,
+      "f1": 0.8474295190713101
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "donor",
+    "f1_delta": 0.05262835284587053,
+    "recall_delta": 0.03015075376884424,
+    "control": {
+      "tp": 322,
+      "unmatched": 67,
+      "reference_sites": 398,
+      "recall": 0.8090452261306532,
+      "f1": 0.818297331639136
+    },
+    "candidate": {
+      "tp": 334,
+      "unmatched": 35,
+      "reference_sites": 398,
+      "recall": 0.8391959798994975,
+      "f1": 0.8709256844850065
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 0,
+    "label": "acceptor",
+    "f1_delta": 0.04527720275751779,
+    "recall_delta": -0.007672634271099654,
+    "control": {
+      "tp": 317,
+      "unmatched": 106,
+      "reference_sites": 391,
+      "recall": 0.8107416879795396,
+      "f1": 0.7788697788697788
+    },
+    "candidate": {
+      "tp": 314,
+      "unmatched": 57,
+      "reference_sites": 391,
+      "recall": 0.80306905370844,
+      "f1": 0.8241469816272966
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "donor",
+    "f1_delta": 0.05560093837711033,
+    "recall_delta": 0.058165548098433995,
+    "control": {
+      "tp": 359,
+      "unmatched": 66,
+      "reference_sites": 447,
+      "recall": 0.8031319910514542,
+      "f1": 0.823394495412844
+    },
+    "candidate": {
+      "tp": 385,
+      "unmatched": 44,
+      "reference_sites": 447,
+      "recall": 0.8612975391498882,
+      "f1": 0.8789954337899544
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 1,
+    "label": "acceptor",
+    "f1_delta": 0.0444498981155087,
+    "recall_delta": 0.0022831050228310223,
+    "control": {
+      "tp": 378,
+      "unmatched": 105,
+      "reference_sites": 438,
+      "recall": 0.863013698630137,
+      "f1": 0.8208469055374593
+    },
+    "candidate": {
+      "tp": 379,
+      "unmatched": 59,
+      "reference_sites": 438,
+      "recall": 0.865296803652968,
+      "f1": 0.865296803652968
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "donor",
+    "f1_delta": 0.04565667302845078,
+    "recall_delta": 0.030226700251889116,
+    "control": {
+      "tp": 331,
+      "unmatched": 67,
+      "reference_sites": 397,
+      "recall": 0.8337531486146096,
+      "f1": 0.8327044025157233
+    },
+    "candidate": {
+      "tp": 343,
+      "unmatched": 41,
+      "reference_sites": 397,
+      "recall": 0.8639798488664987,
+      "f1": 0.8783610755441741
+    }
+  },
+  {
+    "role": "assessment",
+    "category": "C",
+    "seed": 101,
+    "omitted_region": 2,
+    "label": "acceptor",
+    "f1_delta": 0.03694238577959508,
+    "recall_delta": -0.010230179028132946,
+    "control": {
+      "tp": 333,
+      "unmatched": 95,
+      "reference_sites": 391,
+      "recall": 0.8516624040920716,
+      "f1": 0.8131868131868132
+    },
+    "candidate": {
+      "tp": 329,
+      "unmatched": 54,
+      "reference_sites": 391,
+      "recall": 0.8414322250639387,
+      "f1": 0.8501291989664083
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "fresh_process": true,
+  "device": "mps",
+  "library_import_seconds": 1.9620851250074338,
+  "first_model_load_verify_seconds": 0.3588503340142779,
+  "first_complete_1kb_seconds": 0.13651833301992156,
+  "coverage": {
+    "requested_strand_positions": 2000,
+    "scored_strand_positions": 1362,
+    "sequence_end": 638,
+    "ambiguous": 0
+  },
+  "calls": 1,
+  "caveat": "OS file cache not flushed; Python interpreter startup not included; no application cold-network claim"
+}

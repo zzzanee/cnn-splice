@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "opset": 17,
+  "onnx_version": "1.24.0",
+  "onnxruntime_version": "1.32.0",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "model_path": "results/foundation_runtime/v006_mined32_s42.onnx",
+  "model_sha256": "dd6a10156c8b328bdabbb1cfaa554ba7534761c60847cf4fbc1714e3aea01b42",
+  "bytes": 178334,
+  "gzip_bytes": 159733,
+  "graph_operations": {
+    "Conv": 13,
+    "Relu": 14,
+    "Add": 6,
+    "Constant": 1,
+    "Gather": 1,
+    "ReduceMean": 1,
+    "Concat": 1,
+    "Gemm": 2
+  },
+  "fixed_length": 320,
+  "dynamic_batch": true,
+  "fixture_names": [
+    "short319",
+    "exact320",
+    "edge321",
+    "random1000",
+    "ambiguity1000",
+    "iupac1000",
+    "lowercase1000"
+  ],
+  "max_score_abs_error": 5.364418029785156e-07,
+  "score_tolerance": {
+    "atol": 2e-05,
+    "rtol": 0.0001
+  },
+  "logit_tolerance": {
+    "atol": 0.0002,
+    "rtol": 0.0002
+  },
+  "exact_calls_coordinates_masks": true,
+  "training": false
+}

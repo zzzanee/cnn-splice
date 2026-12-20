@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "independent_csv_counts": true,
+  "conservation": true,
+  "parent_outputs_unchanged": true,
+  "retained_artifacts_sha256": {
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s42/window/model.ts": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s42_window/policy.json": "5f9c0019b0d418e51cb076dd8eae4e09239d2c26561f31d0d152b9f1192a0992",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s73/window/model.ts": "88d5086059d2f42570da481917e4d121f5ac13c1837f5b0d152d355b32520c96",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s73_window/policy.json": "6c1de2251bd881928a2e69e52f7d1d5ed6521559e8e24d27513dcf8d73642cd3",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/trials/mined_s101/window/model.ts": "31e6a08af0487a3109e5ebcdbc741e2dc483ad66a2a02a181dbf2d189da5cd69",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/results/standard_methodology_v006/evaluations/mined_s101_window/policy.json": "941e9d84e1e376784fab9e5bba824bbceacfe695147afd48b9bbe72ec5a24afd"
+  },
+  "source_sha256": {
+    "experiments/foundation_data/audit.py": "7ead9e147fa39ecd15a0559ad3cd1b87f1d078f525e486e7da8bc8873b9f2daa",
+    "experiments/foundation_data/test_audit.py": "daa534aa25f89429dc83424a8ac09b4fa0c75625b3e7dd1ce720e6c6b2892172",
+    "experiments/foundation_data/verify.py": "4764d77ef783346405772fd6225670575f4f852070ec32c1ce0ac1bbdf992c3b",
+    "experiments/foundation_data/supervise.py": "c704ecdea97020e098cf228eb88d55899dc7c5336a1bbbbf2751dd39d9d6f7d4"
+  },
+  "limitations": "Counts/identity verification, not independent biological or homology validation"
+}

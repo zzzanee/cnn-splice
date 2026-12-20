@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "parent_outputs_unchanged": true,
+  "incumbent_unchanged": true,
+  "export_sha256": "dd6a10156c8b328bdabbb1cfaa554ba7534761c60847cf4fbc1714e3aea01b42",
+  "providers": {
+    "wasm": {
+      "actual_provider": "CPUExecutionProvider",
+      "provider_log_sha256": "8156ede8a57c475d3f973f177ec431548227d613c65c1351bc847b3e4ef0c2af",
+      "provider_log_path": "results/foundation_runtime/browser_wasm_profile/console.log",
+      "runtime_raw_bytes": 25617632,
+      "runtime_gzip_bytes": 6069087,
+      "score_tolerance_passed": true,
+      "exact_fixture_calls_coordinates_masks": true,
+      "runtime_assets_sha256": {
+        "results/foundation_runtime/browser_deps/node_modules/onnxruntime-web/dist/ort.webgpu.min.js": "c94f5bb9c17bd37168e9b4220facb2b6fc1dd125a5e91b7a680171840a27f254",
+        "results/foundation_runtime/browser_deps/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.mjs": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff",
+        "results/foundation_runtime/browser_deps/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.wasm": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+      }
+    },
+    "webgpu": {
+      "actual_provider": "WebGpuExecutionProvider",
+      "provider_log_sha256": "f29aa5afa02b8f5ad95a708575fbe15f341c098573080f5216816a37ab9439f7",
+      "provider_log_path": "results/foundation_runtime/browser_webgpu_profile/console.log",
+      "runtime_raw_bytes": 25617632,
+      "runtime_gzip_bytes": 6069087,
+      "score_tolerance_passed": true,
+      "exact_fixture_calls_coordinates_masks": true,
+      "runtime_assets_sha256": {
+        "results/foundation_runtime/browser_deps/node_modules/onnxruntime-web/dist/ort.webgpu.min.js": "c94f5bb9c17bd37168e9b4220facb2b6fc1dd125a5e91b7a680171840a27f254",
+        "results/foundation_runtime/browser_deps/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.mjs": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff",
+        "results/foundation_runtime/browser_deps/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.wasm": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+      }
+    }
+  },
+  "isolated_python_dependencies": {
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "ml_dtypes": "0.7.0"
+  },
+  "npm_lock_sha256": "d81adf8ab107e4f4a228f4615c872338e1d17c8a9d953aacce48176acf2bc75f",
+  "source_sha256": {
+    "experiments/foundation_runtime/test_browser.mjs": "eb1bc653e7a0bc8a8679174b1d37443f217953af74c75634244fd71983234754",
+    "experiments/foundation_runtime/benchmark.py": "cdf643be083ac69b247c58084a7c569055324c835d7126c7317b6154e06b18c8",
+    "experiments/foundation_runtime/browser_probe.js": "597859ebed2da235c097fbdd8b02690c29b653991c9d7d1b09abf1bd414853e4",
+    "experiments/foundation_runtime/browser_probe.html": "e4cf108fb837fab31b7c55534ed2ae8b61cb15f76867d5fc473fb38d3bf31538",
+    "experiments/foundation_runtime/browser.mjs": "d6363586bf647c2f144b971d86d6abd0c778528a599a64d32e4d6908ff3ea813",
+    "experiments/foundation_runtime/test_runtime.py": "b8b6c13d829eab9bc6684c8c489d1f3a3c41c4c7da9f9acb6673ad74836846d4",
+    "experiments/foundation_runtime/verify.py": "cf9e885e1982fc1ef72ec97800680e13bde0a3223cda359be4f5b194d5fda02f"
+  },
+  "limitations": [
+    "One synthetic sequence per timing length, three repetitions",
+    "Headless Chrome159 on Apple M3 only",
+    "No biological validation or mobile/Safari/Firefox measurement",
+    "Memory is framework/process/JS-heap evidence, not isolated GPU peak"
+  ]
+}

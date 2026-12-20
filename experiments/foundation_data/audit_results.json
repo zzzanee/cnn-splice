@@ -1,0 +1,869 @@
+{
+  "train": {
+    "rows": 272286,
+    "unique_contexts": 271506,
+    "duplicate_context_rows": 780,
+    "conflicting_context_groups": 0,
+    "conflicting_physical_anchors": 0,
+    "duplicate_physical_rows": 0,
+    "labels": {
+      "none": 136853,
+      "donor": 67746,
+      "acceptor": 67687
+    },
+    "chromosomes": {
+      "NC_003282.8": 75099,
+      "NC_003280.10": 69788,
+      "NC_003279.8": 67247,
+      "NC_003281.10": 60152
+    },
+    "negative_sources": {
+      "background": 69101,
+      "hard_acceptor_ag": 34250,
+      "hard_donor_gt": 33502
+    },
+    "motif_counts": [
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 244
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 58810
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 7
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 8626
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 601
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 49
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 54738
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 12358
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 63359
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 2451
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 2282
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 1009
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_acceptor_ag",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 24569
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_acceptor_ag",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 9681
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_donor_gt",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 23308
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_donor_gt",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 10194
+      }
+    ],
+    "top10_100kb_cells_rows": 5993,
+    "context_unions": [
+      {
+        "chrom": "NC_003279.8",
+        "rows": 67247,
+        "components": 14657,
+        "union_bases": 11199880
+      },
+      {
+        "chrom": "NC_003280.10",
+        "rows": 69788,
+        "components": 14551,
+        "union_bases": 11301277
+      },
+      {
+        "chrom": "NC_003281.10",
+        "rows": 60152,
+        "components": 13564,
+        "union_bases": 10110043
+      },
+      {
+        "chrom": "NC_003282.8",
+        "rows": 75099,
+        "components": 17229,
+        "union_bases": 12634626
+      }
+    ],
+    "reference_window_mismatches": 0
+  },
+  "train_mined": {
+    "rows": 272286,
+    "unique_contexts": 271506,
+    "duplicate_context_rows": 780,
+    "conflicting_context_groups": 0,
+    "conflicting_physical_anchors": 0,
+    "duplicate_physical_rows": 0,
+    "labels": {
+      "none": 136853,
+      "donor": 67746,
+      "acceptor": 67687
+    },
+    "chromosomes": {
+      "NC_003282.8": 74703,
+      "NC_003280.10": 69770,
+      "NC_003279.8": 67303,
+      "NC_003281.10": 60510
+    },
+    "negative_sources": {
+      "background": 69101,
+      "hard_acceptor_ag": 34250,
+      "hard_donor_gt": 33502
+    },
+    "motif_counts": [
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 244
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 58810
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 7
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 8626
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 601
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 49
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 54738
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 12358
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 63359
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 2451
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 2282
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 1009
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_acceptor_ag",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 24569
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_acceptor_ag",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 9681
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_donor_gt",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 23308
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_donor_gt",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 10194
+      }
+    ],
+    "top10_100kb_cells_rows": 11972,
+    "context_unions": [
+      {
+        "chrom": "NC_003279.8",
+        "rows": 67303,
+        "components": 14751,
+        "union_bases": 10908436
+      },
+      {
+        "chrom": "NC_003280.10",
+        "rows": 69770,
+        "components": 14655,
+        "union_bases": 11019336
+      },
+      {
+        "chrom": "NC_003281.10",
+        "rows": 60510,
+        "components": 13653,
+        "union_bases": 9858884
+      },
+      {
+        "chrom": "NC_003282.8",
+        "rows": 74703,
+        "components": 17290,
+        "union_bases": 12301131
+      }
+    ],
+    "reference_window_mismatches": 0
+  },
+  "validation": {
+    "rows": 69986,
+    "unique_contexts": 69882,
+    "duplicate_context_rows": 104,
+    "conflicting_context_groups": 0,
+    "conflicting_physical_anchors": 0,
+    "duplicate_physical_rows": 0,
+    "labels": {
+      "none": 36422,
+      "donor": 16815,
+      "acceptor": 16749
+    },
+    "chromosomes": {
+      "NC_003284.9": 69986
+    },
+    "negative_sources": {
+      "background": 17780,
+      "hard_donor_gt": 9507,
+      "hard_acceptor_ag": 9135
+    },
+    "motif_counts": [
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 39
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 14458
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 2
+      },
+      {
+        "label": "acceptor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 2250
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 135
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 8
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 13374
+      },
+      {
+        "label": "donor",
+        "negative_source": "nan",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 3298
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": false,
+        "acceptor_AG": false,
+        "rows": 16250
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 620
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 636
+      },
+      {
+        "label": "none",
+        "negative_source": "background",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 274
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_acceptor_ag",
+        "donor_GT": false,
+        "acceptor_AG": true,
+        "rows": 6302
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_acceptor_ag",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 2833
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_donor_gt",
+        "donor_GT": true,
+        "acceptor_AG": false,
+        "rows": 6610
+      },
+      {
+        "label": "none",
+        "negative_source": "hard_donor_gt",
+        "donor_GT": true,
+        "acceptor_AG": true,
+        "rows": 2897
+      }
+    ],
+    "top10_100kb_cells_rows": 5563,
+    "context_unions": [
+      {
+        "chrom": "NC_003284.9",
+        "rows": 69986,
+        "components": 15219,
+        "union_bases": 11410089
+      }
+    ],
+    "reference_window_mismatches": 0
+  },
+  "cross_split_exact_subcontexts": [
+    {
+      "bases": 40,
+      "validation_rows_with_train_match": 0,
+      "validation_rows": 69986
+    },
+    {
+      "bases": 80,
+      "validation_rows_with_train_match": 0,
+      "validation_rows": 69986
+    },
+    {
+      "bases": 258,
+      "validation_rows_with_train_match": 0,
+      "validation_rows": 69986
+    },
+    {
+      "bases": 320,
+      "validation_rows_with_train_match": 0,
+      "validation_rows": 69986
+    }
+  ],
+  "cross_split_exact_320_contexts": 0,
+  "regions": [
+    {
+      "role": "tune",
+      "region": 0,
+      "start": 1000001,
+      "end": 1200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 249,
+        "donor_eligible10kb": 243,
+        "donor_canonical": 246,
+        "acceptor_all": 247,
+        "acceptor_eligible10kb": 239,
+        "acceptor_canonical": 247
+      },
+      "motif_opportunities": {
+        "donor": 20444,
+        "acceptor": 20851
+      },
+      "genes_overlapping": 45,
+      "genes_with_annotated_sites": 30,
+      "top5_gene_site_memberships": 221,
+      "gene_site_memberships": 470,
+      "annotated_site_gene_assignment_max": 72,
+      "transcript_site_occurrences": 622,
+      "unique_annotated_sites": 496,
+      "unique_intron_pairs": 251,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.350955,
+      "error_top5_gene_memberships": 15
+    },
+    {
+      "role": "tune",
+      "region": 1,
+      "start": 6000001,
+      "end": 6200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 257,
+        "donor_eligible10kb": 251,
+        "donor_canonical": 253,
+        "acceptor_all": 255,
+        "acceptor_eligible10kb": 245,
+        "acceptor_canonical": 253
+      },
+      "motif_opportunities": {
+        "donor": 20785,
+        "acceptor": 20258
+      },
+      "genes_overlapping": 86,
+      "genes_with_annotated_sites": 41,
+      "top5_gene_site_memberships": 151,
+      "gene_site_memberships": 513,
+      "annotated_site_gene_assignment_max": 36,
+      "transcript_site_occurrences": 1002,
+      "unique_annotated_sites": 512,
+      "unique_intron_pairs": 262,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.346955,
+      "error_top5_gene_memberships": 21
+    },
+    {
+      "role": "tune",
+      "region": 2,
+      "start": 11000001,
+      "end": 11200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 293,
+        "donor_eligible10kb": 286,
+        "donor_canonical": 287,
+        "acceptor_all": 291,
+        "acceptor_eligible10kb": 282,
+        "acceptor_canonical": 291
+      },
+      "motif_opportunities": {
+        "donor": 20900,
+        "acceptor": 20380
+      },
+      "genes_overlapping": 75,
+      "genes_with_annotated_sites": 37,
+      "top5_gene_site_memberships": 218,
+      "gene_site_memberships": 574,
+      "annotated_site_gene_assignment_max": 73,
+      "transcript_site_occurrences": 1002,
+      "unique_annotated_sites": 584,
+      "unique_intron_pairs": 296,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.3494,
+      "error_top5_gene_memberships": 36
+    },
+    {
+      "role": "select",
+      "region": 0,
+      "start": 2000001,
+      "end": 2200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 183,
+        "donor_eligible10kb": 173,
+        "donor_canonical": 181,
+        "acceptor_all": 182,
+        "acceptor_eligible10kb": 174,
+        "acceptor_canonical": 182
+      },
+      "motif_opportunities": {
+        "donor": 20524,
+        "acceptor": 20274
+      },
+      "genes_overlapping": 61,
+      "genes_with_annotated_sites": 31,
+      "top5_gene_site_memberships": 125,
+      "gene_site_memberships": 357,
+      "annotated_site_gene_assignment_max": 36,
+      "transcript_site_occurrences": 504,
+      "unique_annotated_sites": 365,
+      "unique_intron_pairs": 186,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.350645,
+      "error_top5_gene_memberships": 13
+    },
+    {
+      "role": "select",
+      "region": 1,
+      "start": 7000001,
+      "end": 7200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 210,
+        "donor_eligible10kb": 200,
+        "donor_canonical": 207,
+        "acceptor_all": 208,
+        "acceptor_eligible10kb": 200,
+        "acceptor_canonical": 207
+      },
+      "motif_opportunities": {
+        "donor": 20756,
+        "acceptor": 20303
+      },
+      "genes_overlapping": 58,
+      "genes_with_annotated_sites": 28,
+      "top5_gene_site_memberships": 206,
+      "gene_site_memberships": 419,
+      "annotated_site_gene_assignment_max": 56,
+      "transcript_site_occurrences": 583,
+      "unique_annotated_sites": 418,
+      "unique_intron_pairs": 213,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.34398,
+      "error_top5_gene_memberships": 30
+    },
+    {
+      "role": "select",
+      "region": 2,
+      "start": 12000001,
+      "end": 12200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 204,
+        "donor_eligible10kb": 194,
+        "donor_canonical": 200,
+        "acceptor_all": 204,
+        "acceptor_eligible10kb": 194,
+        "acceptor_canonical": 204
+      },
+      "motif_opportunities": {
+        "donor": 20981,
+        "acceptor": 20561
+      },
+      "genes_overlapping": 81,
+      "genes_with_annotated_sites": 28,
+      "top5_gene_site_memberships": 164,
+      "gene_site_memberships": 404,
+      "annotated_site_gene_assignment_max": 70,
+      "transcript_site_occurrences": 468,
+      "unique_annotated_sites": 408,
+      "unique_intron_pairs": 205,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.35141,
+      "error_top5_gene_memberships": 29
+    },
+    {
+      "role": "assessment",
+      "region": 0,
+      "start": 3000001,
+      "end": 3200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 228,
+        "donor_eligible10kb": 223,
+        "donor_canonical": 228,
+        "acceptor_all": 226,
+        "acceptor_eligible10kb": 219,
+        "acceptor_canonical": 226
+      },
+      "motif_opportunities": {
+        "donor": 20760,
+        "acceptor": 20907
+      },
+      "genes_overlapping": 74,
+      "genes_with_annotated_sites": 34,
+      "top5_gene_site_memberships": 157,
+      "gene_site_memberships": 449,
+      "annotated_site_gene_assignment_max": 46,
+      "transcript_site_occurrences": 652,
+      "unique_annotated_sites": 454,
+      "unique_intron_pairs": 232,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.362085,
+      "error_top5_gene_memberships": 22
+    },
+    {
+      "role": "assessment",
+      "region": 1,
+      "start": 9000001,
+      "end": 9200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 179,
+        "donor_eligible10kb": 174,
+        "donor_canonical": 178,
+        "acceptor_all": 178,
+        "acceptor_eligible10kb": 172,
+        "acceptor_canonical": 178
+      },
+      "motif_opportunities": {
+        "donor": 20801,
+        "acceptor": 20614
+      },
+      "genes_overlapping": 80,
+      "genes_with_annotated_sites": 31,
+      "top5_gene_site_memberships": 154,
+      "gene_site_memberships": 343,
+      "annotated_site_gene_assignment_max": 57,
+      "transcript_site_occurrences": 937,
+      "unique_annotated_sites": 357,
+      "unique_intron_pairs": 184,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.34876,
+      "error_top5_gene_memberships": 24
+    },
+    {
+      "role": "assessment",
+      "region": 2,
+      "start": 15000001,
+      "end": 15200000,
+      "genomic_bases": 200000,
+      "eligible_strand_positions": 400000,
+      "counts": {
+        "donor_all": 227,
+        "donor_eligible10kb": 224,
+        "donor_canonical": 223,
+        "acceptor_all": 224,
+        "acceptor_eligible10kb": 219,
+        "acceptor_canonical": 222
+      },
+      "motif_opportunities": {
+        "donor": 20682,
+        "acceptor": 20663
+      },
+      "genes_overlapping": 72,
+      "genes_with_annotated_sites": 33,
+      "top5_gene_site_memberships": 142,
+      "gene_site_memberships": 436,
+      "annotated_site_gene_assignment_max": 33,
+      "transcript_site_occurrences": 690,
+      "unique_annotated_sites": 451,
+      "unique_intron_pairs": 231,
+      "checkpoint_rows_with_overlapping320_flanks": 0,
+      "gc": 0.35888,
+      "error_top5_gene_memberships": 27
+    }
+  ],
+  "training_none_distance_to_supported_same_strand_site": [
+    {
+      "source": "background",
+      "rows": 69101,
+      "within": {
+        "0": 0,
+        "1": 2016,
+        "2": 3654,
+        "10": 8146,
+        "40": 8948,
+        "160": 17470,
+        "320": 23160
+      },
+      "quantiles": [
+        1.0,
+        156.0,
+        1161.0,
+        4584.0,
+        74725.0
+      ]
+    },
+    {
+      "source": "hard_acceptor_ag",
+      "rows": 34250,
+      "within": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "10": 5,
+        "40": 21,
+        "160": 4992,
+        "320": 7975
+      },
+      "quantiles": [
+        4.0,
+        365.0,
+        1800.0,
+        5425.0,
+        74934.0
+      ]
+    },
+    {
+      "source": "hard_donor_gt",
+      "rows": 33502,
+      "within": {
+        "0": 0,
+        "1": 1,
+        "2": 1,
+        "10": 3,
+        "40": 12,
+        "160": 4644,
+        "320": 7591
+      },
+      "quantiles": [
+        1.0,
+        378.0,
+        1779.0,
+        5192.75,
+        72222.0
+      ]
+    }
+  ],
+  "mining": {
+    "replacement_count": 12000,
+    "training_none_count": 136853,
+    "distance_quantiles": [
+      1.0,
+      2.0,
+      5.0,
+      50.0,
+      30882.0
+    ],
+    "uncertainty": "Annotation-unmatched only; cryptic/unannotated splice sites may be included. All supported same-strand donor/acceptor anchors excluded; no validation/test chromosome mined.",
+    "rejections": {
+      "screened_top_positions": 600000,
+      "supported_positive_excluded": 2696,
+      "sequence_contamination_or_duplicate_excluded": 771
+    }
+  },
+  "inputs_sha256": {
+    "results/standard_methodology_v006/train.csv": "fedc09850e6142bf1af10e2aef86e69d90f118a22eac6ed9d6450a8654db81fe",
+    "results/standard_methodology_v006/train_mined.csv": "740184a8b62c69cdb67eb662b03bb9cc0ddf670b714f076af8ff9535e214f3c2",
+    "results/standard_methodology_v006/validation.csv": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482",
+    "data/c_elegans/annotation.gff3": "8d5ee9ffb5d33868b28f9c4471dacf6d014139dc04563cac2836cf4e96455544"
+  },
+  "elapsed_seconds": 14.50037407875061
+}

@@ -181,3 +181,97 @@ annotation, not verified biological mistakes. Data, model weights and large scor
 arrays stay outside Git; the checked-in code and summaries are not a standalone
 reproduction bundle. Completed run paths and clocks must not be reused for a new
 experiment.
+
+## 7. F01/F02: evaluation foundations and shared-error diagnostic
+
+A separately authorized two-stage session completed F01, verified its handoff,
+then completed F02 without training, changing defaults or opening locked outcomes.
+The historical conclusions above remain unchanged; **retain v006 mined32 seed42**.
+
+F01 verified1,763 inherited identities and exactly reproduced the seed101 matched
+10kb selection acceptor result473/568→451/568, unmatched157→94 and regional TP
+deltas−17/+1/−6. Deterministic top-k agrees with the better long-context ranking;
+the frozen recall safeguard still fails. Ranking, operating point, regional/seed
+stability and deployment now have separate reusable scorecard definitions.
+
+F02 averaged existing v006 seeds42/73/101, applying the original threshold
+procedure on tune only before frozen evaluation. Assessment mean AP improves
++.015493 and F1+.020511 against mean member metrics; versus representative seed42,
++.008234 AP/+.011823 F1. This is diagnostic, not promotion: acceptor unmatched
+102→124 exceeds the10% safeguard and three-model latency is unmeasured.
+
+On10kb assessment,114/1,231 eligible annotations are missed by all three seeds;
+100 annotation-unmatched positions are called by all three. Mean3 rescues only4
+of those114 misses and retains all100 shared calls. Shared canonical errors with
+ample context dominate counts; neither annotation mistakes nor their causal
+mechanism has been established. Query-end exclusions remain unscored, not misses.
+
+One independent F02 check found unsupported motif-stratum precision0 instead of
+unavailable. The local diagnostic was corrected and tested; pre-fix sources,
+outputs and failed check are preserved. Supported metrics/counts/policies did not
+change. F01 regression211 passed plus2 subtests, calibration diagnostics5 passed
+separately; final F02 application/focused regression189 passed plus2 subtests.
+
+**Next proposed authorization is F03, not executed here**, then F04 and review
+before B01. Prospective evidence/data provenance is the main research-decision
+limitation; do not rescue calibration on the same exposed panels, relax safeguards
+or interpret ensembling as an oracle/latency result.
+
+- [F01 report and handoff](../experiments/foundation_evaluation/report.md)
+- [F02 report and handoff](../experiments/foundation_errors/report.md)
+- [Consolidated seven-question assessment](foundation_research_assessment.md)
+
+## 8. F03/F04: data audit and actual local-browser feasibility
+
+A separately authorized session completed F03 then F04 without training, changing
+original data/weights/defaults or opening locked outcomes. F01/F02 handoffs and the
+F03 handoff were verified before proceeding. **Retain v006 mined32 seed42 and its
+original policies. Stop for foundation review before B01.** Recommendations below
+are not authorization or edits to the B01–B03 roadmap.
+
+F03 verified all six reference-pair hashes and every supplied original/mined/
+checkpoint window against the local reference. The mined training set has272,286
+rows/271,506 unique320nt contexts; checkpoint validation69,986/69,882. No conflicting
+sequence labels, duplicate physical anchors or supported annotation anchors labeled
+none were found. Exact matches do not establish approximate-homology independence.
+C. elegans provider/annotation-release provenance remains incomplete. I–IV trained,
+X repeatedly exposed and V historically opened leave no proven independent local
+same-species test. Zebrafish remains a conditional reserved cross-species candidate,
+not a substitute C. elegans validation set; its outcomes were not opened.
+
+F02 shared disagreements remain unexplained biologically. A crucial distinction:
+96/114 shared assessment misses have1280nt available in their query, but the v006
+models **actually received320nt only**. All100 shared unmatched calls are canonical;
+none is within2nt of either known same-strand annotated class. Current training
+already includes27,106 none rows within160nt of supported boundaries. Neither
+consensus nor annotation absence establishes truth; no annotation was corrected.
+
+F04 exported the unchanged model to ONNX and measured actual headless Chrome159
+WASM CPU and WebGPU on Apple M3. Fixture score/mask/coordinate/frozen-call parity
+passed. Logs confirm all GPU nodes on WebGpuExecutionProvider with CPU fallback
+disabled and a non-fallback Metal3 adapter. Warm complete10kb both-strand medians:
+native MPS0.950s, native one-thread CPU26.642s, browser WASM10.988s, browser
+WebGPU1.748s. One warmup/three repetitions; synthetic inputs, not biological
+validation or cross-device guarantees. Forward/session inference dominates request
+time; actual browser runtime is6,069,087bytes gzipped versus159,733 for the ONNX
+model. CPU responsiveness, other browsers/devices, full cold-WAN startup and isolated
+GPU peak RAM remain unmeasured. Only isolated dependency packages were downloaded;
+all browser assets were served locally and no sequences/artifacts uploaded.
+
+Focused F03/F04 checks and Node assertions passed; application+foundation regression
+**193 passed,140 known warnings,2 subtests** in110.38s. Failed dependency/runner
+attempts and initial successful timing outputs are preserved. All owned processes
+and browser guards were terminated; final verification/clock hashes are saved.
+
+The consolidated assessment recommends evidence/provenance/role decisions and
+orthogonal adjudication of shared disagreements before substantial new fits. A
+later single-variable training control remains plausible; the only conditional
+B02 contrast is refreshing the same capped12,000 background slots with the current
+miner, otherwise skip. No evidence identifies a particular architecture/training
+recipe as the next cure, and no B-stage was begun.
+
+- [F03 report and handoff](../experiments/foundation_data/report.md)
+- [F03 resource/role ledger](../experiments/foundation_data/role_exposure_ledger.md)
+- [F04 report and handoff](../experiments/foundation_runtime/report.md)
+- [Fresh local replay instructions](../experiments/foundation_runtime/manual_reproduction.md)
+- [Final thirteen-question F01–F04 assessment and Opus reassessment](foundation_final_assessment.md)

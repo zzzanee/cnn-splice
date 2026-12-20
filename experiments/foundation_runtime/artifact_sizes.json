@@ -1,0 +1,27 @@
+{
+  "parameters": 42531,
+  "float32_parameter_bytes": 170124,
+  "artifacts": [
+    {
+      "path": "results/standard_methodology_v006/trials/mined_s42/window/weights.pt",
+      "bytes": 180425,
+      "gzip_bytes": 161269,
+      "sha256": "a14a630d4307792a5e71aa51626b9848ea78159c5e32cd17efaa21fcdeaa79b2"
+    },
+    {
+      "path": "results/standard_methodology_v006/trials/mined_s42/window/metadata.json",
+      "bytes": 1262,
+      "gzip_bytes": 696,
+      "sha256": "33f81b9af3eb7020e6ee02c476c4b57b0ccf1ac41439414ecb44b2ea11c4743b"
+    },
+    {
+      "path": "results/standard_methodology_v006/trials/mined_s42/window/model.ts",
+      "bytes": 212237,
+      "gzip_bytes": 179031,
+      "sha256": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc"
+    }
+  ],
+  "input_batch_float32_bytes": 655360,
+  "feature_tensor_128x32x320_bytes": 5242880,
+  "note": "Tensor sizes are arithmetic, not full peak memory; native process/MPS figures include framework/cache, not browser memory"
+}

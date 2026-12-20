@@ -1,0 +1,58 @@
+{
+  "stage": "foundation_evaluation",
+  "completed": true,
+  "completed_utc": "2026-12-19T01:29:35.032582+00:00",
+  "elapsed_seconds": 1033.0327460765839,
+  "deadline_epoch": 1797649942.0,
+  "within_deadline": true,
+  "owned_processes_remaining": 0,
+  "jobs": {
+    "verify": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 7.097802459000377
+    },
+    "metric_tests": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 1.019893165997928
+    },
+    "continuation_tests": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.034551749995444
+    },
+    "stability": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.0325051249819808
+    },
+    "replay": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 644.9433987090015
+    },
+    "regression": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 104.26975512501667
+    }
+  },
+  "output_sha256": {
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/metrics.py": "ac428b8ad095135ff6a9b1e89766b224972f7dbb5fb42e8bd9781f66aeae10bb",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/run.py": "0b18c63f1507cab40e536c9c7caf52ea8732af9cd4db332046f689df2e369336",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/frozen_scorecard.csv": "35bb2ab9204f79b1c440afd52ea4f1f9daff04fc1f01118c60c77261e62eff62",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/test_metrics.py": "e3e12eec4cc292b7eed8cf25fff6c61a9b04959b8cc7c9aee9faaf354b27f636",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/report.md": "109dc671e27847d20bd2dbd661578c2c41795f3f378937d870ec11b6e56433f7",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/paired_stability.json": "00fa8a6c269aa738de0eae7ab3dea7ada22a0b22888bc07519c308841737e4e3",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/recipe.json": "b9d83d3cc54f15fae82fd3ff19a841637de006bd542e92cab48ecbc72c07cf7f",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/paired_stability.csv": "7f5c51559a79f2684eca94f7d71018c7d9bc64ed557509448c40928aba0e2f54",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/primary_reproduction.json": "8cd3847e628346c7fc6eb81c5f8276f88dd738384415bdc34f93e274a1362820",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/report_template.md": "d669541c6694e210f5eaae56ec374770c9e999178864135ba705bee807d2cde1",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/operating10kb.csv": "042616ba303c9c91ab21f5105c463bc0c0f91f7974d011a324669838a9afcce7",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/plan.md": "0152aadf23d78f11e0a0397240344d2c5ee65c8811e314a1e52e47756bb768f7",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/verification.json": "bda8ae2e45538a2b19819428a651289582e7d0426ee13c3b166ff7e9329410e7",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/ranking.csv": "3f1c5835678f46e0a9a9965b40786615195c28a6c595594390b92337f673f3c0",
+    "/Users/zzanescott/Desktop/GitHub/cnn-splice/experiments/foundation_evaluation/supervise.py": "81567fdbfe1f49b8dcb30bb2bc791027017b0a3b520cc0b6351aa2121f8b7daf"
+  }
+}

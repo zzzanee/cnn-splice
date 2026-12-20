@@ -1,0 +1,8552 @@
+[
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      13,
+      7,
+      12,
+      136
+    ],
+    "unmatched_by_calling_seeds": [
+      272183,
+      26,
+      9,
+      14
+    ],
+    "unscored_annotations": 81,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 168
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 81,
+    "unscored_positions": 6441,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      13,
+      6,
+      11,
+      135
+    ],
+    "unmatched_by_calling_seeds": [
+      13789,
+      26,
+      9,
+      14
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14003,
+    "eligible_annotations": 165
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 121159,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      258394,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258397,
+    "eligible_annotations": 3
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      9,
+      9,
+      14,
+      128
+    ],
+    "unmatched_by_calling_seeds": [
+      272193,
+      20,
+      10,
+      17
+    ],
+    "unscored_annotations": 87,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 160
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 87,
+    "unscored_positions": 6806,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      9,
+      9,
+      14,
+      128
+    ],
+    "unmatched_by_calling_seeds": [
+      13839,
+      19,
+      10,
+      17
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14045,
+    "eligible_annotations": 160
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 120794,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258354,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258355,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      16,
+      7,
+      15,
+      167
+    ],
+    "unmatched_by_calling_seeds": [
+      335933,
+      33,
+      13,
+      16
+    ],
+    "unscored_annotations": 44,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 205
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 44,
+    "unscored_positions": 3223,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      11,
+      5,
+      10,
+      95
+    ],
+    "unmatched_by_calling_seeds": [
+      9708,
+      14,
+      5,
+      12
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9860,
+    "eligible_annotations": 121
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      5,
+      1,
+      4,
+      71
+    ],
+    "unmatched_by_calling_seeds": [
+      7249,
+      19,
+      8,
+      4
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7361,
+    "eligible_annotations": 81
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60577,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182138,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182140,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      136838,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136839,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      11,
+      9,
+      18,
+      162
+    ],
+    "unmatched_by_calling_seeds": [
+      335941,
+      25,
+      12,
+      22
+    ],
+    "unscored_annotations": 47,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 200
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 47,
+    "unscored_positions": 3407,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      7,
+      9,
+      8,
+      88
+    ],
+    "unmatched_by_calling_seeds": [
+      9735,
+      14,
+      9,
+      14
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9884,
+    "eligible_annotations": 112
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      4,
+      0,
+      10,
+      74
+    ],
+    "unmatched_by_calling_seeds": [
+      7451,
+      10,
+      3,
+      8
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7560,
+    "eligible_annotations": 88
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60393,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182115,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182116,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136640,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136640,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      16,
+      10,
+      19,
+      198
+    ],
+    "unmatched_by_calling_seeds": [
+      386924,
+      39,
+      15,
+      19
+    ],
+    "unscored_annotations": 6,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 243
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 6,
+    "unscored_positions": 650,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      2,
+      14
+    ],
+    "unmatched_by_calling_seeds": [
+      1942,
+      1,
+      1,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1964,
+    "eligible_annotations": 18
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      14,
+      9,
+      16,
+      183
+    ],
+    "unmatched_by_calling_seeds": [
+      17539,
+      38,
+      14,
+      17
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 17830,
+    "eligible_annotations": 222
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12110,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36435,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36436,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      331008,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 331010,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      14,
+      11,
+      21,
+      193
+    ],
+    "unmatched_by_calling_seeds": [
+      386934,
+      30,
+      12,
+      25
+    ],
+    "unscored_annotations": 8,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 239
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 8,
+    "unscored_positions": 636,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      1,
+      1,
+      14
+    ],
+    "unmatched_by_calling_seeds": [
+      2007,
+      3,
+      3,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 2032,
+    "eligible_annotations": 17
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      13,
+      10,
+      20,
+      179
+    ],
+    "unmatched_by_calling_seeds": [
+      17903,
+      26,
+      9,
+      23
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18183,
+    "eligible_annotations": 222
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12124,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36368,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36368,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      330656,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330657,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      13,
+      11,
+      24,
+      131
+    ],
+    "unmatched_by_calling_seeds": [
+      272178,
+      31,
+      6,
+      6
+    ],
+    "unscored_annotations": 78,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 179
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 77,
+    "unscored_positions": 6627,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      12,
+      11,
+      24,
+      129
+    ],
+    "unmatched_by_calling_seeds": [
+      13939,
+      31,
+      6,
+      6
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14158,
+    "eligible_annotations": 176
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 1,
+    "unscored_positions": 120973,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "unmatched_by_calling_seeds": [
+      258239,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258242,
+    "eligible_annotations": 3
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      14,
+      16,
+      15,
+      129
+    ],
+    "unmatched_by_calling_seeds": [
+      272154,
+      35,
+      22,
+      15
+    ],
+    "unscored_annotations": 81,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 174
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 81,
+    "unscored_positions": 6419,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      12,
+      16,
+      15,
+      129
+    ],
+    "unmatched_by_calling_seeds": [
+      13595,
+      35,
+      22,
+      15
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 13839,
+    "eligible_annotations": 172
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 121181,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258559,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258561,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      14,
+      11,
+      26,
+      168
+    ],
+    "unmatched_by_calling_seeds": [
+      335924,
+      39,
+      9,
+      9
+    ],
+    "unscored_annotations": 38,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 219
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 38,
+    "unscored_positions": 3282,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      9,
+      9,
+      14,
+      89
+    ],
+    "unmatched_by_calling_seeds": [
+      9834,
+      19,
+      4,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9980,
+    "eligible_annotations": 121
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      3,
+      2,
+      12,
+      77
+    ],
+    "unmatched_by_calling_seeds": [
+      7398,
+      19,
+      5,
+      7
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7523,
+    "eligible_annotations": 94
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60518,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      182018,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182020,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      136674,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136677,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      18,
+      17,
+      17,
+      165
+    ],
+    "unmatched_by_calling_seeds": [
+      335904,
+      40,
+      23,
+      16
+    ],
+    "unscored_annotations": 38,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 217
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 38,
+    "unscored_positions": 3202,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      9,
+      13,
+      10,
+      85
+    ],
+    "unmatched_by_calling_seeds": [
+      9497,
+      27,
+      16,
+      9
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9666,
+    "eligible_annotations": 117
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      7,
+      4,
+      7,
+      80
+    ],
+    "unmatched_by_calling_seeds": [
+      7265,
+      13,
+      7,
+      7
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7390,
+    "eligible_annotations": 98
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60598,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182333,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182334,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136809,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136810,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      16,
+      14,
+      28,
+      193
+    ],
+    "unmatched_by_calling_seeds": [
+      386919,
+      46,
+      11,
+      13
+    ],
+    "unscored_annotations": 6,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 251
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 6,
+    "unscored_positions": 666,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      3,
+      2,
+      3,
+      20
+    ],
+    "unmatched_by_calling_seeds": [
+      1981,
+      4,
+      1,
+      1
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 2015,
+    "eligible_annotations": 28
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      11,
+      12,
+      25,
+      171
+    ],
+    "unmatched_by_calling_seeds": [
+      17822,
+      41,
+      10,
+      12
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18104,
+    "eligible_annotations": 219
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12094,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36385,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36385,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      0,
+      2
+    ],
+    "unmatched_by_calling_seeds": [
+      330731,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330736,
+    "eligible_annotations": 4
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      20,
+      18,
+      21,
+      186
+    ],
+    "unmatched_by_calling_seeds": [
+      386907,
+      46,
+      23,
+      19
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 245
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 619,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      4,
+      3,
+      2,
+      16
+    ],
+    "unmatched_by_calling_seeds": [
+      1927,
+      6,
+      4,
+      4
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1966,
+    "eligible_annotations": 25
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      14,
+      15,
+      19,
+      170
+    ],
+    "unmatched_by_calling_seeds": [
+      17381,
+      40,
+      19,
+      15
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 17673,
+    "eligible_annotations": 218
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12141,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36434,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36434,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      331165,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 331167,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      24,
+      9,
+      23,
+      141
+    ],
+    "unmatched_by_calling_seeds": [
+      272142,
+      36,
+      8,
+      17
+    ],
+    "unscored_annotations": 96,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 197
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 95,
+    "unscored_positions": 6717,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      20,
+      9,
+      23,
+      140
+    ],
+    "unmatched_by_calling_seeds": [
+      13930,
+      36,
+      8,
+      17
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14183,
+    "eligible_annotations": 192
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 1,
+    "unscored_positions": 120883,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      4,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      258212,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258217,
+    "eligible_annotations": 5
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      23,
+      15,
+      20,
+      145
+    ],
+    "unmatched_by_calling_seeds": [
+      272132,
+      28,
+      18,
+      19
+    ],
+    "unscored_annotations": 88,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 203
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 88,
+    "unscored_positions": 6478,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      23,
+      15,
+      20,
+      145
+    ],
+    "unmatched_by_calling_seeds": [
+      13634,
+      28,
+      18,
+      19
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 13902,
+    "eligible_annotations": 203
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 121122,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258498,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258498,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      27,
+      10,
+      28,
+      177
+    ],
+    "unmatched_by_calling_seeds": [
+      335894,
+      37,
+      10,
+      17
+    ],
+    "unscored_annotations": 51,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 242
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 51,
+    "unscored_positions": 3380,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      17,
+      6,
+      17,
+      92
+    ],
+    "unmatched_by_calling_seeds": [
+      9751,
+      26,
+      7,
+      12
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9928,
+    "eligible_annotations": 132
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      6,
+      4,
+      11,
+      83
+    ],
+    "unmatched_by_calling_seeds": [
+      7469,
+      11,
+      3,
+      5
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7592,
+    "eligible_annotations": 104
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60420,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      3,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      182068,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182072,
+    "eligible_annotations": 4
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      136606,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136608,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      27,
+      17,
+      23,
+      182
+    ],
+    "unmatched_by_calling_seeds": [
+      335874,
+      33,
+      20,
+      24
+    ],
+    "unscored_annotations": 42,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 249
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 42,
+    "unscored_positions": 3215,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      18,
+      14,
+      12,
+      98
+    ],
+    "unmatched_by_calling_seeds": [
+      9587,
+      19,
+      15,
+      13
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9776,
+    "eligible_annotations": 142
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      9,
+      3,
+      11,
+      84
+    ],
+    "unmatched_by_calling_seeds": [
+      7253,
+      14,
+      4,
+      11
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7389,
+    "eligible_annotations": 107
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60585,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182224,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182224,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136810,
+      0,
+      1,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136811,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      30,
+      16,
+      37,
+      203
+    ],
+    "unmatched_by_calling_seeds": [
+      386875,
+      47,
+      13,
+      19
+    ],
+    "unscored_annotations": 7,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 286
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 7,
+    "unscored_positions": 660,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      4,
+      0,
+      6,
+      26
+    ],
+    "unmatched_by_calling_seeds": [
+      1901,
+      5,
+      1,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1945,
+    "eligible_annotations": 36
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      22,
+      16,
+      31,
+      175
+    ],
+    "unmatched_by_calling_seeds": [
+      17980,
+      42,
+      12,
+      17
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18295,
+    "eligible_annotations": 244
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12100,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      36454,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36455,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      4,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      330540,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330545,
+    "eligible_annotations": 5
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      31,
+      17,
+      28,
+      206
+    ],
+    "unmatched_by_calling_seeds": [
+      386865,
+      43,
+      22,
+      28
+    ],
+    "unscored_annotations": 9,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 282
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 9,
+    "unscored_positions": 635,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      5,
+      3,
+      3,
+      22
+    ],
+    "unmatched_by_calling_seeds": [
+      1922,
+      3,
+      1,
+      1
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1960,
+    "eligible_annotations": 33
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      26,
+      14,
+      25,
+      184
+    ],
+    "unmatched_by_calling_seeds": [
+      17450,
+      39,
+      20,
+      27
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 17785,
+    "eligible_annotations": 249
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12125,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36440,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36440,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      331053,
+      1,
+      1,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 331055,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      9,
+      7,
+      14,
+      92
+    ],
+    "unmatched_by_calling_seeds": [
+      272225,
+      28,
+      15,
+      10
+    ],
+    "unscored_annotations": 61,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 122
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 60,
+    "unscored_positions": 6431,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      8,
+      7,
+      14,
+      92
+    ],
+    "unmatched_by_calling_seeds": [
+      13919,
+      28,
+      15,
+      10
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14093,
+    "eligible_annotations": 121
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 1,
+    "unscored_positions": 121169,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258306,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258307,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      5,
+      9,
+      17,
+      96
+    ],
+    "unmatched_by_calling_seeds": [
+      272221,
+      20,
+      16,
+      16
+    ],
+    "unscored_annotations": 55,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 127
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 55,
+    "unscored_positions": 6504,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      5,
+      9,
+      17,
+      96
+    ],
+    "unmatched_by_calling_seeds": [
+      13591,
+      20,
+      16,
+      16
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 13770,
+    "eligible_annotations": 127
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 121096,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258630,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258630,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      12,
+      9,
+      19,
+      117
+    ],
+    "unmatched_by_calling_seeds": [
+      335978,
+      34,
+      19,
+      12
+    ],
+    "unscored_annotations": 26,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 157
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 26,
+    "unscored_positions": 3277,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      5,
+      7,
+      9,
+      65
+    ],
+    "unmatched_by_calling_seeds": [
+      9738,
+      20,
+      12,
+      10
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9866,
+    "eligible_annotations": 86
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      6,
+      2,
+      9,
+      52
+    ],
+    "unmatched_by_calling_seeds": [
+      7289,
+      14,
+      7,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7381,
+    "eligible_annotations": 69
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60523,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182134,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182134,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136817,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136819,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      6,
+      10,
+      21,
+      122
+    ],
+    "unmatched_by_calling_seeds": [
+      335971,
+      26,
+      20,
+      24
+    ],
+    "unscored_annotations": 23,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 159
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 23,
+    "unscored_positions": 3214,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      4,
+      6,
+      13,
+      66
+    ],
+    "unmatched_by_calling_seeds": [
+      9575,
+      14,
+      12,
+      15
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9705,
+    "eligible_annotations": 89
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      2,
+      4,
+      8,
+      56
+    ],
+    "unmatched_by_calling_seeds": [
+      7256,
+      12,
+      8,
+      9
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7355,
+    "eligible_annotations": 70
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60586,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182295,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182295,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136845,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136845,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      14,
+      9,
+      20,
+      130
+    ],
+    "unmatched_by_calling_seeds": [
+      386991,
+      40,
+      21,
+      15
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 173
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 675,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      2,
+      2,
+      1,
+      15
+    ],
+    "unmatched_by_calling_seeds": [
+      2048,
+      3,
+      0,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 2073,
+    "eligible_annotations": 20
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      11,
+      7,
+      18,
+      115
+    ],
+    "unmatched_by_calling_seeds": [
+      17554,
+      37,
+      21,
+      13
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 17776,
+    "eligible_annotations": 151
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12085,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36327,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36327,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      331062,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 331064,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      9,
+      10,
+      22,
+      133
+    ],
+    "unmatched_by_calling_seeds": [
+      386991,
+      26,
+      21,
+      28
+    ],
+    "unscored_annotations": 8,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 174
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 8,
+    "unscored_positions": 685,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      3,
+      13
+    ],
+    "unmatched_by_calling_seeds": [
+      2031,
+      3,
+      0,
+      3
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 2053,
+    "eligible_annotations": 16
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      9,
+      10,
+      19,
+      120
+    ],
+    "unmatched_by_calling_seeds": [
+      17309,
+      23,
+      21,
+      25
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 17536,
+    "eligible_annotations": 158
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12075,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36347,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36347,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      331304,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 331304,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      14,
+      9,
+      13,
+      103
+    ],
+    "unmatched_by_calling_seeds": [
+      272210,
+      27,
+      9,
+      15
+    ],
+    "unscored_annotations": 71,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 139
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 70,
+    "unscored_positions": 6660,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      13,
+      9,
+      13,
+      102
+    ],
+    "unmatched_by_calling_seeds": [
+      13909,
+      27,
+      8,
+      15
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14096,
+    "eligible_annotations": 137
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 1,
+    "unscored_positions": 120940,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      258301,
+      0,
+      1,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258304,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      18,
+      11,
+      15,
+      101
+    ],
+    "unmatched_by_calling_seeds": [
+      272201,
+      29,
+      9,
+      16
+    ],
+    "unscored_annotations": 63,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 145
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 63,
+    "unscored_positions": 6442,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      17,
+      11,
+      15,
+      101
+    ],
+    "unmatched_by_calling_seeds": [
+      13665,
+      27,
+      9,
+      16
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 13861,
+    "eligible_annotations": 144
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 121158,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258536,
+      2,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258539,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      17,
+      10,
+      17,
+      129
+    ],
+    "unmatched_by_calling_seeds": [
+      335962,
+      36,
+      10,
+      19
+    ],
+    "unscored_annotations": 37,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 173
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 37,
+    "unscored_positions": 3298,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      9,
+      6,
+      9,
+      78
+    ],
+    "unmatched_by_calling_seeds": [
+      9859,
+      22,
+      2,
+      12
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9997,
+    "eligible_annotations": 102
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      7,
+      4,
+      8,
+      49
+    ],
+    "unmatched_by_calling_seeds": [
+      7365,
+      14,
+      7,
+      7
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7461,
+    "eligible_annotations": 68
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60502,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      182000,
+      0,
+      1,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182003,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      136738,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136739,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      22,
+      12,
+      18,
+      121
+    ],
+    "unmatched_by_calling_seeds": [
+      335964,
+      32,
+      12,
+      19
+    ],
+    "unscored_annotations": 35,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 173
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 35,
+    "unscored_positions": 3275,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      10,
+      8,
+      10,
+      67
+    ],
+    "unmatched_by_calling_seeds": [
+      9722,
+      18,
+      8,
+      14
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9857,
+    "eligible_annotations": 95
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      11,
+      4,
+      8,
+      54
+    ],
+    "unmatched_by_calling_seeds": [
+      7073,
+      12,
+      4,
+      5
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7171,
+    "eligible_annotations": 77
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60525,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182140,
+      2,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182143,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      137029,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 137029,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      18,
+      11,
+      18,
+      153
+    ],
+    "unmatched_by_calling_seeds": [
+      386962,
+      46,
+      11,
+      21
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 200
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 632,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      1,
+      1,
+      15
+    ],
+    "unmatched_by_calling_seeds": [
+      1957,
+      6,
+      1,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1983,
+    "eligible_annotations": 17
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      17,
+      10,
+      17,
+      136
+    ],
+    "unmatched_by_calling_seeds": [
+      17893,
+      40,
+      9,
+      19
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18141,
+    "eligible_annotations": 180
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12128,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36417,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36417,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "unmatched_by_calling_seeds": [
+      330695,
+      0,
+      1,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330699,
+    "eligible_annotations": 3
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      24,
+      14,
+      19,
+      143
+    ],
+    "unmatched_by_calling_seeds": [
+      386962,
+      37,
+      20,
+      21
+    ],
+    "unscored_annotations": 8,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 200
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 8,
+    "unscored_positions": 634,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      2,
+      1,
+      1,
+      13
+    ],
+    "unmatched_by_calling_seeds": [
+      1927,
+      5,
+      2,
+      5
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1956,
+    "eligible_annotations": 17
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      21,
+      13,
+      18,
+      130
+    ],
+    "unmatched_by_calling_seeds": [
+      17467,
+      30,
+      18,
+      16
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 17713,
+    "eligible_annotations": 182
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12126,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36444,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36444,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      331124,
+      2,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 331127,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      19,
+      18,
+      23,
+      79
+    ],
+    "unmatched_by_calling_seeds": [
+      272229,
+      21,
+      5,
+      6
+    ],
+    "unscored_annotations": 65,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 139
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 64,
+    "unscored_positions": 6710,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      17,
+      18,
+      23,
+      78
+    ],
+    "unmatched_by_calling_seeds": [
+      14104,
+      20,
+      5,
+      6
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14271,
+    "eligible_annotations": 136
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 1,
+    "unscored_positions": 120890,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      258125,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258129,
+    "eligible_annotations": 3
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      26,
+      12,
+      13,
+      91
+    ],
+    "unmatched_by_calling_seeds": [
+      272210,
+      23,
+      14,
+      11
+    ],
+    "unscored_annotations": 62,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 142
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 62,
+    "unscored_positions": 6576,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      26,
+      12,
+      13,
+      91
+    ],
+    "unmatched_by_calling_seeds": [
+      13795,
+      23,
+      14,
+      11
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 13985,
+    "eligible_annotations": 142
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 121024,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258415,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258415,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      24,
+      19,
+      30,
+      101
+    ],
+    "unmatched_by_calling_seeds": [
+      335987,
+      24,
+      8,
+      7
+    ],
+    "unscored_annotations": 30,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 174
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 30,
+    "unscored_positions": 3332,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      12,
+      12,
+      13,
+      59
+    ],
+    "unmatched_by_calling_seeds": [
+      9876,
+      15,
+      4,
+      3
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9994,
+    "eligible_annotations": 96
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      9,
+      7,
+      17,
+      41
+    ],
+    "unmatched_by_calling_seeds": [
+      7565,
+      8,
+      4,
+      4
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7655,
+    "eligible_annotations": 74
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60468,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      182003,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182006,
+    "eligible_annotations": 3
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136543,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136545,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      30,
+      13,
+      19,
+      113
+    ],
+    "unmatched_by_calling_seeds": [
+      335964,
+      29,
+      18,
+      14
+    ],
+    "unscored_annotations": 29,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 175
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 29,
+    "unscored_positions": 3302,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      21,
+      8,
+      9,
+      60
+    ],
+    "unmatched_by_calling_seeds": [
+      9712,
+      15,
+      9,
+      6
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9840,
+    "eligible_annotations": 98
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      9,
+      5,
+      10,
+      53
+    ],
+    "unmatched_by_calling_seeds": [
+      7311,
+      14,
+      9,
+      8
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7419,
+    "eligible_annotations": 77
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60498,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182160,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182160,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136781,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136781,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      26,
+      21,
+      33,
+      114
+    ],
+    "unmatched_by_calling_seeds": [
+      386997,
+      29,
+      11,
+      9
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 194
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 672,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      2,
+      4,
+      2,
+      12
+    ],
+    "unmatched_by_calling_seeds": [
+      1915,
+      6,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1941,
+    "eligible_annotations": 20
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      21,
+      17,
+      31,
+      101
+    ],
+    "unmatched_by_calling_seeds": [
+      18156,
+      22,
+      11,
+      9
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18368,
+    "eligible_annotations": 170
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12088,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36458,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36459,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      330468,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330472,
+    "eligible_annotations": 3
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      31,
+      14,
+      23,
+      126
+    ],
+    "unmatched_by_calling_seeds": [
+      386968,
+      36,
+      26,
+      16
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 194
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 10,
+    "unscored_positions": 664,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      4,
+      3,
+      2,
+      12
+    ],
+    "unmatched_by_calling_seeds": [
+      1903,
+      3,
+      3,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1930,
+    "eligible_annotations": 21
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      27,
+      11,
+      21,
+      114
+    ],
+    "unmatched_by_calling_seeds": [
+      17724,
+      31,
+      23,
+      16
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 17967,
+    "eligible_annotations": 173
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12096,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36470,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36470,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      330871,
+      2,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330873,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      15,
+      10,
+      12,
+      117
+    ],
+    "unmatched_by_calling_seeds": [
+      272198,
+      29,
+      7,
+      12
+    ],
+    "unscored_annotations": 74,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 154
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 74,
+    "unscored_positions": 6601,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      15,
+      10,
+      12,
+      117
+    ],
+    "unmatched_by_calling_seeds": [
+      13959,
+      27,
+      7,
+      12
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14159,
+    "eligible_annotations": 154
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 120999,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258239,
+      2,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258241,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      10,
+      6,
+      10,
+      125
+    ],
+    "unmatched_by_calling_seeds": [
+      272203,
+      24,
+      11,
+      11
+    ],
+    "unscored_annotations": 75,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 151
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 75,
+    "unscored_positions": 6634,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      10,
+      6,
+      10,
+      125
+    ],
+    "unmatched_by_calling_seeds": [
+      14078,
+      22,
+      11,
+      11
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14273,
+    "eligible_annotations": 151
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 120966,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258125,
+      2,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258127,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      20,
+      11,
+      15,
+      143
+    ],
+    "unmatched_by_calling_seeds": [
+      335956,
+      33,
+      9,
+      13
+    ],
+    "unscored_annotations": 39,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 189
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 39,
+    "unscored_positions": 3363,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      12,
+      7,
+      9,
+      84
+    ],
+    "unmatched_by_calling_seeds": [
+      9871,
+      18,
+      5,
+      10
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 10016,
+    "eligible_annotations": 112
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      8,
+      4,
+      6,
+      59
+    ],
+    "unmatched_by_calling_seeds": [
+      7284,
+      13,
+      4,
+      3
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7381,
+    "eligible_annotations": 77
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60437,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      181983,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 181984,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136818,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136819,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      10,
+      6,
+      14,
+      152
+    ],
+    "unmatched_by_calling_seeds": [
+      335965,
+      26,
+      14,
+      13
+    ],
+    "unscored_annotations": 44,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 182
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 44,
+    "unscored_positions": 3295,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      8,
+      3,
+      9,
+      87
+    ],
+    "unmatched_by_calling_seeds": [
+      9970,
+      13,
+      10,
+      8
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 10108,
+    "eligible_annotations": 107
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      2,
+      3,
+      5,
+      65
+    ],
+    "unmatched_by_calling_seeds": [
+      7409,
+      11,
+      4,
+      5
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7504,
+    "eligible_annotations": 75
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60505,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      181891,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 181892,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136695,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136696,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      20,
+      16,
+      15,
+      172
+    ],
+    "unmatched_by_calling_seeds": [
+      386954,
+      38,
+      11,
+      14
+    ],
+    "unscored_annotations": 5,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 223
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 5,
+    "unscored_positions": 652,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      3,
+      0,
+      3,
+      13
+    ],
+    "unmatched_by_calling_seeds": [
+      1984,
+      5,
+      0,
+      3
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 2011,
+    "eligible_annotations": 19
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      17,
+      16,
+      12,
+      159
+    ],
+    "unmatched_by_calling_seeds": [
+      17840,
+      31,
+      11,
+      11
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18097,
+    "eligible_annotations": 204
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12108,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36389,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36389,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      330741,
+      2,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330743,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      13,
+      7,
+      18,
+      181
+    ],
+    "unmatched_by_calling_seeds": [
+      386959,
+      31,
+      15,
+      16
+    ],
+    "unscored_annotations": 7,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 219
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 7,
+    "unscored_positions": 672,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      2,
+      1,
+      1,
+      13
+    ],
+    "unmatched_by_calling_seeds": [
+      2013,
+      4,
+      0,
+      4
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 2038,
+    "eligible_annotations": 17
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      11,
+      6,
+      17,
+      168
+    ],
+    "unmatched_by_calling_seeds": [
+      17943,
+      25,
+      15,
+      12
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18197,
+    "eligible_annotations": 202
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12088,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36362,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36362,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      330641,
+      2,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330643,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      11,
+      9,
+      14,
+      99
+    ],
+    "unmatched_by_calling_seeds": [
+      272213,
+      34,
+      11,
+      9
+    ],
+    "unscored_annotations": 46,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 133
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 46,
+    "unscored_positions": 6556,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      11,
+      9,
+      14,
+      98
+    ],
+    "unmatched_by_calling_seeds": [
+      14059,
+      34,
+      11,
+      9
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14245,
+    "eligible_annotations": 132
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 121044,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      258154,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258155,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      18,
+      7,
+      14,
+      87
+    ],
+    "unmatched_by_calling_seeds": [
+      272227,
+      17,
+      11,
+      19
+    ],
+    "unscored_annotations": 52,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 126
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 52,
+    "unscored_positions": 6695,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      18,
+      7,
+      14,
+      87
+    ],
+    "unmatched_by_calling_seeds": [
+      13746,
+      17,
+      11,
+      19
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 13919,
+    "eligible_annotations": 126
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 120905,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258481,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258481,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      13,
+      10,
+      19,
+      114
+    ],
+    "unmatched_by_calling_seeds": [
+      335975,
+      40,
+      15,
+      14
+    ],
+    "unscored_annotations": 23,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 156
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 23,
+    "unscored_positions": 3289,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      9,
+      5,
+      8,
+      66
+    ],
+    "unmatched_by_calling_seeds": [
+      9911,
+      24,
+      5,
+      7
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 10035,
+    "eligible_annotations": 88
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      4,
+      5,
+      11,
+      47
+    ],
+    "unmatched_by_calling_seeds": [
+      7377,
+      16,
+      10,
+      7
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7477,
+    "eligible_annotations": 67
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60511,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      181964,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 181965,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136723,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136723,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      20,
+      11,
+      18,
+      102
+    ],
+    "unmatched_by_calling_seeds": [
+      336000,
+      17,
+      12,
+      20
+    ],
+    "unscored_annotations": 27,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 151
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 27,
+    "unscored_positions": 3324,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      18,
+      3,
+      7,
+      66
+    ],
+    "unmatched_by_calling_seeds": [
+      9681,
+      10,
+      8,
+      12
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9805,
+    "eligible_annotations": 94
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      2,
+      8,
+      11,
+      36
+    ],
+    "unmatched_by_calling_seeds": [
+      7409,
+      7,
+      4,
+      8
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7485,
+    "eligible_annotations": 57
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60476,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182195,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182195,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136715,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136715,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      14,
+      10,
+      19,
+      131
+    ],
+    "unmatched_by_calling_seeds": [
+      386981,
+      51,
+      18,
+      16
+    ],
+    "unscored_annotations": 5,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 174
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 5,
+    "unscored_positions": 655,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      3,
+      2,
+      3,
+      11
+    ],
+    "unmatched_by_calling_seeds": [
+      1899,
+      6,
+      0,
+      1
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1925,
+    "eligible_annotations": 19
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      11,
+      8,
+      16,
+      119
+    ],
+    "unmatched_by_calling_seeds": [
+      17989,
+      45,
+      18,
+      15
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18221,
+    "eligible_annotations": 154
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12105,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "unmatched_by_calling_seeds": [
+      36474,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36475,
+    "eligible_annotations": 1
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      330619,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330619,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      22,
+      12,
+      18,
+      120
+    ],
+    "unmatched_by_calling_seeds": [
+      387013,
+      21,
+      13,
+      21
+    ],
+    "unscored_annotations": 6,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 172
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 6,
+    "unscored_positions": 646,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      6,
+      2,
+      2,
+      11
+    ],
+    "unmatched_by_calling_seeds": [
+      1850,
+      3,
+      3,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 1879,
+    "eligible_annotations": 21
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      16,
+      10,
+      16,
+      109
+    ],
+    "unmatched_by_calling_seeds": [
+      17891,
+      18,
+      10,
+      19
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18089,
+    "eligible_annotations": 151
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12114,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36521,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36521,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      330751,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330751,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      18,
+      17,
+      16,
+      118
+    ],
+    "unmatched_by_calling_seeds": [
+      272175,
+      35,
+      8,
+      13
+    ],
+    "unscored_annotations": 58,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 169
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 57,
+    "unscored_positions": 6398,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      18,
+      17,
+      16,
+      115
+    ],
+    "unmatched_by_calling_seeds": [
+      14063,
+      34,
+      8,
+      13
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14284,
+    "eligible_annotations": 166
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 1,
+    "unscored_positions": 121202,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      3
+    ],
+    "unmatched_by_calling_seeds": [
+      258112,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258116,
+    "eligible_annotations": 3
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      16,
+      9,
+      22,
+      113
+    ],
+    "unmatched_by_calling_seeds": [
+      272192,
+      21,
+      12,
+      15
+    ],
+    "unscored_annotations": 64,
+    "unscored_positions": 127600,
+    "eligible_positions": 272400,
+    "eligible_annotations": 160
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 62,
+    "unscored_positions": 6536,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      16,
+      9,
+      22,
+      113
+    ],
+    "unmatched_by_calling_seeds": [
+      13919,
+      21,
+      12,
+      15
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 14127,
+    "eligible_annotations": 160
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 2,
+    "unscored_positions": 121064,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 1000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      258273,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 258273,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      21,
+      20,
+      21,
+      144
+    ],
+    "unmatched_by_calling_seeds": [
+      335932,
+      39,
+      10,
+      13
+    ],
+    "unscored_annotations": 21,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 206
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 20,
+    "unscored_positions": 3167,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      12,
+      12,
+      13,
+      80
+    ],
+    "unmatched_by_calling_seeds": [
+      9858,
+      28,
+      6,
+      11
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 10020,
+    "eligible_annotations": 117
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      9,
+      8,
+      8,
+      61
+    ],
+    "unmatched_by_calling_seeds": [
+      7393,
+      10,
+      4,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7495,
+    "eligible_annotations": 86
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 1,
+    "unscored_positions": 60633,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      3
+    ],
+    "unmatched_by_calling_seeds": [
+      181977,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 181980,
+    "eligible_annotations": 3
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136704,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136705,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      21,
+      10,
+      27,
+      139
+    ],
+    "unmatched_by_calling_seeds": [
+      335950,
+      24,
+      14,
+      15
+    ],
+    "unscored_annotations": 27,
+    "unscored_positions": 63800,
+    "eligible_positions": 336200,
+    "eligible_annotations": 197
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 27,
+    "unscored_positions": 3289,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      12,
+      7,
+      14,
+      80
+    ],
+    "unmatched_by_calling_seeds": [
+      9812,
+      17,
+      6,
+      10
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 9958,
+    "eligible_annotations": 113
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      7,
+      3,
+      13,
+      59
+    ],
+    "unmatched_by_calling_seeds": [
+      7314,
+      7,
+      8,
+      5
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 7416,
+    "eligible_annotations": 82
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 60511,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      182042,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 182042,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 2000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      136782,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 136784,
+    "eligible_annotations": 2
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      21,
+      24,
+      24,
+      155
+    ],
+    "unmatched_by_calling_seeds": [
+      386949,
+      43,
+      11,
+      13
+    ],
+    "unscored_annotations": 3,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 224
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 3,
+    "unscored_positions": 664,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      1,
+      0,
+      3,
+      21
+    ],
+    "unmatched_by_calling_seeds": [
+      1969,
+      5,
+      2,
+      5
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 2006,
+    "eligible_annotations": 25
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      20,
+      23,
+      21,
+      131
+    ],
+    "unmatched_by_calling_seeds": [
+      17763,
+      37,
+      9,
+      8
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 18012,
+    "eligible_annotations": 195
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12096,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36394,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36394,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "donor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      0,
+      1,
+      0,
+      3
+    ],
+    "unmatched_by_calling_seeds": [
+      330823,
+      1,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330828,
+    "eligible_annotations": 4
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "all",
+    "context": "all",
+    "distance_to_half_open_query_boundary": "all",
+    "annotation_by_recovered_seeds": [
+      24,
+      12,
+      29,
+      154
+    ],
+    "unmatched_by_calling_seeds": [
+      386959,
+      26,
+      16,
+      20
+    ],
+    "unscored_annotations": 5,
+    "unscored_positions": 12760,
+    "eligible_positions": 387240,
+    "eligible_annotations": 219
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 5,
+    "unscored_positions": 681,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      3,
+      1,
+      2,
+      16
+    ],
+    "unmatched_by_calling_seeds": [
+      2042,
+      5,
+      1,
+      2
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 2072,
+    "eligible_annotations": 22
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "canonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      19,
+      11,
+      27,
+      138
+    ],
+    "unmatched_by_calling_seeds": [
+      17661,
+      21,
+      15,
+      18
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 17910,
+    "eligible_annotations": 195
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "unscored_short",
+    "distance_to_half_open_query_boundary": "<160",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 12079,
+    "eligible_positions": 0,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "short_only",
+    "distance_to_half_open_query_boundary": "160-639",
+    "annotation_by_recovered_seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      36328,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 36328,
+    "eligible_annotations": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "length": 10000,
+    "label": "acceptor",
+    "motif": "noncanonical",
+    "context": "long_eligible",
+    "distance_to_half_open_query_boundary": ">=640",
+    "annotation_by_recovered_seeds": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "unmatched_by_calling_seeds": [
+      330928,
+      0,
+      0,
+      0
+    ],
+    "unscored_annotations": 0,
+    "unscored_positions": 0,
+    "eligible_positions": 330930,
+    "eligible_annotations": 2
+  }
+]

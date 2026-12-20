@@ -1,0 +1,141 @@
+{
+  "stage": "foundation_runtime",
+  "completed": true,
+  "completed_utc": "2026-12-19T03:24:05.777382+00:00",
+  "elapsed_seconds": 1374.02516913414,
+  "deadline_epoch": 1797656471.752209,
+  "within_deadline": true,
+  "owned_processes_remaining": 0,
+  "jobs": {
+    "browser_wasm_loopback": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 50.64695545801078
+    },
+    "startup_cpu": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 5.067928375006886
+    },
+    "startup_mps": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.0298487079853658
+    },
+    "final_verify": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.0322457079892047
+    },
+    "browser_wasm_profile": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 61.805695374991046
+    },
+    "python_dependencies": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 3.08727912500035
+    },
+    "native": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 207.6563888330129
+    },
+    "export_browser_fixture": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 43.730630249978276
+    },
+    "verify": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.033113665995188
+    },
+    "browser_dependencies": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.0510233329841867
+    },
+    "export_retry": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 15.195377249998273
+    },
+    "onnx_dependency_fix": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 0.007823207997716963
+    },
+    "browser_wasm": {
+      "complete": false,
+      "returncode": 1,
+      "elapsed_seconds": 12.364141833008034
+    },
+    "browser_webgpu_profile": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 10.198350166989258
+    },
+    "browser_wasm_retry": {
+      "complete": false,
+      "returncode": 1,
+      "elapsed_seconds": 21.595749833999434
+    },
+    "browser_webgpu": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 9.191980999981752
+    },
+    "browser_logic_tests": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 0.007983083982253447
+    },
+    "focused_tests": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 3.046218208008213
+    },
+    "export": {
+      "complete": false,
+      "returncode": 1,
+      "elapsed_seconds": 2.0277769999811426
+    },
+    "regression": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 111.36960570901283
+    },
+    "final_documentation_verify": {
+      "complete": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.0310540000209585
+    }
+  },
+  "tests": "193 passed,140 warnings,2 subtests in110.38s; focused Python2 and Node assertions passed",
+  "output_sha256": {
+    "experiments/foundation_runtime/test_browser.mjs": "eb1bc653e7a0bc8a8679174b1d37443f217953af74c75634244fd71983234754",
+    "experiments/foundation_runtime/export_results.json": "f34b3a024b716530a58353856beff5bf30f12d0d80a83fc929f6cb2359cad968",
+    "experiments/foundation_runtime/benchmark.py": "cdf643be083ac69b247c58084a7c569055324c835d7126c7317b6154e06b18c8",
+    "experiments/foundation_runtime/native_results.json": "89a2ecbe14593d93ef7ff0fda9f00b5db8b84067855a3bf81050ef2162335433",
+    "experiments/foundation_runtime/browser_probe.js": "597859ebed2da235c097fbdd8b02690c29b653991c9d7d1b09abf1bd414853e4",
+    "experiments/foundation_runtime/report.md": "556d32794fe2c9f9e923a5ed405b1113520e5123583308ea5650dbeabcbbd37b",
+    "experiments/foundation_runtime/runtime_sizes.json": "f29de0bf87ed608d490035e4515001d8fd0b514417b6e5972bc49dd115d2d0f2",
+    "experiments/foundation_runtime/browser_probe.html": "e4cf108fb837fab31b7c55534ed2ae8b61cb15f76867d5fc473fb38d3bf31538",
+    "experiments/foundation_runtime/recipe.json": "98e14d39e345ae72928549dab71684e01588294bac6a1db67abe0cf10e3cbea2",
+    "experiments/foundation_runtime/browser.mjs": "d6363586bf647c2f144b971d86d6abd0c778528a599a64d32e4d6908ff3ea813",
+    "experiments/foundation_runtime/browser_wasm_results.json": "4bebc70e7a4c879acae82b08ec438d03196a574fa413659026e10a179a4eed8a",
+    "experiments/foundation_runtime/test_runtime.py": "b8b6c13d829eab9bc6684c8c489d1f3a3c41c4c7da9f9acb6673ad74836846d4",
+    "experiments/foundation_runtime/browser_webgpu_results.json": "264a1bddc4cf81bd06e2cb27073ed56a030e5243fe18edea786f0b79291912d4",
+    "experiments/foundation_runtime/startup_mps.json": "21a46c8ae728a4e19c0f8b9d05830ec2d892a30ee37e34f84fda383f82654777",
+    "experiments/foundation_runtime/plan.md": "e72575284469eb96e2de3bf1625bb272ac31b0b559e9bcad9254fff8dfb3235f",
+    "experiments/foundation_runtime/verification.json": "9e8ba204beee11bdbae995c992f1a9c63182446b9ab16e52006656022339702f",
+    "experiments/foundation_runtime/verify.py": "cf9e885e1982fc1ef72ec97800680e13bde0a3223cda359be4f5b194d5fda02f",
+    "experiments/foundation_runtime/artifact_sizes.json": "2d930a556dd0fb226b2e81654042393a827af26f2a92df5f55eb030dd89a9e29",
+    "experiments/foundation_runtime/startup_cpu.json": "dab4fbb2c84de486ec1140e0f8ac546cf950fd1bfd31874cabb088ae07b846d9",
+    "experiments/foundation_runtime/manual_reproduction.md": "f2494ea484129f60f6f82736144d328a7b3da46c56c2fe1ce50caee3c0d1b9e1"
+  },
+  "final_documentation_verification_utc": "2026-12-19T03:28:14.026837+00:00",
+  "final_documentation_note": "F03 descriptive chromosome-count typo corrected with original ledger/completion preserved; parent recipe unchanged; F04 source/evidence/provider verification rerun successfully. Original stage-completion evidence retained under results/foundation_runtime/pre_final_documentation_check."
+}

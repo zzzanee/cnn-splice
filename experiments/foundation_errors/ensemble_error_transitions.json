@@ -1,0 +1,200 @@
+[
+  {
+    "role": "tune",
+    "region": 0,
+    "label": "donor",
+    "shared_missed": 16,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 19,
+    "shared_unmatched_retained_by_mean": 19,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "tune",
+    "region": 0,
+    "label": "acceptor",
+    "shared_missed": 14,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 25,
+    "shared_unmatched_retained_by_mean": 25,
+    "mean_only_unmatched": 1,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "label": "donor",
+    "shared_missed": 16,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 13,
+    "shared_unmatched_retained_by_mean": 13,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "tune",
+    "region": 1,
+    "label": "acceptor",
+    "shared_missed": 20,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 19,
+    "shared_unmatched_retained_by_mean": 19,
+    "mean_only_unmatched": 2,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "label": "donor",
+    "shared_missed": 30,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 19,
+    "shared_unmatched_retained_by_mean": 19,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "tune",
+    "region": 2,
+    "label": "acceptor",
+    "shared_missed": 31,
+    "shared_missed_rescued_by_mean": 1,
+    "shared_unmatched": 28,
+    "shared_unmatched_retained_by_mean": 28,
+    "mean_only_unmatched": 2,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "label": "donor",
+    "shared_missed": 14,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 15,
+    "shared_unmatched_retained_by_mean": 15,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "select",
+    "region": 0,
+    "label": "acceptor",
+    "shared_missed": 9,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 28,
+    "shared_unmatched_retained_by_mean": 28,
+    "mean_only_unmatched": 3,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "label": "donor",
+    "shared_missed": 18,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 21,
+    "shared_unmatched_retained_by_mean": 21,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "select",
+    "region": 1,
+    "label": "acceptor",
+    "shared_missed": 24,
+    "shared_missed_rescued_by_mean": 3,
+    "shared_unmatched": 21,
+    "shared_unmatched_retained_by_mean": 21,
+    "mean_only_unmatched": 1,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "label": "donor",
+    "shared_missed": 26,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 9,
+    "shared_unmatched_retained_by_mean": 9,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "select",
+    "region": 2,
+    "label": "acceptor",
+    "shared_missed": 31,
+    "shared_missed_rescued_by_mean": 1,
+    "shared_unmatched": 16,
+    "shared_unmatched_retained_by_mean": 16,
+    "mean_only_unmatched": 3,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "label": "donor",
+    "shared_missed": 20,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 14,
+    "shared_unmatched_retained_by_mean": 14,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "assessment",
+    "region": 0,
+    "label": "acceptor",
+    "shared_missed": 13,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 16,
+    "shared_unmatched_retained_by_mean": 16,
+    "mean_only_unmatched": 1,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "label": "donor",
+    "shared_missed": 14,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 16,
+    "shared_unmatched_retained_by_mean": 16,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "assessment",
+    "region": 1,
+    "label": "acceptor",
+    "shared_missed": 22,
+    "shared_missed_rescued_by_mean": 3,
+    "shared_unmatched": 21,
+    "shared_unmatched_retained_by_mean": 21,
+    "mean_only_unmatched": 2,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "label": "donor",
+    "shared_missed": 21,
+    "shared_missed_rescued_by_mean": 0,
+    "shared_unmatched": 13,
+    "shared_unmatched_retained_by_mean": 13,
+    "mean_only_unmatched": 0,
+    "unanimous_recoveries_lost_by_mean": 0
+  },
+  {
+    "role": "assessment",
+    "region": 2,
+    "label": "acceptor",
+    "shared_missed": 24,
+    "shared_missed_rescued_by_mean": 1,
+    "shared_unmatched": 20,
+    "shared_unmatched_retained_by_mean": 20,
+    "mean_only_unmatched": 2,
+    "unanimous_recoveries_lost_by_mean": 0
+  }
+]

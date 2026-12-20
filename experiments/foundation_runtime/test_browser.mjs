@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const context=vm.createContext({window:{},performance,ort:{Tensor:class {constructor(type,data,dims){this.dims=dims;}dispose(){}}}});
+vm.runInContext(fs.readFileSync(new URL('./browser_probe.js',import.meta.url),'utf8'),context);
+assert.deepEqual(Array.from(context.selectedAnchors('A'.repeat(319))),[]);
+assert.deepEqual(Array.from(context.selectedAnchors('A'.repeat(320))),[160]);
+assert.equal(context.selectedAnchors('A'.repeat(499)+'N'+'A'.repeat(500)).length,361);
+assert.equal(context.reverseComplement(context.reverseComplement('ACGTRYMKBDHVNSW')),'ACGTRYMKBDHVNSW');
+for(const text of ['',null,'ACGTZ'])assert.throws(()=>context.validate(text));
+const policy=Object.fromEntries(['balanced','recall70','recall80','recall90','recall95'].map(p=>[p,{donor:.9,acceptor:.9}]));
+const fake={run:async x=>({logits:{data:new Float32Array(x.windows.dims[0]*3),dispose(){}}})};
+const result=await context.scan(fake,'A'.repeat(320),policy);
+assert.deepEqual(JSON.parse(JSON.stringify(result.coverage)),{requested_strand_positions:640,scored_strand_positions:2,sequence_end:638,ambiguous:0});
+assert.deepEqual(JSON.parse(JSON.stringify(result.rows.map(r=>[r.strand,r.position]))),[['+',161],['-',160]]);
+assert.equal(result.calls.length,0);
+console.log('Browser diagnostic assertions passed');

@@ -1,0 +1,11 @@
+# F03 prospective audit plan
+
+Session began 2026-12-19T02:52:58Z; F03 ceiling 05:22:58Z (2h30 including prerequisite inspection), global deadline 07:52:58Z. Finish early; reserve >=30m globally and >=25m stage cleanup. F01/F02 completed-output identities and parent recipe verified before audit (results/foundation_data/handoff_verification.json).
+
+Diagnostic only; retain exact v006 mined32 seed42 and inherited policies. No training, new data, annotation edits, policy selection or sealed outcomes. Inventory other species and potential test resources using provenance/manifests/exposure reports only; do not open their sequence/labels/outcomes for analysis. Analyze only already exposed C. elegans I–IV/X cohorts, existing X development annotation and F02 discrepancies. No new biological validation claim.
+
+Compare actual v006 training versus exhaustive X development populations: rows, unique contexts, class/motif/source, coordinate/flank relationships, sampled checkpoint contamination, role geometry, exclusions and gene concentration. Reuse verified historical evidence where available; bounded independent counters/spot checks where useful. Exact equality is not homology independence. No inferred effective sample size or annotation correction from consensus. Explicitly distinguish context available at query from 320nt actually supplied to v006.
+
+Report raw denominators, partitions and missing evidence; do not select model changes using outcomes. Inventory identities/release discrepancies, access history and reproducibility barriers. Reserve no new resource without credible access history and a nonoverlapping role; if no credible source exists, record no independent source rather than manufacture one. At most one B02 contrast, with prerequisites, or skip. No predictive comparison so gain gates/calibration/seeds/latency statistics inapplicable; retain inherited safeguards. Diagnostic assertions test conservation and interval logic.
+
+Scope: new experiments/foundation_data scripts, tests, ledger, report, recipe, completion and results/foundation_data evidence only; later authorized F04 independent new directory; final assessment and additive progress/queue updates. Existing dirty F01/F02 outputs and historical defaults/data/weights untouched. Use existing owned-group supervisor through a new stage-local wrapper; no concurrent heavy work.

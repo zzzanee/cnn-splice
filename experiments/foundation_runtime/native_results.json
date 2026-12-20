@@ -1,0 +1,174 @@
+{
+  "import_seconds": 2.7106970410095528,
+  "hardware": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "memory_bytes": 17179869184,
+  "torch_version": "2.15.0",
+  "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:32:16) [Clang 20.1.8 ]",
+  "threads": 1,
+  "precision": "float32",
+  "batch_size": 128,
+  "definition": "Complete unchanged scan plus all five profile call IDs; excludes load/import/disk; stage replay not used as end-to-end statistic",
+  "rows": [
+    {
+      "device": "cpu",
+      "length": 1000,
+      "query_sha256": "58708c66fe90db0e062399bfede19873f0d067ad8e1fefe716445a433ab70c76",
+      "model_load_seconds": 0.012184874998638406,
+      "first_complete_request_seconds": 1.9096485000045504,
+      "warm_repetitions_seconds": [
+        1.8898815409920644,
+        1.8744761669950094,
+        1.8708091669832356
+      ],
+      "median_seconds": 1.8744761669950094,
+      "coverage": {
+        "requested_strand_positions": 2000,
+        "scored_strand_positions": 1362,
+        "sequence_end": 638,
+        "ambiguous": 0
+      },
+      "call_count_all_profiles": 1,
+      "stage_seconds": {
+        "validation": 2.5874993298202753e-05,
+        "orientation": 5.375011824071407e-06,
+        "eligibility": 0.00017616699915379286,
+        "window_preparation": 0.0002722080098465085,
+        "encoding": 0.0033695439633447677,
+        "upload": 2.5293033104389906e-05,
+        "forward_softmax": 1.8558393340499606,
+        "download": 5.091799539513886e-05,
+        "score_motif_assembly": 0.0011392489541321993,
+        "dataframe_validation_sort": 0.0012895000108983368,
+        "call_assembly_all_profiles": 0.0026692500105127692
+      },
+      "profiled_total_seconds": 1.864957416022662,
+      "cpu_score_max_abs_error": 0.0,
+      "exact_cpu_call_identity": true,
+      "process_rss_bytes": 516096000,
+      "lifetime_max_rss_bytes": 516096000,
+      "mps_current_allocated_bytes": null,
+      "mps_driver_allocated_bytes": null
+    },
+    {
+      "device": "cpu",
+      "length": 10000,
+      "query_sha256": "1007b317d951c9fa639ed002a87740e44071987d34efdc45c264593395931327",
+      "model_load_seconds": 0.012184874998638406,
+      "first_complete_request_seconds": 26.648151583009167,
+      "warm_repetitions_seconds": [
+        26.761235124984523,
+        26.642195874999743,
+        26.600988332997076
+      ],
+      "median_seconds": 26.642195874999743,
+      "coverage": {
+        "requested_strand_positions": 20000,
+        "scored_strand_positions": 19362,
+        "sequence_end": 638,
+        "ambiguous": 0
+      },
+      "call_count_all_profiles": 38,
+      "stage_seconds": {
+        "validation": 0.00018945799092762172,
+        "orientation": 1.6500998754054308e-05,
+        "eligibility": 0.0008943749708123505,
+        "window_preparation": 0.0036853750643786043,
+        "encoding": 0.048155782715184614,
+        "upload": 0.00027936368132941425,
+        "forward_softmax": 26.530163452931447,
+        "download": 0.00065032989368774,
+        "score_motif_assembly": 0.01498666702536866,
+        "dataframe_validation_sort": 0.006350583978928626,
+        "call_assembly_all_profiles": 0.002781582996249199
+      },
+      "profiled_total_seconds": 26.608380749996286,
+      "cpu_score_max_abs_error": 0.0,
+      "exact_cpu_call_identity": true,
+      "process_rss_bytes": 550289408,
+      "lifetime_max_rss_bytes": 550289408,
+      "mps_current_allocated_bytes": null,
+      "mps_driver_allocated_bytes": null
+    },
+    {
+      "device": "mps",
+      "length": 1000,
+      "query_sha256": "58708c66fe90db0e062399bfede19873f0d067ad8e1fefe716445a433ab70c76",
+      "model_load_seconds": 0.2923701250110753,
+      "first_complete_request_seconds": 0.11186016700230539,
+      "warm_repetitions_seconds": [
+        0.06553845800226554,
+        0.06612308300100267,
+        0.06649274998926558
+      ],
+      "median_seconds": 0.06612308300100267,
+      "coverage": {
+        "requested_strand_positions": 2000,
+        "scored_strand_positions": 1362,
+        "sequence_end": 638,
+        "ambiguous": 0
+      },
+      "call_count_all_profiles": 1,
+      "stage_seconds": {
+        "validation": 2.174999099224806e-05,
+        "orientation": 2.833025064319372e-06,
+        "eligibility": 0.00011862599058076739,
+        "window_preparation": 0.00019595999037846923,
+        "encoding": 0.002739748073508963,
+        "upload": 0.004425081890076399,
+        "forward_softmax": 0.055966877087485045,
+        "download": 0.003433249017689377,
+        "score_motif_assembly": 0.0010092919692397118,
+        "dataframe_validation_sort": 0.0009253750031348318,
+        "call_assembly_all_profiles": 0.0022422920155804604
+      },
+      "profiled_total_seconds": 0.0711435419798363,
+      "cpu_score_max_abs_error": 6.556510925292969e-07,
+      "exact_cpu_call_identity": true,
+      "process_rss_bytes": 699400192,
+      "lifetime_max_rss_bytes": 699400192,
+      "mps_current_allocated_bytes": 172032,
+      "mps_driver_allocated_bytes": 42680320
+    },
+    {
+      "device": "mps",
+      "length": 10000,
+      "query_sha256": "1007b317d951c9fa639ed002a87740e44071987d34efdc45c264593395931327",
+      "model_load_seconds": 0.2923701250110753,
+      "first_complete_request_seconds": 0.9152263749856502,
+      "warm_repetitions_seconds": [
+        0.9334879590023775,
+        0.9498034169955645,
+        0.9656662920024246
+      ],
+      "median_seconds": 0.9498034169955645,
+      "coverage": {
+        "requested_strand_positions": 20000,
+        "scored_strand_positions": 19362,
+        "sequence_end": 638,
+        "ambiguous": 0
+      },
+      "call_count_all_profiles": 38,
+      "stage_seconds": {
+        "validation": 0.00018924998585134745,
+        "orientation": 1.8000020645558834e-05,
+        "eligibility": 0.0009195430029649287,
+        "window_preparation": 0.0024768889416009188,
+        "encoding": 0.039768075075699016,
+        "upload": 0.04752511621336453,
+        "forward_softmax": 0.8134561157785356,
+        "download": 0.046860748931067064,
+        "score_motif_assembly": 0.015136333997361362,
+        "dataframe_validation_sort": 0.006681541999569163,
+        "call_assembly_all_profiles": 0.00274175000959076
+      },
+      "profiled_total_seconds": 0.9760165420011617,
+      "cpu_score_max_abs_error": 8.046627044677734e-07,
+      "exact_cpu_call_identity": true,
+      "process_rss_bytes": 704806912,
+      "lifetime_max_rss_bytes": 704806912,
+      "mps_current_allocated_bytes": 172032,
+      "mps_driver_allocated_bytes": 42680320
+    }
+  ]
+}
