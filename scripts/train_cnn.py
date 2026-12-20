@@ -28,6 +28,7 @@ from pathlib import Path
 import random
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -137,6 +138,18 @@ def seed_training(cpu_threads, seed=RANDOM_SEED):
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
+
+
+def git_revision():
+    """Return this checkout's revision, or None for source archives/missing Git."""
+    root = Path(__file__).resolve().parents[1]
+    if not (root / '.git').exists():
+        return None
+    try:
+        return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root,
+                                       stderr=subprocess.DEVNULL, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
 
 
 def file_sha256(path):

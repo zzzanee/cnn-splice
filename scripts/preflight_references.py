@@ -10,7 +10,6 @@ from contextlib import closing
 import csv
 import json
 from pathlib import Path
-import subprocess
 import time
 from urllib.parse import unquote
 
@@ -18,7 +17,7 @@ from Bio import SeqIO
 
 from build_dataset import get_window
 from scan_cnn import anchored_window, canonical_motifs, new_output_directory, peak_process_memory_mib
-from train_cnn import file_sha256, write_json
+from train_cnn import file_sha256, git_revision, write_json
 from train_multi import read_table
 
 
@@ -163,7 +162,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     with new_output_directory(args.output_dir) as root:
         manifest = {'status': 'running', 'table_sha256': file_sha256(args.table),
-                    'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+                    'base_commit': git_revision(),
                     'code_sha256': {str(p): file_sha256(p) for p in sorted(Path('scripts').glob('*.py'))}, 'species': []}
         for record in read_table(args.table):
             directory = root / record['species_id']

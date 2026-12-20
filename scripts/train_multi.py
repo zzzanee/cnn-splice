@@ -15,6 +15,7 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -76,6 +77,18 @@ def prepared_path(root, record):
     return root.expanduser().resolve() / record['species_id'] / record['assembly_id']
 
 
+def manifest_record(record, directory):
+    """Keep source identities relative to the prepared dataset when possible."""
+    stored = dict(record)
+    for key in ('fasta_path', 'annotation_path'):
+        try:
+            stored[key] = Path(os.path.relpath(record[key], directory)).as_posix()
+        except ValueError:
+            # Windows cannot express a relative path between different drives.
+            stored[key] = record[key]
+    return stored
+
+
 def prepare(args, records):
     """Build reusable datasets without training or imposing chromosome holdouts.
 
@@ -118,7 +131,8 @@ def prepare(args, records):
         directory.mkdir(parents=True, exist_ok=False)
         manifest = {
             'status': 'preparing', 'created_utc': datetime.now(timezone.utc).isoformat(),
-            'species': record, 'table_sha256': trainer.file_sha256(args.table),
+            'species': manifest_record(record, directory), 'species_path_base': 'manifest',
+            'table_sha256': trainer.file_sha256(args.table),
             'inputs': {name: {'path': str(path), 'sha256': trainer.file_sha256(path)}
                        for name, path in (('fasta', dataset.genome), ('annotation', dataset.annotation))},
             'settings': {'window': args.window, 'seed': args.seed,
@@ -150,7 +164,11 @@ def prepared_source(root, record):
     directory = prepared_path(root, record)
     path = directory / 'windows.csv'
     manifest = json.loads((directory / 'manifest.json').read_text())
-    if manifest['status'] != 'prepared' or manifest['species'] != record:
+    stored = dict(manifest['species'])
+    if manifest.get('species_path_base') == 'manifest':
+        for key in ('fasta_path', 'annotation_path'):
+            stored[key] = str((directory / stored[key]).resolve())
+    if manifest['status'] != 'prepared' or stored != record:
         raise ValueError(f'Preparation provenance does not match input table: {directory}')
     digest = trainer.file_sha256(path)
     if digest != manifest['dataset_sha256']:

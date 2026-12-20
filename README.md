@@ -15,7 +15,9 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q tests/test_prediction.py
 ```
 
-This exercises the scanner with temporary synthetic inputs and a test model. It checks software behavior, not biological accuracy. Run `python -m pytest -q tests` for the full application suite.
+This exercises the scanner with temporary synthetic inputs and a test model. It checks software behavior, not biological accuracy. Run `python -m pytest -q tests` for the full application suite. CI is configured to run it on Linux, macOS and Windows with Python 3.12.
+
+Clones need no original-machine paths, data or model weights to run the tests. For real inputs, see [moving to another machine](docs/cli.md#moving-to-another-machine).
 
 ## Use the command-line tools
 

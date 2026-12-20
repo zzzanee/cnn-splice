@@ -11,11 +11,15 @@ import json
 import os
 from pathlib import Path
 import platform
-import resource
 import subprocess
 import sys
 import time
 from urllib.parse import unquote
+
+try:
+    import resource
+except ImportError:  # Unavailable on Windows; memory telemetry is optional.
+    resource = None
 
 from Bio import SeqIO
 import numpy as np
@@ -247,10 +251,11 @@ def run_trial(root, stage, architecture, radius, seed, provenance, deadline, dev
                       training_seconds=metrics['training_seconds'], wall_seconds=time.monotonic() - started)
         model = torch.jit.load(str(directory / 'validation_model.ts'))
         status.update(benchmark(model, 2 * radius, trainer.select_device(device)))
-        status['child_peak_rss_bytes'] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
-        # macOS reports bytes; Linux reports KiB. This is the max across completed children.
-        if sys.platform != 'darwin':
-            status['child_peak_rss_bytes'] *= 1024
+        status['child_peak_rss_bytes'] = None
+        if resource is not None:
+            value = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+            # macOS reports bytes; Linux reports KiB. Maximum across completed children.
+            status['child_peak_rss_bytes'] = value * (1 if sys.platform == 'darwin' else 1024)
     except BaseException as error:
         status.update(status='failed', error=f'{type(error).__name__}: {error}')
         raise
@@ -340,7 +345,8 @@ def report(root, results, final=None):
     lines.extend(['', f"Removed {changes['invalid_largest_context_rows']} invalid largest-context rows, then the union of "
                   f"{changes['union_conflict_or_overlap_rows']} conflict/overlap rows. No negative resampling.",
                   '', '## Memory observations', '',
-                  f"Maximum completed-child peak RSS: {table.child_peak_rss_bytes.max() / 1024**3:.2f} GiB.",
+                  (f"Maximum completed-child peak RSS: {table.child_peak_rss_bytes.max() / 1024**3:.2f} GiB."
+                   if table.child_peak_rss_bytes.notna().any() else 'Completed-child peak RSS: unavailable on this platform.'),
                   f"MPS inference snapshots: maximum allocated {table.get('mps_current_allocated_bytes', pd.Series([0])).max() / 1024**2:.1f} MiB; "
                   f"maximum driver allocation {table.get('mps_driver_allocated_bytes', pd.Series([0])).max() / 1024**2:.1f} MiB.",
                   'Per-run observations are in `experiments.csv`; these are not isolated training-device peaks.',
@@ -358,8 +364,9 @@ def report(root, results, final=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, required=True)
-    parser.add_argument('--device', choices=['cpu', 'mps'], default='mps')
+    parser.add_argument('--device', choices=['auto', 'cuda', 'mps', 'cpu'], default='auto')
     args = parser.parse_args(argv)
+    args.device = str(trainer.select_device(args.device))
     root = args.output_dir.resolve()
     root.mkdir(parents=True, exist_ok=False)
     deadline = time.monotonic() + 4 * 3600
@@ -377,11 +384,11 @@ def main(argv=None):
                  'stopping': 'stop on failure, four-hour deadline, or eight-GiB disk limit; never extend automatically'},
         'inputs': {key: {'path': str(path.resolve()), 'sha256': trainer.file_sha256(path)} for key, path in inputs.items()},
         'old_bundle_metadata_sha256': trainer.file_sha256(old_bundle / 'metadata.json'),
-        'code': {'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+        'code': {'git_commit': trainer.git_revision(),
                  'sha256': {name: trainer.file_sha256(Path(__file__).with_name(name)) for name in
                             ['compare_architectures.py', 'train_cnn.py', 'build_dataset.py']}},
         'machine': {'platform': platform.platform(), 'torch': str(torch.__version__), 'device': args.device,
-                    'cpu_count': os.cpu_count(), 'ram_bytes': int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True)) if sys.platform == 'darwin' else os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES'),
+                    'cpu_count': os.cpu_count(), 'ram_bytes': int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True)) if sys.platform == 'darwin' else os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') if hasattr(os, 'sysconf') else None,
                     'free_disk_bytes': __import__('shutil').disk_usage(root).free},
         'prior_test_use': 'NC_003283.11 previously evaluated in cnn_poc_v001; not a fresh test.'}
     atomic_json(root / 'manifest.json', manifest)

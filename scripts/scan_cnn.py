@@ -20,10 +20,14 @@ import csv
 from dataclasses import dataclass
 import json
 from pathlib import Path
-import resource
 import shutil
 import sys
 import time
+
+try:
+    import resource
+except ImportError:  # Unavailable on Windows; memory telemetry is optional.
+    resource = None
 
 from Bio import SeqIO
 import numpy as np
@@ -222,7 +226,9 @@ def write_score_batch(model, batch, writer, length, batch_size, device):
 
 
 def peak_process_memory_mib():
-    """Returns process-lifetime RSS high-water mark, not a per-strategy allocation."""
+    """Return process-lifetime peak RSS, or None when the OS cannot report it."""
+    if resource is None:
+        return None
     value = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return value / (1024 * 1024 if sys.platform == 'darwin' else 1024)
 

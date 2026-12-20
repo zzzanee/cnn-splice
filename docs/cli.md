@@ -37,6 +37,17 @@ On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerS
 
 For NVIDIA GPUs, follow the [PyTorch installation instructions](https://pytorch.org/get-started/locally/) to install a compatible CUDA build before installing the requirements. The scripts offer CPU, CUDA, and Apple MPS device selection; CUDA has not been verified for this release. TorchScript is deprecated upstream, and Python 3.14+ may produce compatibility warnings.
 
+### Moving to another machine
+
+- Clone or extract a source ZIP into any directory; no original home directory or Conda installation is required. Revision metadata is `null` when Git or checkout metadata is unavailable. Create a new virtual environment on each machine rather than copying one.
+- Reference genomes, prepared datasets and model bundles are not included in Git. Supply matching FASTA/GFF3 files and train a model, or copy a trusted bundle yourself. The root `species_references_v001.csv` and `plant_reference_v001.csv` are examples of local reference layouts, not downloads.
+- CLI paths are relative to your working directory, except FASTA/GFF3 paths inside species tables, which are relative to the table. Keep table paths relative when sharing a project. Quote shell arguments containing spaces.
+- New prepared datasets store source identities relative to their preparation directory. Move the references, table and prepared directory together, keeping their relative layout, to reuse them without rebuilding. Absolute paths on separate Windows drives cannot be made relative. Older preparation manifests retain their original absolute-path checks; rebuild those datasets at the new location rather than editing provenance.
+- Training and architecture comparison default to `--device auto`: CUDA first, then Apple MPS, then CPU. Use an explicit `--device cuda`, `--device mps` or `--device cpu` to override; requesting an unavailable accelerator fails clearly. CPU timings will differ.
+- Scanner/evaluator peak-memory fields are `null` where Unix RSS telemetry is unavailable (including Windows); this does not block prediction. Historical pilot supervisors and experiment replay drivers may still require POSIX utilities or Apple MPS. They are not part of the cross-platform application suite.
+
+CI is configured to run the application tests on Linux, macOS and Windows with Python 3.12. Historical absolute paths under `experiments/` are frozen provenance, not installation requirements; see [research replay limitations](../experiments/README.md#what-a-clone-can-reproduce).
+
 ## Workflow
 
 The examples require your own FASTA and GFF3 files. Replace the example paths, species and assembly IDs with yours.
@@ -73,7 +84,7 @@ This prepares all table rows without training. Add `--species human mouse` to pr
 
 Rows keep species/assembly IDs, chromosome names as text (including leading zeros), strand and original 1-based positions. Windows with ambiguous bases are skipped, not repaired. Skipped positives are counted; rejected negative candidates are replaced. The negative count still equals the retained positive count, or sampling fails at its attempt limit.
 
-Preparation refuses to reuse an existing species/assembly directory, including a failed one. Use a new preparation root to rebuild or change settings. Failed runs keep their manifest. Training checks dataset hashes and table records, so keep those records unchanged when reusing datasets. It does not reread the raw references. All species in a pool need the same window size.
+Preparation refuses to reuse an existing species/assembly directory, including a failed one. Use a new preparation root to rebuild or change settings. Failed runs keep their manifest. Training checks dataset hashes and table records, so keep those records and the relative reference layout unchanged when reusing datasets. It does not reread the raw references. All species in a pool need the same window size.
 
 #### 2. Train per species
 

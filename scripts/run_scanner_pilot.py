@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-from train_cnn import file_sha256, write_json
+from train_cnn import file_sha256, git_revision, write_json
 
 
 def validation_score(path):
@@ -58,7 +58,7 @@ def run(plan_path, root):
     code = {str(path): file_sha256(path) for path in sorted(Path('scripts').glob('*.py'))}
     manifest = {'status': 'running', 'plan': str(plan_path), 'plan_sha256': file_sha256(plan_path),
                 'table_sha256': file_sha256(plan['table']), 'preflight_sha256': file_sha256(inventory_path),
-                'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+                'base_commit': git_revision(),
                 'code_sha256': code, 'seed': plan['seed'], 'commands': [], 'outputs': [],
                 'split': {name: plan[name] for name in ('train', 'validation', 'test')}}
     write_json(root / 'manifest.json', manifest)

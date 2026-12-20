@@ -15,7 +15,7 @@ import sys
 import time
 
 from run_scanner_pilot import interval_rows, tree_bytes, validation_score
-from train_cnn import file_sha256, write_json
+from train_cnn import file_sha256, git_revision, write_json
 from train_multi import read_table
 
 
@@ -69,7 +69,7 @@ def run(plan_path, root):
     code = {str(path): file_sha256(path) for path in Path('scripts').glob('*.py')}
     manifest = {'status': 'running', 'created_utc': datetime.now(timezone.utc).isoformat(), 'plan': str(plan_path), 'plan_sha256': file_sha256(plan_path),
                 'table_sha256': file_sha256(plan['table']), 'code_sha256': code,
-                'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+                'base_commit': git_revision(),
                 'species_splits': {key: plan[key] for key in ('train', 'validation', 'test')},
                 'commands': [], 'outputs': [], 'positive_audits': {}}
     existing_roots = [Path(path) for path in plan.get('budget_existing_roots', [])]

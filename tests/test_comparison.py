@@ -97,6 +97,24 @@ def test_frozen_final_test_exports_normal_bundle(tmp_path):
     report = (tmp_path / 'report.md').read_text()
     assert 'Best tested configuration' in report and 'Average precision' in report
     assert 'Memory observations' in report and 'not architecture alone' in report
+    comparison.report(tmp_path, [dict(report_row, child_peak_rss_bytes=None)], [result])
+    assert 'peak RSS: unavailable on this platform' in (tmp_path / 'report.md').read_text()
+
+
+@pytest.mark.parametrize('device', [None, 'cuda', 'mps', 'cpu'])
+def test_comparison_uses_shared_device_selection(monkeypatch, tmp_path, device):
+    def select(request):
+        assert request == (device or 'auto')
+        raise RuntimeError('selected before creating outputs')
+
+    monkeypatch.setattr(comparison.trainer, 'select_device', select)
+    output = tmp_path / 'comparison'
+    args = ['--output-dir', str(output)]
+    if device:
+        args += ['--device', device]
+    with pytest.raises(RuntimeError, match='selected before creating outputs'):
+        comparison.main(args)
+    assert not output.exists()
 
 
 def test_selection_ignores_test_metrics():

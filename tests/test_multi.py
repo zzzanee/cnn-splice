@@ -4,6 +4,7 @@ import csv
 import json
 from pathlib import Path
 import random
+import shutil
 
 import pandas as pd
 import pytest
@@ -107,6 +108,35 @@ def test_prepared_hash_and_identity_are_checked(prepared):
     path.write_text(path.read_text() + '\n')
     with pytest.raises(ValueError, match='hash mismatch'):
         multi.load_prepared(root, record)
+
+
+def test_prepared_dataset_survives_relocation(prepared, tmp_path):
+    table, root = prepared
+    moved = tmp_path / 'moved checkout'
+    moved.mkdir()
+    for path in (table, root, *(table.parent / f'{name}, reference'
+                               for name in ('alpha', 'beta', 'gamma', 'delta'))):
+        shutil.move(str(path), moved / path.name)
+    records = multi.read_table(moved / table.name)
+    for record in records:
+        frame, _, source = multi.load_prepared(moved / root.name, record)
+        assert len(frame) == 22
+        assert source['preparation']['species_path_base'] == 'manifest'
+        assert not Path(source['preparation']['species']['fasta_path']).is_absolute()
+    altered = dict(records[0], fasta_path=str(moved / 'other.fa'))
+    with pytest.raises(ValueError, match='provenance'):
+        multi.load_prepared(moved / root.name, altered)
+
+
+def test_legacy_preparation_manifest_still_loads(prepared):
+    table, root = prepared
+    record = multi.read_table(table)[0]
+    path = root / 'alpha/001/manifest.json'
+    manifest = json.loads(path.read_text())
+    manifest.pop('species_path_base')
+    manifest['species'] = record
+    path.write_text(json.dumps(manifest))
+    assert len(multi.load_prepared(root, record)[0]) == 22
 
 
 def test_gff2_rejected_before_processing(inputs):
