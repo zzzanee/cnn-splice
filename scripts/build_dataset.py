@@ -854,13 +854,16 @@ def main(args):
         rebuild_db=args.rebuild_db,
     )
 
-    positive_rows, used_positions = extract_positive_examples(
-        genome=genome,
-        db=db,
-        transcript_feature=args.transcript_feature,
-        excluded_chroms=excluded_chroms,
-        window=args.window,
-    )
+    try:
+        positive_rows, used_positions = extract_positive_examples(
+            genome=genome,
+            db=db,
+            transcript_feature=args.transcript_feature,
+            excluded_chroms=excluded_chroms,
+            window=args.window,
+        )
+    finally:
+        db.conn.close()
 
     if not positive_rows:
         raise ValueError(

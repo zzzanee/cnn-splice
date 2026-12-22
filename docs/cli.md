@@ -22,7 +22,7 @@ This is a set of command-line scripts, not a Python package or web service. Scan
 
 ## Installation
 
-Use **Python 3.11 or newer** with a compatible PyTorch build. Python 3.12 is a conservative choice for the current TorchScript-based export format.
+Use **Python 3.11 or newer** with **PyTorch >=2.2,<2.16**; 2.16 removed `torch.jit.script`, which the bundle format requires. Python 3.12 is a conservative choice for the current TorchScript-based export format.
 
 Run commands from the repository root:
 

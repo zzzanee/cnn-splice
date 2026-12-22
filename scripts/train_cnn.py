@@ -630,7 +630,7 @@ def train_epoch(model, loader, optimizer, criterion, device, epoch, log_every, l
             elapsed = time.monotonic() - started
             eta = elapsed / batch_number * (len(loader) - batch_number)
             logger.info('Epoch %s batch %s/%s | loss %.4f | %.1f sites/s | train ETA %.0fs',
-                        epoch, batch_number, len(loader), total_loss / seen, seen / elapsed, eta)
+                        epoch, batch_number, len(loader), total_loss / seen, seen / elapsed if elapsed > 0 else 0.0, eta)
     return total_loss / seen
 
 

@@ -3,6 +3,7 @@ numpy>=1.24
 biopython>=1.81
 gffutils>=0.12
 pandas>=2
-torch>=2.2
+# PyTorch 2.16 removed torch.jit.script, required by our bundle format.
+torch>=2.2,<2.16
 scikit-learn>=1.3
 matplotlib>=3.7

@@ -32,6 +32,18 @@ SPEC.loader.exec_module(trainer)
 torch.set_num_threads(1)
 
 
+def test_train_epoch_with_zero_elapsed_time(monkeypatch, caplog):
+    monkeypatch.setattr(trainer.time, 'monotonic', lambda: 1.0)
+    model = torch.nn.Linear(4, 3)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+    batches = [(torch.ones(2, 4), torch.tensor([0, 1]))]
+    with caplog.at_level(logging.INFO):
+        loss = trainer.train_epoch(model, batches, optimizer, torch.nn.CrossEntropyLoss(),
+                                   torch.device('cpu'), 1, 1, logging.getLogger('zero-clock'))
+    assert np.isfinite(loss)
+    assert '0.0 sites/s' in caplog.text
+
+
 @pytest.fixture
 def table():
     """Provides three chromosomes with all labels and distinct DNA sequences."""

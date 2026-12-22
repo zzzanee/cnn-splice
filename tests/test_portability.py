@@ -3,12 +3,15 @@
 from pathlib import Path
 import subprocess
 import sys
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
+import build_dataset as builder
 import scan_cnn as scan
 import train_cnn as trainer
 
@@ -44,6 +47,26 @@ def test_revision_metadata_is_optional_and_checkout_relative(monkeypatch, tmp_pa
             raise error
         monkeypatch.setattr(trainer.subprocess, 'check_output', unavailable)
         assert trainer.git_revision() is None
+
+
+@pytest.mark.parametrize('extraction_error', [False, True])
+def test_dataset_closes_annotation_connection(monkeypatch, extraction_error):
+    db = Mock()
+    monkeypatch.setattr(builder, 'validate_args', lambda args: None)
+    monkeypatch.setattr(builder, 'load_genome', lambda path: {})
+    monkeypatch.setattr(builder, 'load_annotation', lambda **kwargs: db)
+
+    def extract(**kwargs):
+        if extraction_error:
+            raise ValueError('extraction failed')
+        return [], set()
+
+    monkeypatch.setattr(builder, 'extract_positive_examples', extract)
+    args = SimpleNamespace(seed=42, exclude_chrom=[], genome=None, annotation=None,
+                           database=None, rebuild_db=False, transcript_feature='mRNA', window=8)
+    with pytest.raises(ValueError, match='extraction failed|No positive'):
+        builder.main(args)
+    db.conn.close.assert_called_once_with()
 
 
 def test_memory_telemetry_is_optional(monkeypatch):
