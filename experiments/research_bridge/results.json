@@ -1,0 +1,75 @@
+{
+  "stage": "research_bridge",
+  "decision": "retain",
+  "population": "exposed development assessment X, fixed10kb crops",
+  "disagreement_counts": {
+    "shared_miss": {
+      "count": 114,
+      "long_eligible": 96,
+      "short_only": 18
+    },
+    "shared_unmatched": {
+      "count": 100,
+      "long_eligible": 83,
+      "short_only": 17
+    }
+  },
+  "balanced_policies": {
+    "42": {
+      "incumbent": {
+        "donor": 0.9764421582221985,
+        "acceptor": 0.9899303913116455
+      },
+      "matched": {
+        "donor": 0.9714736342430115,
+        "acceptor": 0.968982994556427
+      },
+      "long": {
+        "donor": 0.9769560694694519,
+        "acceptor": 0.972660481929779
+      }
+    },
+    "73": {
+      "incumbent": {
+        "donor": 0.940005362033844,
+        "acceptor": 0.9789090156555176
+      },
+      "matched": {
+        "donor": 0.947108805179596,
+        "acceptor": 0.9653477072715759
+      },
+      "long": {
+        "donor": 0.9784987568855286,
+        "acceptor": 0.9832888245582581
+      }
+    },
+    "101": {
+      "incumbent": {
+        "donor": 0.9876317381858826,
+        "acceptor": 0.9799296259880066
+      },
+      "matched": {
+        "donor": 0.9789268374443054,
+        "acceptor": 0.9423952698707581
+      },
+      "long": {
+        "donor": 0.9545508623123169,
+        "acceptor": 0.9760352373123169
+      }
+    }
+  },
+  "exact_f02_f03_ids_and_scores_reconciled": true,
+  "score_join": [
+    "assembly",
+    "chromosome",
+    "crop_start",
+    "crop_end",
+    "position",
+    "strand",
+    "label"
+  ],
+  "all_real_data_conservation_checks_passed": true,
+  "new_inference": false,
+  "new_training": false,
+  "fallback_counted_as_long": false
+}

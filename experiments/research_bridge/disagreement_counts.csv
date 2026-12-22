@@ -1,0 +1,13 @@
+region,label,group,count,long_eligible,short_only
+0,donor,shared_miss,20,17,3
+0,donor,shared_unmatched,14,11,3
+0,acceptor,shared_miss,13,11,2
+0,acceptor,shared_unmatched,16,12,4
+1,donor,shared_miss,14,11,3
+1,donor,shared_unmatched,16,15,1
+1,acceptor,shared_miss,22,16,6
+1,acceptor,shared_unmatched,21,19,2
+2,donor,shared_miss,21,20,1
+2,donor,shared_unmatched,13,8,5
+2,acceptor,shared_miss,24,21,3
+2,acceptor,shared_unmatched,20,18,2

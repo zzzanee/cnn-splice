@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "unchanged_input_files": 159,
+  "f01_ranking_rows_reproduced": 216,
+  "f01_long_operating_rows_reproduced": 54,
+  "exact_disagreement_seed_rows": 642,
+  "transition_rows": 360,
+  "identities_masks_counts_and_policy_conservation": true,
+  "outputs_sha256": {
+    "summary.json": "beef8d350c79bd630062d8fc57d20f067a83c9a1b5f8633193e1ea90e4892652",
+    "roles.json": "b2a01b6a3b25937e21ab445bff6b074619cea588a55b2d882b7661ba507bd722",
+    "test_replay.py": "65d6e92adbf1bd7abf0c774891327dce8d37a6461d701f38c4b6f8cf3a63b071",
+    "provenance.json": "5e86b6b9c65bfb2197afe39dc08608ce490e78b176ee8b9b0e2082f977cf252b",
+    "transitions.csv": "fe644f329c2f96659a9444c8cffa45807664ddd5ef80348792428bb6be834640",
+    "results.json": "bc2fb88b9b58b157f38f09abb73642b81db43c67adb9013cd4a0e2e68a904b3a",
+    "metrics.csv": "560d9808ad54a35f65ef270a168c79eceefc9b679d22009edaca0a19244ee0e6",
+    "disagreement_counts.csv": "62bfac501b7b2dee915f7a75d1a391efcc53bb9ff87d4f8cd740a814a0831efe",
+    "replay.py": "04b739f9360e09dae88e33904858be79730ce88fd3d66bd60af189a6267973ad",
+    "plan.md": "896ea2f862faa4295f6e12995562262c3730bc99a18bf18fcbf93d28759952dc",
+    "provenance.py": "47c6d74cfc6f3a17c053e29d2e9fcab5f02006dadaa9411eac0b46f40adfc097",
+    "verify.py": "bd1279ee51a0f39e228938002986cb8fbd7129e8b6a1109e9041adedb8837228",
+    "disagreement_sites.csv": "81cf81cffbac9e63c182af830cf86c86efa00f7dfe56d16c1b3df5daa5a847e8",
+    "supervise.py": "e46484c8fc1c715ad84dd3a1cd9b53229e2af5f0eeb9178c2608f6ec9127c6bb"
+  },
+  "reserved_resources_opened": false,
+  "new_inference": false,
+  "new_fits": false
+}

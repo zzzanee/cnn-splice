@@ -1,0 +1,224 @@
+{
+  "stage": "research_bridge",
+  "completed": true,
+  "completed_utc": "2026-12-22T18:30:03.960660+00:00",
+  "start_utc": "2026-12-22T18:07:10.645615+00:00",
+  "start_basis": "Conservatively backdated 600 seconds from first clock capture to include initial inspection; exact invocation timestamp unavailable",
+  "deadline_utc": "2026-12-22T22:07:10.645615+00:00",
+  "deadline_epoch": 1797977230.645615,
+  "elapsed_seconds_conservative": 1373.3139867782593,
+  "elapsed_seconds_since_first_clock_capture": 773.3139867782593,
+  "remaining_seconds_earlier_wall_monotonic": 13026.68485679105,
+  "within_deadline": true,
+  "finished_early_reason": "Saved-evidence questions answered; missing independent biological evidence cannot be replaced with further computation",
+  "owned_processes_remaining": 0,
+  "owned_guards_remaining": 0,
+  "clock_path": "results/research_bridge/clock.json",
+  "clock_sha256": "39d31ff586a5c0e60bc58da0b11a2dee340ad2b89a7d0e22ffe069cf3c34eca5",
+  "tests": {
+    "focused_passed": 4,
+    "read_only_independent_verification": true,
+    "diff_check": true,
+    "application_suite": "not rerun; no application changes"
+  },
+  "jobs": {
+    "tests_final": {
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "experiments/research_bridge/test_replay.py"
+      ],
+      "started_epoch": 1797964137.961747,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 179355648,
+      "pid": 66178,
+      "pgid": 66178,
+      "guard_pid": 66179,
+      "elapsed_seconds": 1.0189174170373008,
+      "returncode": 0,
+      "finished_epoch": 1797964139.989082,
+      "complete": true
+    },
+    "verify_retry": {
+      "argv": [
+        "python3",
+        "experiments/research_bridge/verify.py"
+      ],
+      "started_epoch": 1797963962.383678,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 10190848,
+      "pid": 66162,
+      "pgid": 66162,
+      "guard_pid": 66163,
+      "elapsed_seconds": 0.007281582977157086,
+      "returncode": 1,
+      "finished_epoch": 1797963963.3994691,
+      "complete": false
+    },
+    "tests_initial": {
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "experiments/research_bridge/test_replay.py"
+      ],
+      "started_epoch": 1797963631.545185,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 235716608,
+      "pid": 66111,
+      "pgid": 66111,
+      "guard_pid": 66112,
+      "elapsed_seconds": 2.0306852910434827,
+      "returncode": 0,
+      "finished_epoch": 1797963634.58547,
+      "complete": true
+    },
+    "provenance_final": {
+      "argv": [
+        "python3",
+        "experiments/research_bridge/provenance.py"
+      ],
+      "started_epoch": 1797963751.197844,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 10010624,
+      "pid": 66129,
+      "pgid": 66129,
+      "guard_pid": 66130,
+      "elapsed_seconds": 0.007142999966163188,
+      "returncode": 0,
+      "finished_epoch": 1797963752.21337,
+      "complete": true
+    },
+    "provenance_complete": {
+      "argv": [
+        "python3",
+        "experiments/research_bridge/provenance.py"
+      ],
+      "started_epoch": 1797963859.016726,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 10158080,
+      "pid": 66150,
+      "pgid": 66150,
+      "guard_pid": 66151,
+      "elapsed_seconds": 0.007162624970078468,
+      "returncode": 0,
+      "finished_epoch": 1797963860.0322812,
+      "complete": true
+    },
+    "verify_readonly": {
+      "argv": [
+        "python3",
+        "experiments/research_bridge/verify.py"
+      ],
+      "started_epoch": 1797964141.124872,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 10190848,
+      "pid": 66184,
+      "pgid": 66184,
+      "guard_pid": 66185,
+      "elapsed_seconds": 0.006480582989752293,
+      "returncode": 0,
+      "finished_epoch": 1797964142.1392782,
+      "complete": true
+    },
+    "verify_record": {
+      "argv": [
+        "python3",
+        "experiments/research_bridge/verify.py",
+        "--record"
+      ],
+      "started_epoch": 1797964140.061682,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 9633792,
+      "pid": 66181,
+      "pgid": 66181,
+      "guard_pid": 66182,
+      "elapsed_seconds": 0.006769083032850176,
+      "returncode": 0,
+      "finished_epoch": 1797964141.076558,
+      "complete": true
+    },
+    "replay": {
+      "argv": [
+        "python3",
+        "experiments/research_bridge/replay.py"
+      ],
+      "started_epoch": 1797963637.1221492,
+      "budget_seconds": 600.0,
+      "peak_group_rss": 2242232320,
+      "pid": 66114,
+      "pgid": 66114,
+      "guard_pid": 66115,
+      "elapsed_seconds": 50.66384041600395,
+      "returncode": 0,
+      "finished_epoch": 1797963688.799517,
+      "complete": true
+    },
+    "verify_initial": {
+      "argv": [
+        "python3",
+        "experiments/research_bridge/verify.py"
+      ],
+      "started_epoch": 1797963935.4449122,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 9814016,
+      "pid": 66159,
+      "pgid": 66159,
+      "guard_pid": 66160,
+      "elapsed_seconds": 0.007256792043335736,
+      "returncode": 1,
+      "finished_epoch": 1797963936.455797,
+      "complete": false
+    },
+    "verify_final": {
+      "argv": [
+        "python3",
+        "experiments/research_bridge/verify.py"
+      ],
+      "started_epoch": 1797963975.232872,
+      "budget_seconds": 120.0,
+      "peak_group_rss": 9977856,
+      "pid": 66166,
+      "pgid": 66166,
+      "guard_pid": 66167,
+      "elapsed_seconds": 0.007371458981651813,
+      "returncode": 0,
+      "finished_epoch": 1797963976.248524,
+      "complete": true
+    }
+  },
+  "failed_attempts_preserved": [
+    "verify_initial: unsupported-stratum verifier expectation, scientific results unchanged",
+    "verify_retry: CSV region-key dtype mismatch in verifier, scientific results unchanged"
+  ],
+  "output_sha256": {
+    "experiments/research_bridge/summary.json": "beef8d350c79bd630062d8fc57d20f067a83c9a1b5f8633193e1ea90e4892652",
+    "experiments/research_bridge/roles.json": "b2a01b6a3b25937e21ab445bff6b074619cea588a55b2d882b7661ba507bd722",
+    "experiments/research_bridge/test_replay.py": "65d6e92adbf1bd7abf0c774891327dce8d37a6461d701f38c4b6f8cf3a63b071",
+    "experiments/research_bridge/provenance.json": "5e86b6b9c65bfb2197afe39dc08608ce490e78b176ee8b9b0e2082f977cf252b",
+    "experiments/research_bridge/transitions.csv": "fe644f329c2f96659a9444c8cffa45807664ddd5ef80348792428bb6be834640",
+    "experiments/research_bridge/report.md": "e9b08e7d561a3cf2d5af7a7a1141080acdbb13949cb37b6e2f29acfc663c9be1",
+    "experiments/research_bridge/recipe.json": "b587d3c57f38ac7e1f9b5167a59783f8cde6ed50f2b3955a8daa9947a18652a0",
+    "experiments/research_bridge/results.json": "bc2fb88b9b58b157f38f09abb73642b81db43c67adb9013cd4a0e2e68a904b3a",
+    "experiments/research_bridge/metrics.csv": "560d9808ad54a35f65ef270a168c79eceefc9b679d22009edaca0a19244ee0e6",
+    "experiments/research_bridge/disagreement_counts.csv": "62bfac501b7b2dee915f7a75d1a391efcc53bb9ff87d4f8cd740a814a0831efe",
+    "experiments/research_bridge/replay.py": "04b739f9360e09dae88e33904858be79730ce88fd3d66bd60af189a6267973ad",
+    "experiments/research_bridge/plan.md": "896ea2f862faa4295f6e12995562262c3730bc99a18bf18fcbf93d28759952dc",
+    "experiments/research_bridge/verification.json": "a72a6bc2683f2b2a9bcb682c77206d120101dcdd1bc3d9a994b6a3ed73638d5a",
+    "experiments/research_bridge/provenance.py": "47c6d74cfc6f3a17c053e29d2e9fcab5f02006dadaa9411eac0b46f40adfc097",
+    "experiments/research_bridge/verify.py": "bd1279ee51a0f39e228938002986cb8fbd7129e8b6a1109e9041adedb8837228",
+    "experiments/research_bridge/disagreement_sites.csv": "81cf81cffbac9e63c182af830cf86c86efa00f7dfe56d16c1b3df5daa5a847e8",
+    "experiments/research_bridge/supervise.py": "e46484c8fc1c715ad84dd3a1cd9b53229e2af5f0eeb9178c2608f6ec9127c6bb",
+    "docs/roadmap.md": "10d79a60188ca28f39f89b45876247252904bd242a1247e6702cafe8eff71cfd",
+    "docs/research_progress.md": "ee7542c013cb025f92a20e262e306ec6ba3e33418b0661a55ec00f30f4ed4368",
+    "docs/plans/README.md": "a04d7afac13a5168295e59d6bd53776b2b34eaa2b797b68e63a0e06d7ea2cc2f"
+  },
+  "new_fits": false,
+  "new_inference": false,
+  "annotation_or_policy_or_default_edits": false,
+  "reserved_resources_opened": false,
+  "next_stage_started": false
+}

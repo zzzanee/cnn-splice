@@ -2,11 +2,11 @@
 
 The goal is to let someone paste DNA or one FASTA record, explore candidate sites and export results without sending their sequence to a server. The long-term question is whether this helps with poorly annotated species. **No taxonomic group is supported yet.**
 
-The [CLI](cli.md) works today. The [F01–F04 studies](foundation_final_assessment.md) are complete. The steps below are plans, not completed experiments or release commitments.
+The [CLI](cli.md) works today. The [F01–F04 studies](foundation_final_assessment.md) and [R01 evidence handoff](../experiments/research_bridge/report.md) are complete. Remaining steps are plans, not release commitments.
 
 ## Next three milestones
 
-1. **R01 — Finish the evidence handoff.** Document which source files can be identified, what remains unknown about the annotation release, and which saved results can be compared. Distinguish context actually used from context merely available. Record missing evidence instead of replacing it with a new run. Keep v006 as the development reference.
+1. **R01 — Evidence handoff complete; owner review next.** Original reference-file continuity and saved short/long score comparisons verified. Long models recover some shared misses but introduce new losses; annotation-release provenance and independent biological evidence remain missing. [Report and conditional role freeze](../experiments/research_bridge/report.md). Keep v006 as the development reference; no baseline training is implied.
 2. **W01 — Build a local research preview.** Start with one clearly labeled *C. elegans* development model. Show the backend, progress, cancellation and coverage. Distinguish unscored regions, no calls and failures. Let users adjust cutoffs without repeating inference. Export the visible calls with model and policy identifiers and applied settings, not the pasted input. Check keyboard access, local-only network behavior, stale results and CPU fallback. Reject non-finite scores explicitly: the historical F04 tolerance check alone can miss `NaN`. W01 can proceed independently while evidence questions are open.
 3. **G01 — Check whether one pilot is feasible.** Inventory existing resources, licensing, provenance, previous use and compatibility. Identify what is missing for a credible transfer claim without inspecting reserved outcomes. A result for one species is not evidence for an entire group. If the necessary evidence is unavailable, keep the preview narrow.
 

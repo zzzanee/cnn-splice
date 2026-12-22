@@ -275,3 +275,27 @@ recipe as the next cure, and no B-stage was begun.
 - [F04 report and handoff](../experiments/foundation_runtime/report.md)
 - [Fresh local replay instructions](../experiments/foundation_runtime/manual_reproduction.md)
 - [Final thirteen-question F01–F04 assessment and Opus reassessment](foundation_final_assessment.md)
+
+## 9. R01: source continuity and same-site saved-score replay
+
+**Retain v006 mined32 seed42 and its original policies; skip baseline training by
+default.** The named splice-finder FASTA/GFF3 are byte-identical to the local
+C. elegans references. Its README reports NCBI WBcel235 GCF_000002985.6, but the
+upstream annotation release and original acquisition record remain unknown.
+
+Exact identity joins reproduce the114 shared v006 misses and100 shared unmatched
+calls. Of these,96 misses and83 calls are long-context eligible; v006 itself saw
+only320nt. Long models recover32/41/35 of those96 misses across seeds42/73/101,
+but lose40/45/57 annotations called by the matched short models across the full
+common population. Better ranking and net gains do not imply universal recovery,
+a causal effect of context alone, correct labels or independent validation.
+
+R01 preserves the failed historical recall safeguard, freezes conditional
+B01–B03 roles/access order and records the missing evidence instead of fitting
+replacements. No new inference, training, reserve access or next stage occurred.
+Owner review and a separately authorized one-species G01 feasibility review are
+next; W01 remains independent. A better C. elegans score is not a prerequisite.
+
+- [R01 report, limitations and reproduction](../experiments/research_bridge/report.md)
+- [Portable identity manifest](../experiments/research_bridge/provenance.json)
+- [Conditional development role freeze](../experiments/research_bridge/roles.json)

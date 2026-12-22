@@ -1,0 +1,77 @@
+{
+  "full_common_ranking_and_frozen_policy_deltas": [
+    {
+      "control": "matched",
+      "across_seed_class_mean": {
+        "ap": 0.03884887904069088,
+        "top_k_hit_rate": 0.0550318263424188,
+        "f1": 0.056209799774753266,
+        "recall": 0.04994505195582396
+      },
+      "per_seed_class_mean": {
+        "42": {
+          "ap": 0.046342435136439764,
+          "top_k_hit_rate": 0.0568842826832055,
+          "f1": 0.06422860889304827,
+          "recall": 0.06528317284152113
+        },
+        "73": {
+          "ap": 0.039409628956763865,
+          "top_k_hit_rate": 0.05592949241064138,
+          "f1": 0.05331461921310088,
+          "recall": 0.058531091888362974
+        },
+        "101": {
+          "ap": 0.03079457302886901,
+          "top_k_hit_rate": 0.05228170393340953,
+          "f1": 0.051086171218110654,
+          "recall": 0.026020891137587765
+        }
+      }
+    },
+    {
+      "control": "incumbent",
+      "across_seed_class_mean": {
+        "ap": 0.03668416174987719,
+        "top_k_hit_rate": 0.04809259561503724,
+        "f1": 0.047604424770257094,
+        "recall": 0.0366612262662532
+      },
+      "per_seed_class_mean": {
+        "42": {
+          "ap": 0.031371144645661375,
+          "top_k_hit_rate": 0.043305043251183284,
+          "f1": 0.04329972794683096,
+          "recall": 0.032544475273380113
+        },
+        "73": {
+          "ap": 0.04383289705425897,
+          "top_k_hit_rate": 0.056838583319732294,
+          "f1": 0.05470370685946996,
+          "recall": 0.035203198955443105
+        },
+        "101": {
+          "ap": 0.03484844354971123,
+          "top_k_hit_rate": 0.044134160274196144,
+          "f1": 0.04480983950447037,
+          "recall": 0.04223600456993637
+        }
+      }
+    }
+  ],
+  "long_seed_overlap": {
+    "shared_miss": {
+      "n": 96,
+      "called_by_any_long_seed": 54,
+      "called_by_all_long_seeds": 18,
+      "called_by_no_long_seed": 42
+    },
+    "shared_unmatched": {
+      "n": 83,
+      "called_by_any_long_seed": 51,
+      "called_by_all_long_seeds": 20,
+      "called_by_no_long_seed": 32
+    }
+  },
+  "uncertainty": "Three exposed regions on one reference; seeds are not independent biology. No genome-wide confidence interval."
+}

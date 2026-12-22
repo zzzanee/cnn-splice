@@ -1,0 +1,117 @@
+{
+  "stage": "research_bridge",
+  "status": "Frozen conditional development design, subject to owner acceptance; not training authorization",
+  "execute_by_default": false,
+  "assessment_is_independent": false,
+  "objective": "Web-first local research tool; eventual exploratory transfer to less-annotated species. Mammals and birds are examples, not authorized datasets or supported groups.",
+  "supported_reference": "v006 mined32 seed42, unchanged original policies; not a CLI default change",
+  "controls": {
+    "42": {
+      "model_path": "results/standard_methodology_v006/trials/mined_s42/window/model.ts",
+      "model_sha256": "41fbaa119fa9cfc0ad89aa9b49bbf2c821d72bffe18e5d208fc00775b8f8eabc",
+      "policy_path": "results/standard_methodology_v006/evaluations/mined_s42_window/policy.json",
+      "policy_sha256": "5f9c0019b0d418e51cb076dd8eae4e09239d2c26561f31d0d152b9f1192a0992"
+    },
+    "73": {
+      "model_path": "results/standard_methodology_v006/trials/mined_s73/window/model.ts",
+      "model_sha256": "88d5086059d2f42570da481917e4d121f5ac13c1837f5b0d152d355b32520c96",
+      "policy_path": "results/standard_methodology_v006/evaluations/mined_s73_window/policy.json",
+      "policy_sha256": "6c1de2251bd881928a2e69e52f7d1d5ed6521559e8e24d27513dcf8d73642cd3"
+    },
+    "101": {
+      "model_path": "results/standard_methodology_v006/trials/mined_s101/window/model.ts",
+      "model_sha256": "31e6a08af0487a3109e5ebcdbc741e2dc483ad66a2a02a181dbf2d189da5cd69",
+      "policy_path": "results/standard_methodology_v006/evaluations/mined_s101_window/policy.json",
+      "policy_sha256": "941e9d84e1e376784fab9e5bba824bbceacfe695147afd48b9bbe72ec5a24afd"
+    }
+  },
+  "data": {
+    "original_training": {"path": "results/standard_methodology_v006/train.csv", "sha256": "fedc09850e6142bf1af10e2aef86e69d90f118a22eac6ed9d6450a8654db81fe"},
+    "mined_training": {"path": "results/standard_methodology_v006/train_mined.csv", "sha256": "740184a8b62c69cdb67eb662b03bb9cc0ddf670b714f076af8ff9535e214f3c2"},
+    "checkpoint": {"path": "results/standard_methodology_v006/validation.csv", "sha256": "198a33c2709ebd0d8e8e4b92a05e8c9ffd1d995332bf675089c2bf3a09f8e482"},
+    "panel_contract": {"path": "experiments/standard_methodology_v006/panel_manifest.json", "sha256": "c8bae12442e3f78a10173e9bbbaa5da41527458c0c965a0a60d63ab1d0278055"},
+    "original_recipe": {"path": "experiments/standard_methodology_v006/recipe.json", "sha256": "879c0576edaff29e781cdebd19681861126336c71a2b6d17f67c21693b50f83e"},
+    "mining_manifest": {"path": "results/standard_methodology_v006/mining/manifest.json", "sha256": "93dd56fe548477e70cf7ff5049333f183543f8442f1ee34d3af75f9053724486"},
+    "replacement_rows": {"path": "results/standard_methodology_v006/mining/replacements.csv", "sha256": "e81c475f9b283d0abcdeb1d280283bc18a31e98e97fb7ed88d215da31eed7e67"},
+    "contamination_check": {"path": "results/standard_methodology_v006/mining/independent_contamination_audit.json", "sha256": "8bbdd9415506bc3202119e8b06ee5bb65815a4f53f7919285c4320dc7b16e9d9"}
+  },
+  "identity_manifest": "provenance.json records exact reference, metadata, weight, implementation, policy, saved-score and native eligibility-file hashes; its panels list exact coordinates",
+  "roles": {
+    "training": "C. elegans I-IV only; immutable mined320 cohort, 272286 rows, original order",
+    "checkpoint": "Existing sampled X validation, 69986 rows; maximum three-class sampled-window macro F1 across 12 epochs; first epoch wins ties. No continuous-selection checkpoint switch.",
+    "calibration": "X tune blocks 1000001-1200000,6000001-6200000,11000001-11200000 only. Per-class pooled maximum F1, highest threshold wins ties; original highest-feasible recall70/80/90/95 procedure. Freeze each model/seed policy before selection.",
+    "selection": "X select blocks 2000001-2200000,7000001-7200000,12000001-12200000. Screen only after checkpoint and tune-policy freeze; never choose checkpoint or threshold from these outcomes.",
+    "assessment": "X assessment blocks 3000001-3200000,9000001-9200000,15000001-15200000. All historical results including this R01 replay are exposed development; only new-fit outcomes remain prospectively closed until B03's final freeze and all selection gates pass.",
+    "V": "Historically exposed development, not an independent test; unused in B01-B03",
+    "independent_same_species": "No established resource; neither resampling nor additional seeds repairs this"
+  },
+  "fixed_training": {
+    "architecture": "ResidualCNN320,32 channels,dilations1/2/4/8/16/32,anchor+mean readout,3-class softmax,head dropout0.2",
+    "optimizer": "Adam lr0.001,betas(0.9,0.999),eps1e-8,weight_decay0,amsgrad=false; no schedule, clipping, smoothing or averaging",
+    "loss": "Unweighted cross_entropy mean, no focal term",
+    "epochs": 12,
+    "batch_size": 128,
+    "updates": 25536,
+    "examples_seen": 3267432,
+    "order": "Original CSV order; torch.Generator manual_seed42 and one randperm per epoch; incomplete last batch retained. Initialization/dropout use paired fit seed.",
+    "precision": "float32",
+    "device": "MPS, one CPU thread; later worker must verify runtime compatibility and exact-control training equivalence before reusing controls",
+    "compatibility": "Current implementation hashes and immutable original recipe are recorded; do not run historical drivers that write old paths, inspect select every epoch or open assessment. A fresh runner must preserve the window checkpoint rule and exclude those unauthorized outcome accesses. Stop for a revised plan if control equivalence cannot be established."
+  },
+  "sequence": [
+    {
+      "stage": "B01",
+      "authorization": "Separate explicit owner acceptance/dispatch after G01 review; skip by default",
+      "seed": 42,
+      "order": "Verify/reuse exact mined32 control, then ONE normalization-only fit; no runner-up",
+      "contrast": "Insert BatchNorm1d(32,eps=1e-5,momentum=0.1,affine=true,track_running_stats=true) immediately after each existing feature Conv1d (stem and both convolutions in each residual branch). Preserve convolution biases, all existing ReLUs and post-add ReLU, identity skips, readout and head. No head normalization. Initialize scale1,bias0; use train statistics only during fitting and running statistics at eval. No activation-order or other recipe change.",
+      "first_outcome_access": "Training loss and sampled checkpoint validation during fit; tune only after fixed window checkpoint; selection only after original-procedure policy freeze. New-fit assessment prohibited.",
+      "carry": "Provisional normalization candidate only if all selection gates pass; otherwise unchanged v006. No promotion."
+    },
+    {
+      "stage": "B02",
+      "authorization": "Separate explicit dispatch; conditional only, otherwise verified no-fit retain",
+      "seed": 42,
+      "order": "Freeze the B01 carry and original-cohort immediate control; one fixed-slot refresh only",
+      "contrast": "Replace exactly the original12000 background replacement slots using verified v006 mined32 seed42 miner rather than historical residual miner. Preserve 272286 rows, labels, source/motif counts, positive rows, near-site/hard negatives, region eligibility, overlap/contamination guards and update budget. Require exact slot identities from replacement_rows; otherwise skip.",
+      "mining": "Same twelve I-IV100kb regions in mining_manifest, max100 replacements/10kb cell and1000/region; retain actual replacement motif quotas (False,False):10566,(False,True):612,(True,False):570,(True,True):252, not unsatisfied requested quotas. Tie-breaking/screened candidates and every changed row must be frozen in B02 before selection outcomes, without expanding search.",
+      "prespecified_population": "Exhaustive eligible annotation-unmatched canonical donor-GT/acceptor-AG positions, by class and region; defined by reference/motif only, not known X error IDs or outcome-selected scores. Descriptive subgroup, not an extra threshold or altered gate.",
+      "prohibited": "No known assessment discrepancy training examples/labels, new negative ratios, focal/near-site sweeps, extra mining round, annotation correction or target-species use",
+      "first_outcome_access": "Training/cohort audit before fitting; checkpoint then tune then frozen selection only. New-fit assessment prohibited.",
+      "carry": "One provisional candidate on passes against immediate control AND v006 if distinct; otherwise B01 carry."
+    },
+    {
+      "stage": "B03",
+      "authorization": "Separate explicit dispatch; unchanged v006 means verification-only, no redundant fits",
+      "seeds": [42,73,101],
+      "order": "Freeze B02 final candidate, immediate matched control, v006, exact cohort/implementation/policies/gates and confirmation commands. Reuse verified seed42; fit only missing paired73 then101 candidates/necessary controls. No alternative candidates.",
+      "first_outcome_access": "Checkpoint then tune freeze then selection for every required pair; only if all selection gates pass and final identities/policies are fixed may new-fit assessment be opened once for all required pairs. Record persistent access marker before opening. Failed selection means no assessment opening or rescue.",
+      "carry": "Full pass permits a supported DEVELOPMENT baseline only; failure retains v006, unresolved validity blocks. Seed42 always representative. No independent-validation or release claim."
+    }
+  ],
+  "gates": {
+    "minimum_gain": "Per paired seed and role, mean donor/acceptor AP OR mean F1 gain >=0.01 on identical positions",
+    "per_class": "No AP,F1 or recall loss >0.02; no regional class F1 loss >0.03",
+    "unmatched": "No class OR pooled annotation-unmatched count increase >10%; zero must stay zero",
+    "paired": "Positive across-seed mean AP AND F1 deltas; all required immediate-control and v006 comparisons pass selection and assessment",
+    "coverage": "No lost coverage; fixed nonoverlapping1/2/10kb crops and native eligibility, identical offsets/profiles. Primary10kb balanced; safeguards also on shorter crops. Full-reference ranking separate. Unsupported strata unavailable, query ends unscored.",
+    "latency": "<=5s complete warm10kb both-strand native MPS request, one warmup and >=3 synchronized repeats, median; validation/encoding/inference/call assembly included. Browser measured separately, no invented CPU gate.",
+    "ranking": "F01 AP and deterministic top-k, each model on common eligible positions, never pool incompatible branch scores",
+    "no_rescue": "No threshold adjustment, revised safeguard, seed selection, runner-up or extra variants after outcomes"
+  },
+  "reserve_policy": {
+    "D_rerio": "Preserve candidate cross-species reserve; no new sequence/label/outcome access",
+    "A_thaliana": "Preserve unmodeled domain; no new sequence/label/outcome access",
+    "other_species": "No B-stage target scoring or recipe choice using other species; historical ledger is not access authorization",
+    "independent_test": "v014 only with separate exact-resource/claim authorization after independence/access freeze; never inferred from test paths"
+  },
+  "G01_open_choices": [
+    "One intended species-level pilot and claim, exact source/target roster and compatible labels; no broad taxonomic support claim",
+    "Resources, data rights/licensing, source provenance, access history and whole-species/assembly exclusion from source roles",
+    "Feasible matched transfer control and source-only checkpoint/calibration; no target-based tuning",
+    "Independent annotation/junction evidence and homology grouping, or explicitly narrow development-only interpretation",
+    "Owner acceptance of missing upstream annotation-release provenance versus recovery of original records",
+    "Devices,browsers,maximum input length,cold download,CPU wait and hosting/worker/privacy constraints"
+  ],
+  "revisit_B_only_if": "After G01 feasibility review, owner identifies a specific unresolved transfer/control question that this single-variable screen would change; the R01 rescue counts alone do not justify more fitting"
+}
