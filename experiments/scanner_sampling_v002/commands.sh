@@ -3,10 +3,10 @@
 # For a new run, copy this experiment to a new version and change scanner_sampling_v002
 # in these commands AND the two evidence scripts. Keep the original plan/evidence intact.
 set -eu
-python scripts/train_multi.py prepare --table species_references_v001.csv --species c_briggsae \
+python scripts/train_multi.py prepare --table species_references.csv --species c_briggsae \
   --prepared-dir data/prepared/scanner_sampling_v002_legacy --window 160 --seed 42 \
   --hard-negative-fraction 0.5 --negative-policy legacy
-python scripts/train_multi.py prepare --table species_references_v001.csv --species c_briggsae \
+python scripts/train_multi.py prepare --table species_references.csv --species c_briggsae \
   --prepared-dir data/prepared/scanner_sampling_v002_near --window 160 --seed 42 \
   --hard-negative-fraction 0.5 --negative-policy near-boundary --near-boundary-distance 160
 python experiments/scanner_sampling_v002/prepare_evidence.py
@@ -16,7 +16,7 @@ python scripts/audit_training.py \
   --output-dir results/scanner_sampling_v002/audit_near_v002
 # The legacy CSV matches the baseline metadata hash byte-for-byte; no baseline refit needed.
 # Model construction, seed, split, optimizer and hyperparameters also match (report.md).
-/usr/bin/time -l python scripts/train_multi.py per-species --table species_references_v001.csv \
+/usr/bin/time -l python scripts/train_multi.py per-species --table species_references.csv \
   --species c_briggsae --prepared-dir data/prepared/scanner_sampling_v002_near \
   --split-file results/scanner_pilot_v001/within/splits.json --model-version residual_w160_s42_near \
   --output-dir results/scanner_sampling_v002/models --architecture residual --training-seed 42 \

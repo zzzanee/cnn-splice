@@ -23,6 +23,7 @@ Clones need no original-machine paths, data or model weights to run the tests. F
 
 | Task | Start here |
 |---|---|
+| Find reference genomes and their source metadata | [Unified reference table](species_references.csv) |
 | Build labeled examples from your own matching FASTA and GFF3 files | [Setup and workflow](docs/cli.md#workflow) |
 | Train per species or pool several species, then export a model | [Training guide](docs/cli.md#prepare-once-train-per-species-or-pooled) |
 | Evaluate a saved model on CSV windows | [Prediction and evaluation](docs/cli.md#3-predict-or-evaluate-saved-models) |

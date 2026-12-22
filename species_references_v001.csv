@@ -1,6 +1,0 @@
-species_id,species_name,assembly_id,fasta_path,annotation_path,exclude_chroms,transcript_feature
-c_elegans,Caenorhabditis elegans,WBcel235,data/c_elegans/genome.fna,data/c_elegans/annotation.gff3,NC_001328.1,"mRNA,piRNA,ncRNA,transcript,tRNA,miRNA,lncRNA,snoRNA,primary_transcript,pseudogenic_tRNA,antisense_RNA,snRNA,rRNA,scRNA,pseudogenic_rRNA"
-c_briggsae,Caenorhabditis briggsae,CGC2,data/c_briggsae/genome.fna,data/c_briggsae/annotation.gff3,,mRNA
-d_melanogaster,Drosophila melanogaster,GCF_000001215_4,data/d_melanogaster/genome.fna,data/d_melanogaster/annotation.gff3,,"mRNA,lnc_RNA,antisense_RNA,pseudogene,miRNA,tRNA,snoRNA,primary_transcript,rRNA,ncRNA,snRNA,SRP_RNA,RNase_P_RNA,RNase_MRP_RNA"
-d_rerio,Danio rerio,GRCz11,data/d_rerio/genome.fna,data/d_rerio/annotation.gff3,,"mRNA,lnc_RNA,processed_transcript,rRNA,pseudogenic_transcript,snRNA,miRNA,snoRNA,V_gene_segment,transcript,J_gene_segment,unconfirmed_transcript,scRNA,C_gene_segment,D_gene_segment"
-m_musculus,Mus musculus,GRCm39,data/m_musculus/genome.fna,data/m_musculus/annotation.gff3,,"mRNA,lnc_RNA,transcript,pseudogenic_transcript,unconfirmed_transcript,miRNA,snoRNA,snRNA,V_gene_segment,rRNA,C_gene_segment,J_gene_segment,scRNA,D_gene_segment,processed_transcript,gene_segment"

@@ -180,7 +180,7 @@ def worker(root):
     with closing(SeqIO.index(str(FASTA),'fasta')) as genome:
         validate_panels(info,{p:s.read_intervals(PLAN / f'{p}.csv',genome) for p in ('tune','select','assess')})
     prepared = root / 'prepared'
-    command(root,'prepare',[sys.executable,'scripts/train_multi.py','prepare','--table','species_references_v001.csv',
+    command(root,'prepare',[sys.executable,'scripts/train_multi.py','prepare','--table','species_references.csv',
                             '--species','c_briggsae','--prepared-dir',str(prepared),'--window','160','--seed','42',
                             '--negative-policy','near-boundary','--near-boundary-fraction','.125'])
     data = prepared / 'c_briggsae/CGC2/windows.csv'

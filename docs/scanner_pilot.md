@@ -12,7 +12,7 @@ The [paired sampling experiment](../experiments/scanner_sampling_v002/report.md)
 adds an explicit opt-in policy, not a new architecture or prediction-mined negatives:
 
 ```bash
-python scripts/train_multi.py prepare --table species_references_v001.csv \
+python scripts/train_multi.py prepare --table species_references.csv \
   --species c_briggsae --prepared-dir data/prepared/NEW_near \
   --window 160 --seed 42 --hard-negative-fraction 0.5 \
   --negative-policy near-boundary --near-boundary-distance 160
@@ -102,9 +102,13 @@ round trips pass. Python 3.12 remains the conservative recommendation.
 
 ### 1. Inventory and prepare
 
-[Animal references](../species_references_v001.csv) and the optional
-[plant inventory](../plant_reference_v001.csv) list files from the original local
-study. The tables are tracked; the FASTA and annotation files are not. Training/benchmarks are nuclear-only: C. elegans explicitly excludes
+Use the [canonical reference table](../species_references.csv) for all available
+species and source metadata. It replaces the versioned species tables; historical
+plans and evidence retain their original filenames. The original animal cohort was
+`c_elegans c_briggsae d_melanogaster d_rerio m_musculus`; select species explicitly
+when reproducing preparation or per-species training so the cohort does not expand.
+The preflight command below inventories the full canonical table. The table is tracked;
+the FASTA and annotation files are not. Training/benchmarks are nuclear-only: C. elegans explicitly excludes
 `NC_001328.1`; the other supplied animal pairs were already filtered upstream (including
 C. briggsae `MtDNA` and zebrafish/mouse `MT`), with excluded IDs in their source manifests.
 The optional plant pair also excludes mitochondria/plastids upstream. These exclusions
@@ -115,12 +119,12 @@ Paths are relative to each table. `GCF_000001215_4` is a safe path
 identity for accession `GCF_000001215.4`, not a different assembly.
 
 ```bash
-python scripts/preflight_references.py --table species_references_v001.csv \
+python scripts/preflight_references.py --table species_references.csv \
   --output-dir results/reference_preflight_NEW
 # This table currently reports D. melanogaster as failed: mixed-strand trans-splicing.
 # Inspect every inventory.json. Do not train failed species or silently remove their exons.
 
-python scripts/train_multi.py prepare --table species_references_v001.csv \
+python scripts/train_multi.py prepare --table species_references.csv \
   --species c_briggsae --prepared-dir data/prepared/NEW_w40 \
   --window 40 --seed 42 --hard-negative-fraction 0.5
 # Repeat into a different root with --window 160 for the residual/320-base candidate.
@@ -155,7 +159,7 @@ python scripts/audit_training.py \
   --fasta data/c_briggsae/genome.fna --split-file splits.json \
   --output-dir results/NEW_audit
 
-python scripts/train_multi.py per-species --table species_references_v001.csv \
+python scripts/train_multi.py per-species --table species_references.csv \
   --species c_briggsae --prepared-dir data/prepared/NEW_w40 \
   --split-file splits.json --model-version cnn_w40_s42_NEW \
   --output-dir artifacts/NEW --architecture cnn --training-seed 42 \
@@ -173,7 +177,7 @@ Pooled training also supports this flag. An **unexecuted alternative-split templ
 requiring a new predeclared plan, all passed prepared sources and a resource pilot:
 
 ```bash
-python scripts/train_multi.py pooled --table species_references_v001.csv \
+python scripts/train_multi.py pooled --table species_references.csv \
   --prepared-dir data/prepared/NEW_w40 --pool-id animals_NEW \
   --train-species c_elegans m_musculus --validation-species c_briggsae \
   --test-species d_rerio --architecture cnn --training-seed 42 \
